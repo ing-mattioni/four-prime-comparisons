@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+\newcommand{\running}{Joint divisibility factors at level 23}
+\usepackage{research}
+\hypersetup{pdftitle={The joint arithmetic factor for collision primes of J0(23)}}
+\newcommand{\ph}{\varphi}
+\begin{document}
+\front{Companion note \enspace / \enspace Local images and common fields}
+{The joint arithmetic factor for collision primes of $J_0(23)$}
+{Starting from the 2-adic calculation in the companion note, we compute the joint divisibility limit for the irrational coordinate of the level-23 Hecke eigenvalue. The degree-11 intersection between the 11- and 23-power towers leaves the count unchanged. The quadratic intersection between the 2- and 23-power towers gives an explicit nonzero correction. We bound the resulting arithmetic factor between $4.025838$ and $4.025848$. The inputs include the established residual projective image at 3. No prime-counting asymptotic is assumed or proved.}
+
+\section{Definition and result}
+Write $J=J_0(23)$, $\ph^2=\ph+1$, $a_p=u_p+v_p\ph$ with $a_2=\ph-1$, and $\OO_\ell=\Z_\ell[\ph]$. Let $G_\ell$ be the image on the rank-two $\OO_\ell$-Tate module, $K_\ell=\Q(J[\ell^\infty])$ and $G$ the joint adelic image. Use arithmetic Frobenius. Define
+\[
+ \mathcal F(m)=m\,\Pr_{g\in G}\bigl(\tr g\bmod m\in\Z/m\Z\bigr),
+ \qquad F_\ell^{(j)}=\mathcal F(\ell^j),\quad F_\ell=\lim_j F_\ell^{(j)}.
+\]
+Probabilities use Haar measure and the natural embedding into $(\Z[\ph]/m)$. For fixed $m$ the probability is the density of primes away from $23m$ for which $m\mid v_p$. We take the limit over divisibility, so every fixed modulus eventually divides $m$. This convention tests the coefficient $v_p$ itself even at the ramified coefficient prime 5.
+
+\begin{theorem}\label{thm:joint}
+With $C_\ell$ the generic split or inert factor in \S\ref{sec:counts},
+\[
+ \lim_{m}\mathcal F(m)=
+ \frac{38687357}{15111360}\cdot\frac{213}{160}\cdot
+ \frac{149}{144}\cdot\frac{15829}{14400}
+ \prod_{\ell\notin\{2,3,5,11,23\}} C_\ell .
+\]
+The four displayed rational factors are, in order, the joint factor at $2,23$ and the single factors at $3,5,11$. The difference between the first factor and $F_2F_{23}$ equals $-529/12089088$.
+\end{theorem}
+
+We use the modular input and Theorems 1.1 and 1.2 of the companion note \cite{main}. For 3 we use the residual projective image $A_5$ reported in \cite[\S5.3]{BD} and discussed in \cite{R14}. The image and factor at 3 were already obtained in R14d. We give a short derivation from that residual result. The generic counting problem was treated by Van Hirtum \cite{VH2}. Our focus is the actual images, their intersections and the joint count for this Jacobian.
+
+\section{The large images}
+Write $M_\ell=\{g\in\GL_2(\OO_\ell):\det g\in\Z_\ell^\times\}$. Determinants are cyclotomic. We claim $G_\ell=M_\ell$ for $\ell\ge5$, $\ell\ne11$.
+
+\paragraph{Unramified coefficient primes $\ell\ge7$, $\ell\ne11,23$.}
+We spell out the standard large-image argument to control the exceptional set. At a prime of the coefficient field over $\ell$, reduction has residue field $k$ of degree one or two. Inertia at 23 acts unipotently by semistability. At $\ell$ the standard weight-two inertia description \cite[\S1.3]{BD} gives, after semisimplification on inertia, either $1,\chi_\ell$ or the two conjugate fundamental characters of niveau two. In particular projective inertia contains an element of order $\ell-1$ or $\ell+1$.
+
+Absolute reducibility forces two characters unramified outside $\ell$. By Kronecker--Weber such prime-to-$\ell$ characters are powers of the mod-$\ell$ cyclotomic character, hence the inertia alternatives force $1,\chi_\ell$. This would imply $a_2\equiv3$, whereas $N(\ph-4)=11$. A dihedral projective image gives a nontrivial quadratic quotient unramified at 23 (unipotent inertia) and at $\ell$ (a cyclic inertia group of order greater than two lies in the rotation group). This is impossible. A cyclic image would be absolutely reducible, and $A_4,S_4,A_5$ are excluded by the inertia order. Dickson's classification leaves a projective group containing $\mathrm{PSL}_2(k)$, unless it descends to a proper subfield. Descent is excluded at inert primes by the projective invariant
+\[
+ \frac{a_2^2}{2}=\frac{2-\ph}{2}.
+\]
+Thus the residual commutator contains $\SL_2(k)$. Indeed it projects onto $\mathrm{PSL}_2(k)$, and the central double cover admits no section since the only involution in $\SL_2(k)$ is central.
+
+In the split case the two derived projections are independent. Otherwise Goursat's lemma for the two copies of $\SL_2(\F_\ell)$ gives a graph after passing to $\mathrm{PSL}_2$. Every automorphism of this simple group is induced by $\mathrm{PGL}_2(\F_\ell)$ for prime $\ell$. Normality of the derived subgroup then identifies the two projective representations up to that same conjugation, since the projective centralizer is trivial. The two values of $(2-\ph)/2$ are distinct. This proves residual surjectivity with the determinant constraint.
+
+\paragraph{The prime of the level.}
+At 23 the coefficient field is inert and the projective image is in $\mathrm{PSL}_2(\F_{529})$, since rational determinants are squares there. Frobenius at 2 and 5 has projective order 264 and 265 respectively. These orders can be reproduced by iterating $b_0=0,b_1=1$, $b_{n+1}=a_pb_n-pb_{n-1}$ in $\F_{529}$ until the first zero after $b_1$. The two traces are $\ph-1$ and $-2+2\ph$, with nonzero discriminants. A Borel cannot contain the order 265, neither torus normalizer contains both orders, and the proper subfield and exceptional groups cannot contain these orders. Dickson's classification gives the full projective group. The same central-cover argument applies.
+
+\paragraph{Lifting.}
+At these unramified coefficient primes the closed commutator surjects on the residual special linear group or product. For any lift $U$ of $I+E_{12}$, $U^\ell\equiv I+\ell E_{12}\bmod\ell^2$. Expanding around $I+E_{12}$, the error divided by $\ell$ vanishes modulo $\ell$ by the sums of powers of degrees $0,1,2$ over $\F_\ell$. In a second component with identity reduction the new direction is zero. Conjugates span $\mathfrak{sl}_2(k)$ over $\F_\ell$. Diagonals scale $E_{12}$ by squares, which span $k$ additively by the difference of two squares identity. Elementary conjugates then give the other two directions. Taking $\ell$-th powers propagates all layers and compactness gives the full special linear part. The determinant gives $M_\ell$.
+
+\paragraph{The ramified coefficient prime 5.}
+Put $\pi=2\ph-1$ so $\pi^2=5$. The discriminant of Frobenius at 11 is $(-3-\pi)^2-44=-30+6\pi$, of $\pi$-valuation one. Its reduction has a repeated eigenvalue and is nonscalar. A power is a transvection. Frobenius at 3 has trace $-\pi$ and nonsquare residual discriminant $-12\bmod5$, so moves its fixed line. These two root groups generate $\SL_2(\F_5)$ and the determinant gives the full residual group.
+
+The kernel from $\pi^2$ to $\pi$ lies in $\mathfrak{sl}_2(\F_5)$, since rational units have zero $\pi$ digit. It is nonzero. Otherwise the image modulo $\pi^2$ would have exactly the residual orders. Frobenius at 2 has distinct residual eigenvalues and prime-to-5 order modulo $\pi$. A matrix of that order over $\F_5[\pi]/\pi^2$ with distinct residual eigenvalues has constant trace, as its eigenvalues lift uniquely as roots of unity after extending the constant field. This contradicts $a_2=(\pi-1)/2$. The adjoint module is simple under $\GL_2(\F_5)$, as follows by separating the three diagonal weights and conjugating by elementary matrices. Thus the first layer is full. Commutators with residual elements give that same whole layer in determinant one, since the span of differences is nonzero and invariant. Bracketing the first and $n$th layers gives the full $(n+1)$st traceless layer by $[\mathfrak{sl}_2,\mathfrak{sl}_2]=\mathfrak{sl}_2$. The determinant finishes the proof at 5.
+
+\section{Counting the odd factors}\label{sec:counts}
+For an odd prime $\ell$ write
+\[
+ L_\ell=1+\frac{1}{\ell(\ell+1)}.
+\]
+This is the limit of $\ell^m$ times the probability that a dot product of two independent uniform three-vectors over $\Z_\ell$ vanishes modulo $\ell^m$. Conditional on the minimum valuation $t$ of the first vector one gets $\ell^{\min(t,m)}$ after scaling. Since $\Pr(t\ge i)=\ell^{-3i}$ the mean is $1+(1-1/\ell)\sum_{i=1}^{m}\ell^{-2i}$.
+
+\paragraph{Scalar and nonscalar lifts.}
+At an inert odd prime with full congruence kernel, a rational-trace nonscalar residue contributes the conditional scaled factor $\ell$. At every further layer the determinant constraint leaves traceless directions over the residue field and the trace pairing with the nonscalar residue surjects onto that field. A rational scalar residue contributes $\ell^2 L_\ell$ in the limit. To see the latter, divide by a rational unit lifting the scalar. Write the remaining matrix as $I+\ell(A+\omega B)$ with $\omega^2$ a nonsquare rational unit, $A=(\begin{smallmatrix}a&b\\c&d\end{smallmatrix})$ and $B=(\begin{smallmatrix}e&f\\s&j\end{smallmatrix})$. The determinant condition solves uniquely for $j$. The irrational trace coordinate is
+\[
+ -\frac{\ell^2}{1+\ell a}\big((d-a)e-bs-cf\big).
+\]
+The numerator in parentheses is a dot product of independent three-vectors. The free variables are uniform by counting lifts at each precision. Changing from $\omega$ to $\ph$ scales this coordinate by a unit.
+
+\paragraph{Inert factors including 23.}
+Put $q=\ell^2$. Conditional on determinant $d\bmod\ell$, the number of matrices of each trace $a\in\F_\ell$ is $q(q+1)$ for nonzero discriminant and $q^2$ for zero discriminant. Indeed every nonzero rational discriminant is a square in $\F_q$, and these are the split regular and repeated-root counts. In the repeated case one matrix is scalar. Thus the limits conditional on nonsquare and square determinant respectively are
+\[
+ C_\ell^-=\frac{\ell^2}{\ell^2-1},\qquad
+ C_\ell^+=C_\ell^-+
+ \frac{2(\ell^2L_\ell-\ell(q+1))}{q(q^2-1)},\qquad
+ C_\ell=(C_\ell^-+C_\ell^+)/2.
+\]
+In particular $C_{23}^+=3363911/3358080$ and $C_{23}^-=529/528$.
+
+\paragraph{Split factors away from 11.}
+For a fixed residual determinant $d$ the count of trace $a$ is $\ell(\ell+\chi(a^2-4d))$ in either component, with $\chi$ the quadratic character extended by zero. The sum of $\chi$ over $a$ is $-1$ and the mean over $d\ne0$ of the number of zero discriminants is one. Squaring the counts and summing therefore gives $\ell^2(\ell^3-\ell-1)$ on average. A pair with at least one nonscalar has conditional factor $\ell$ by the trace differential. Each scalar pair contributes $\ell^2L_\ell$ by the determinant calculation in \S\ref{sec:eleven} below. Hence
+\[
+ C_\ell=\frac{\ell^3(\ell^3-\ell-1)+\ell^2L_\ell-\ell}
+                   {\ell^2(\ell^2-1)^2}.
+\]
+
+\paragraph{The factor at 5.}
+Write $g=A(I+\pi T)$ with $A\in\GL_2(\Z_5)$ and $T$ rational integral traceless. Indeed in $A+\pi B$ the rational determinant condition is $\tr(A^{-1}B)=0$. These coordinates are independently uniform, by reduction modulo $5^m$. The trace test is $\tr(AT)\equiv0\bmod5^m$. For a fixed $A$ this linear form has content of valuation $t$, the largest $j$ with $A$ scalar modulo $5^j$. Thus $\Pr(t\ge j)=5^{-3(j-1)}/120$ for $j\ge1$, by counting units times the identity. It follows that
+\[
+ F_5=\mathbb E\,5^t=1+\frac4{120}\frac{25}{24}=\frac{149}{144}.
+\]
+
+\paragraph{The factor at 3.}
+Using the projective $A_5$ input, the determinant-one residual group maps onto $A_5$ since the latter is perfect. It is the binary double cover by the involution argument above. A determinant $-1$ element differs by a scalar from an element of that cover. Thus the residual group is its product with the order-four scalars, of order 240 in all.
+
+For an alternative lift argument, the adjoint $\mathfrak{sl}_2(\F_9)$ is irreducible as a six-dimensional $\F_3[A_5]$-module. It has no invariants by absolute irreducibility of the two-dimensional representation (a triangular group would be solvable), and no coinvariants by the nondegenerate field-trace pairing. Every representation of $A_5$ over $\F_3$ of dimension less than four is trivial, by simplicity and the order of 3 modulo 5. A proper nonzero submodule or its quotient would have such dimension. Now for $T=\rho_3(\Fr_{13})$ we have $T^2=3T-13I$, hence $(T^4-I)/3\equiv T-I\bmod3$. This is nonscalar with nonzero trace. Conjugate differences span the adjoint module, and the original element supplies the rational trace direction. Cubing propagates the full layer.
+
+In the residual group there are two rational-trace scalars. Each of the 15 projective involutions has four trace-zero lifts. Each of the 20 elements of order three has two rational-trace lifts, since its determinant-one lifts have trace $\pm1$. No lift of an element of order five has rational trace. If both trace and determinant belonged to $\F_3$, the eigenvalues would be in $\F_9^\times$ and their ratio would have order dividing eight. This gives
+$F_3=(100\cdot3+2\cdot9L_3)/240=213/160$.
+
+\input{eleven.tex}
+
+\section{Assembly of the joint factor}
+\begin{proof}[Proof of Theorem~\ref{thm:joint}]
+The image at 2 is pro-2 by $S_3$ and hence prosolvable. Every solvable quotient at 23 factors through the determinant since $\SL_2(\OO_{23})$ is perfect by elementary matrices. The common finite quotients therefore factor through $\Z_{23}^\times$ and have order supported on $2,3$. Their order divides two. Both towers contain $\Q(\sqrt{-23})$, by the residual sign at 2 and the determinant at 23. This is the entire intersection. By Goursat's lemma the only restriction on the pair is agreement of these signs. With the conditional factors of the companion note the joint limit is
+\[
+ \frac12\left(\frac{28}9 C_{23}^+ + 2 C_{23}^-\right)
+ =\frac{38687357}{15111360}.
+\]
+Subtracting $(23/9)C_{23}$ gives the stated correction.
+
+The 3-power tower is disjoint from this compositum. A nontrivial common quotient would have a finite simple quotient. At 3 the only possibilities are $A_5,C_2,C_3$, by the pro-3 kernel and the residual group. There is no $A_5$ composition factor on the other side (project to 23, with solvable kernel). A quadratic quotient at 3 must be the determinant modulo 3 and is ramified there. A cubic quotient is also impossible in the intersection, since the intersection is unramified outside $\{3,23\}\cap\{2,23\}=\{23\}$ and an abelian cubic extension with that restriction cannot exist by Kronecker--Weber. Adding 11 now gives the factor in \S\ref{sec:eleven}, including its common-field argument.
+
+Finally every further tower at $\ell=5$ or $\ell\ge7$ outside the exceptional set has full image. Any nontrivial abelian simple quotient factors through its determinant, by perfectness of the special linear part, hence ramifies at $\ell$. The other towers are unramified there. Nonabelian simple factors for $\ell\ge7$ are $\mathrm{PSL}_2$ over its residue field, distinct from those of the previous towers by order. At 5 the only possible nonabelian simple quotient would be $A_5$. But $\GL_2(\F_5)$ has no $A_5$ quotient, since its center would be killed and $\mathrm{PGL}_2(\F_5)\simeq S_5$ has none. This proves disjointness successively for any finite collection.
+
+For either generic type and all precisions $j\ge1$ one has $1\le F_\ell^{(j)}\le1+2/\ell^2$ for $\ell\ge7$. Indeed replace $\ell^2L_\ell$ in the counting formulas by $\ell$ for the first level, and by $\ell^2$ times the truncated dot-product mean at $j-2$ thereafter. The two bounds follow by substitution using $1\le L_\ell\le 1+1/\ell^2$. This gives uniform control of the tail and justifies the limit over divisibility.
+\end{proof}
+
+\paragraph{Numerical enclosure.}
+The accompanying \texttt{joint23check.py} multiplies the rational factors through $10^6$ with outward rounding in units of $10^{-18}$. For a cutoff $N$ the remaining product lies between 1 and $\exp(2/N)\le N/(N-2)$. The resulting interval is
+\[
+ 4.025838989968587012\ \le\ \lim_m\mathcal F(m)\
+ \le\ 4.025847041662748832 .
+\]
+This limit is the arithmetic term alone. The asserted precision concerns the divisibility limit and does not measure the accuracy of any archimedean heuristic.
+\disclosure
+\begin{thebibliography}{9}
+\bibitem{main} \emph{The 2-adic image of $J_0(23)$ and the collision factor $23/9$}, companion research draft, 26 December 2026.
+\bibitem{BD} N. Billerey and L. V. Dieulefait, \href{https://arxiv.org/abs/1210.5428}{Explicit large image theorems for modular forms}, J. London Math. Soc. \textbf{89} (2014), 499--523.
+\bibitem{R14} J. Vilela Jato, \href{https://hexagonmath.org/pdf/2611.00935v1}{Collision primes of $J_0(23)$}, Hexagon 2611.00935v1, and \href{https://github.com/Dojo-1/J0-23-collision-primes/blob/b827908b5d8c9c3036d4a96b91747bf8fbc6c49f/docs/R14d_addendum.md}{R14d addendum}, November 2026.
+\bibitem{VH2} J. Van Hirtum, \href{https://arxiv.org/abs/1508.07206}{On the distribution of Frobenius of weight 2 eigenforms with quadratic coefficient field}, arXiv:1508.07206.
+\input{eleven.refs}
+\end{thebibliography}
+\end{document}

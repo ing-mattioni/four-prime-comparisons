@@ -1,0 +1,161 @@
+\section{The split prime 11 and an intersection with the 23-power tower}
+\label{sec:eleven}
+
+Put $q=11$. Order the two components of the Tate representation of
+$J=J_0(23)$ by the lifts $\varphi\equiv 37,-36\bmod q^2$ of the roots of
+$X^2-X-1$. Write $A,B$ for the respective matrices. Both determinants
+are the cyclotomic character $\chi_q$. In suitable bases the image is
+\begin{equation}
+ G_{11}=\{(A,B)\in\mathrm{GL}_2(\mathbb Z_q)^2\mid
+ \det A=\det B,\quad A\bmod q=\operatorname{diag}(1,\det A\bmod q)\}.
+ \label{eq:eleven-image}
+\end{equation}
+The condition on the trace is $\operatorname{tr}A\equiv\operatorname{tr}B
+\bmod q^k$ since the difference of the two roots is a unit.
+
+\paragraph{The two projections.}
+In the second component, $a_2=\varphi-1$ gives discriminant $8\bmod q$,
+a nonsquare. Thus Frobenius at $2$ fixes no residual line.
+Mazur's cuspidal and Shimura subgroups give copies of
+$\mathbb Z/11$ and $\mu_{11}$ in $J[11]$
+\cite[Ch.~II, (11.1), (11.6)--(11.7)]{MazurEis11}.
+Their projections to the second component must vanish. Their distinct
+characters therefore give the asserted diagonal reduction of $A$.
+
+In the first component the upper left entry gives an additive character
+\begin{equation*}
+ d(g)=\frac{A(g)_{11}-1}{q}\bmod q,\qquad
+ \operatorname{tr}A-1-\det A\equiv q\,d(g)(1-\det A)\pmod{q^2}.
+\end{equation*}
+Both statements follow because the two off-diagonal entries are divisible
+by $q$. From $a_3=1-2\varphi\equiv-73\bmod 121$ we obtain
+$d(\mathrm{Frob}_3)=7/2=9$ in $\mathbb F_{11}$.
+By Kronecker--Weber, $d$ is a sum of characters modulo $121$ and $23$.
+Indeed it is unramified outside $11,23$, and these moduli suffice for
+characters of exponent $11$ by the structure of the local unit groups.
+Since $3^5\equiv1\bmod121$, the component at $23$ is nonzero.
+
+Choose $\tau$ in inertia at $23$ with $d(\tau)\ne0$.
+Then $A(\tau)=I+qN$ with $N^2=0$ by semistability and Grothendieck's
+inertia criterion \cite[Exp.~IX, Prop.~3.5]{SGA7eleven}.
+The reduction of $N$ has nonzero first diagonal entry, hence both
+off-diagonal entries are nonzero as well. Its conjugates by
+$\operatorname{diag}(1,t)$, $t\in\mathbb F_q^\times$, span
+$\mathrm{sl}_2(\mathbb F_q)$ since the three weights $1,t,t^{-1}$
+are distinct. These are directions of determinant-one elements.
+Taking $q$-th powers carries each direction at level $q^n$ to the same
+direction at $q^{n+1}$ for $n\ge1$. Successive approximation and
+closedness thus give the full first congruence subgroup of
+$\mathrm{SL}_2(\mathbb Z_q)$. Surjectivity of $\chi_q$ proves the
+claimed first projection.
+
+For $B$, the discriminant $a_5^2-20$ with $a_5=-2+2\varphi$ is
+$11\bmod121$. A matrix scalar modulo $q$ has discriminant divisible by
+$q^2$, so the reduction of this Frobenius is a nontrivial Jordan block.
+A power gives a transvection. Its conjugate by Frobenius at $2$ fixes a
+different line. In a basis of the two lines, powers give all upper and
+lower elementary matrices over the prime field. Hence the residual image
+contains $\mathrm{SL}_2(\mathbb F_q)$ and is all of
+$\mathrm{GL}_2(\mathbb F_q)$ by the determinant.
+
+For completeness, the closed commutator subgroup of the second projection
+therefore surjects onto $\mathrm{SL}_2(\mathbb F_q)$. For any lift $U$ of
+$I+E_{12}$ in that subgroup,
+$U^q\equiv I+qE_{12}\bmod q^2$. Indeed, putting $V=I+E_{12}$ and
+$U=V+qX$, the sum $\sum_{i=0}^{q-1}V^i X V^{q-1-i}$ vanishes modulo $q$
+by summing polynomials in $i$ of degree at most two. Conjugates of
+$E_{12}$ span $\mathrm{sl}_2(\mathbb F_q)$, so the same powering
+argument proves surjectivity onto $\mathrm{SL}_2(\mathbb Z_q)$.
+The first projection is prosolvable, whereas
+$\mathrm{SL}_2(\mathbb Z_q)$ is perfect. Indeed its elementary generators
+are commutators using $\operatorname{diag}(2,1/2)$.
+The common quotient of the two projections given by Goursat's lemma
+therefore kills $\mathrm{SL}_2(\mathbb Z_q)$ on the second side.
+This proves \eqref{eq:eleven-image}.
+
+\paragraph{Exact collision factors.}
+For every $k\ge1$ we get
+\begin{equation}
+ F_{11}^{(k)}=\frac{15829-11^{4-2k}}{14400},
+ \qquad F_{11}=\frac{15829}{14400}.
+ \label{eq:eleven-factor}
+\end{equation}
+To see this, first put $r=\det A\bmod q$, uniform in
+$\mathbb F_q^\times$. Given $A$, the reduction of $B$ is uniform among the
+$q(q^2-1)$ matrices of determinant $r$. For $r\ne1$, the desired
+characteristic polynomial has distinct roots $1,r$ and gives $q(q+1)$
+matrices. For $r=1$, the possibilities are $q^2-1$ nonscalar unipotents
+and $I$. At any nonscalar residue the trace and determinant differentials
+are independent, since they pair with $I$ and the adjugate under the
+trace pairing. Each further trace digit has conditional probability $1/q$. After scaling,
+the two nonscalar contributions sum to
+\begin{equation*}
+ C=\frac{q(q-2)}{(q-1)^2}+\frac1{q-1}.
+\end{equation*}
+
+In the remaining case write $A=I+q(xI+S)$, $B=I+q(yI+T)$ with $S,T$
+traceless. The coordinates $x,S,T$ are independently uniform in their
+respective additive groups. Indeed, given $x,S,T$, the determinant equation
+\begin{equation*}
+ (y-x)(2+q(y+x))=q(\det S-\det T)
+\end{equation*}
+determines $y$ uniquely at every precision by its unit derivative.
+For $k\ge2$ the trace test becomes $\det S=\det T\bmod q^{k-2}$.
+This difference of determinants equals
+$-\operatorname{tr}((S+T)(S-T))/2$, a perfect pairing on two independent
+uniform three-vectors. If $t$ is the minimum valuation of the first vector,
+then $\Pr(t\ge j)=q^{-3j}$. With $m=k-2$, the probability of vanishing
+modulo $q^m$, multiplied by $q^m$, is
+\begin{equation*}
+ L_m=\mathbb E q^{\min(t,m)}
+ =1+\frac{q-1}{q}\sum_{j=1}^m q^{-2j}.
+\end{equation*}
+Thus $F_{11}^{(k)}=C+qL_m/((q-1)(q^2-1))$ for $k\ge2$.
+For $k=1$ the scalar adds $1/((q-1)(q^2-1))$ to $C$.
+These give \eqref{eq:eleven-factor}.
+
+\paragraph{A common field and its effect on counting.}
+Write $K_\ell=\mathbb Q(J[\ell^\infty])$ and $L=K_2K_3K_{23}$.
+Suppose the $23$-adic image is the full group with rational determinant.
+For this argument at $3$ it suffices that the residual order have prime
+divisors among $2,3,5$, as in the order-$240$ description. Then
+\begin{equation}
+ K_{11}\cap L=\mathbb Q(\zeta_{23})^+,\qquad
+ K_{11}\cap K_2K_3=\mathbb Q .
+ \label{eq:eleven-intersection}
+\end{equation}
+Indeed the nonzero component of $d$ at $23$ cuts out the displayed
+degree-$11$ field. It factors through $G_{11}$ since both $d$ and its
+component modulo $121$ do, the latter by the determinant. The field is
+also in $K_{23}$ by the determinant there.
+
+Conversely, let $Q$ be the Galois group of a finite Galois subextension
+of the intersection. The kernel of the projection of
+$\operatorname{Gal}(L/\mathbb Q)$ to $G_{23}$ has finite quotients of
+orders divisible only by $2,3,5$, since it embeds as a closed subgroup
+of the product of the images at $2,3$. As $23$ is inert in
+$\mathbb Q(\sqrt5)$, the only possible nonabelian simple composition
+factor of a finite quotient of $G_{23}$ is
+$\mathrm{PSL}_2(\mathbb F_{23^2})$, by reduction and the pro-$23$
+kernel. Thus $Q$ cannot have a factor $\mathrm{PSL}_2(\mathbb F_{11})$.
+Every nontrivial finite image of $\mathrm{SL}_2(\mathbb Z_{11})$
+has this factor by perfectness and the pro-$11$ reduction kernel.
+Consequently $Q$ factors through the first projection in
+\eqref{eq:eleven-image}. Modulo the image of its pro-$11$ congruence
+kernel, $Q$ is a quotient of the mod-$11$ cyclotomic group. This quotient
+is trivial since $L$ is unramified at $11$ and the mod-$11$ cyclotomic
+field is totally ramified there. Hence $Q$ is an $11$-group.
+It factors through $G_{23}$ and then through its determinant, by the
+pro-$23$ kernel and perfectness of $\mathrm{SL}_2(\mathbb F_{23^2})$.
+Thus $|Q|$ divides $11$, proving both assertions.
+
+Nevertheless, the $11$-factor multiplies the joint factor for $2,3,23$
+at every finite precision. Take $u\in\mathbb Z_{23}^\times$ of order $11$.
+The image on $L$ contains $(I,I,uI)$. Indeed the subgroup of $G_{23}$
+obtained by fixing $K_2K_3$ has quotient with all finite orders prime to
+$11$, so contains $uI$. Translation by this element preserves every
+collision test at $2,3,23$ and acts transitively on the eleven restrictions
+to the common field, via the determinant $u^2$. Hence the joint event on
+$L$ has the same probability in each fiber. Averaging over the shared
+restriction in the Galois fiber product gives the product of probabilities,
+and therefore also of the scaled factors.

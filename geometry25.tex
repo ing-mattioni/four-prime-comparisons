@@ -1,0 +1,307 @@
+\section{An explicit geometric comparison at level 25}\label{sec:geometry25}
+
+Write $d=t^2-11t-1$, $r=-1/8$ and let $C=\{0,\infty\}\cup\{d=0\}$
+on the projective $t$-line. We use the pencils $A_t,B_t$ of Section 1.
+The construction uses the identity
+\[
+ (16t^2-24t-2)^2-4(8t+1)^3=256t^2d.
+\]
+It forces four common places of multiplicative reduction while introducing
+just one extra place, $r$, with $d(r)=25/64$.
+Put $D=C\cup\{r\}$, $j:V=\mathbf P^1-D\hookrightarrow\mathbf P^1$.
+Let $\mathcal A,\mathcal B$ be the respective $R^1\pi_*\mathbf Q_2$ on $V$
+and $\mathcal L=\mathcal A\otimes\mathcal B$. Our representation is
+\[
+ U=H^1_{\mathrm{\acute et}}(\mathbf P^1_{\overline{\mathbf Q}},j_*\mathcal L).
+\]
+Here $j_*$ denotes the ordinary direct image. We use geometric Frobenius.
+
+\begin{theorem}\label{thm:geometry25}
+The representation $U$ is two-dimensional, unramified outside $2,5$,
+and isomorphic to the $2$-adic representation of the normalized
+weight-four newform $f$ of level $25$ with trivial character and
+label $\mathrm{25.4.a.a}$, in the convention with determinant $p^3$
+at good primes.
+\end{theorem}
+
+\subsection{Local monodromy and specialization}
+
+The two discriminants on the affine line are
+$t^5d$ and $2^{12}t^2(8t+1)^6d$.
+The singular fibres of the minimal regular elliptic surfaces are
+\[
+\begin{array}{c|ccccc}
+ &0&\infty&\text{first root of }d&\text{second root of }d&r\\ \hline
+ A&I_5&I_5&I_1&I_1&I_0\\
+ B&I_2&I_2&I_1&I_1&I_6
+\end{array}
+\]
+over every algebraically closed field of characteristic different from
+$2,5$. Indeed $c_4(A)=(1-6t+t^2)^2-24(t^2-t)$ equals $5t^2$
+modulo $d$, and is a unit at $0,\infty$ in the respective charts.
+Writing $a=16t^2-24t-2$, $b=(8t+1)^3$, we have
+$c_4(B)=16(a^2-3b)$ with $a(r)=5/4$. At infinity the coefficients
+of $B$ become $16-24s-2s^2$ and $s(8+s)^3$ for $s=1/t$.
+These checks give the table by the multiplicative reduction criterion.
+In particular $D$ is finite \'etale over $\mathbf Z[1/10]$.
+
+On each geometric fibre $\mathcal A$ is irreducible. Indeed each
+local inertia acts unipotently, so a stable line would have trivial
+inertia everywhere and hence be constant, since the geometric
+projective line is simply connected. A primitive fixed vector in
+the integral lattice would yield a rational point of order two over
+the geometric function field. The polynomial
+\[
+ P_t(x)=4x^3+(1-6t+t^2)x^2+(2t^2-2t)x+t^2
+\]
+has no such root. A root must be $ct^k$ for a nonzero constant $c$
+and $0\leq k\leq 2$. For $k=0$ the coefficient of $t^2$ forces $c=-1$,
+which gives coefficient $-4$ at $t$. For $k=1$ the leading coefficient
+is $c^2$, and for $k=2$ the coefficient of $t^2$ is $1$.
+Thus a geometric invariant of $\mathcal L$ would give, if nonzero, an
+isomorphism $\mathcal A^\vee\simeq\mathcal B$, impossible at $r$.
+By duality the groups in degrees zero and two of $j_*\mathcal L$ vanish.
+
+All inertia here is tame. At any common cusp the tensor of two
+nontrivial two-dimensional unipotent blocks has two-dimensional
+invariants. At $r$ the same dimension follows from the one
+multiplicative factor. The Euler characteristic formula therefore gives
+\[
+ \chi(\mathbf P^1,j_*\mathcal L)=2\cdot4-5\cdot2=-2.
+\]
+The two alternating pairings on the factors give a symmetric perfect
+pairing on $\mathcal L$ valued in $\mathbf Q_2(-2)$.
+On each geometric fibre the induced pairing on $H^1(j_*\mathcal L)$
+is alternating and perfect with values in $\mathbf Q_2(-3)$.
+Indeed this group identifies by localization and Leray with the image of
+$H_c^1(V,\mathcal L)\to H^1(V,\mathcal L)$, on which the asserted
+duality follows from Poincar\'e duality. In particular
+$\det U=\mathbf Q_2(-3)$.
+
+For clarity, these computations identify actual unramified traces.
+Both smooth families exist on $V$ over $\mathbf Z[1/10]$.
+Their tensor sheaf is tame along the relative divisor $D$.
+One can check relative tameness at each finite coefficient level by
+killing the horizontal inertia, of $2$-power order by multiplicative
+reduction, with a Kummer cover in a local parameter. The cover has
+invertible degree, and purity removes any remaining branch locus of
+codimension at least two on the resulting regular chart.
+Formation of $j_*\mathcal L$ thus commutes with base change
+\cite[Prop.~4.0.1]{DR25}. For a strict henselian trait at any $p\ne2,5$,
+proper base change gives the specialization map from the cohomology
+of the geometric special fibre to that of the geometric generic fibre,
+with image fixed by inertia. This map preserves the pairings just
+described by functoriality of cup product and the trace on
+$\mathbf P^1$. It is injective by perfection and an isomorphism by
+equality of dimensions. This proves the claimed good reduction of $U$.
+
+\subsection{Two character sums}
+
+For odd $p\ne5$, write $\chi$ for the quadratic character of $\mathbf F_p$,
+extended by zero. Define
+\[
+ u_t=-\sum_{x\in\mathbf F_p}\chi(P_t(x)),\qquad
+ v_t=-\sum_{x\in\mathbf F_p}\chi\bigl(x(x^2+a x+b)\bigr),\qquad
+ u_\infty=v_\infty=1 .
+\]
+These are the Frobenius traces on the separate inertia invariants,
+including at singular fibres. Indeed the nodal cubic gives $+1$ for
+split branches and $-1$ otherwise, and both cubics are split at infinity.
+Put
+\[
+ T_p=\sum_{t\in\mathbf P^1(\mathbf F_p)}u_t v_t,\qquad
+ M_p=\sum_{t\in C(\mathbf F_p)}u_t v_t.
+\]
+Then the trace formula gives
+\begin{equation}\label{eq:trace25}
+ \operatorname{tr}(\mathrm{Frob}_p\mid U)=-T_p-pM_p.
+\end{equation}
+The correction is essential. At a rational common cusp, choose inertia
+fixed vectors $e,e'$ in the factors and lifts $h,h'$ of quotient
+generators. Normalize so that a common tame generator sends $h$ to
+$h+e$ and $h'$ to $h'+e'$. In the tensor the invariants have basis
+$e\otimes e'$ and $e\otimes h'-h\otimes e'$. The eigenvalues on the
+two successive lines are $u_tv_t$ and $pu_tv_t$, since each elliptic
+factor has determinant $p$. At every other place the invariant trace
+is simply $u_tv_t$. The degree-zero and degree-two vanishing above now
+gives \eqref{eq:trace25} by the Grothendieck--Lefschetz formula.
+
+The boundary sum admits a closed form. We claim
+\begin{equation}\label{eq:common25}
+ M_p=3+\chi(5).
+\end{equation}
+The two split cusps contribute $2$. If $d$ splits, take a root
+$\alpha=(11+5\sqrt5)/2$, allowing either choice of $\sqrt5$.
+On the smooth locus of the nodal cubic $A_\alpha$, the point
+$P=(0,0)$ has order five. Indeed the line $y=0$ gives
+$2P=(\alpha,\alpha^2)$ and $y=\alpha x$ cuts out $P+2(2P)$
+as a divisor. Both points are smooth since $\alpha\ne0$.
+Hence $5\mid p-u_\alpha$ and $u_\alpha=1$ precisely when
+$p\equiv1\bmod5$. On $B_\alpha$ the tangent square class is
+\[
+ -a(\alpha)/2=-76\alpha-7
+ =-\frac{5+\sqrt5}{2}\left(\frac{15+7\sqrt5}{2}\right)^2 .
+\]
+The squared factor is a unit since the norm of $(15+7\sqrt5)/2$ is $-5$.
+The other factor is $(\zeta-\zeta^{-1})^2$ for a primitive fifth
+root $\zeta$ with $\zeta+\zeta^{-1}=(\sqrt5-1)/2$.
+Frobenius fixes $\zeta-\zeta^{-1}$ for $p\equiv1\bmod5$
+and negates it for $p\equiv-1\bmod5$. Thus $v_\alpha=u_\alpha$
+and both roots contribute $1$ each. This proves \eqref{eq:common25}.
+
+\subsection{An independent calculation on the modular side}
+
+For $0\le c\le4$ put
+\[
+ F_c(\tau)=\eta(\tau)^{4-c}\eta(5\tau)^4\eta(25\tau)^c,\qquad
+ f=F_0+3F_1-15F_3-25F_4 .
+\]
+The two sums in the eta-quotient criterion
+\cite[Thms.~1.64--1.65]{Ono25} are $24(1+c)$ and $24(5-c)$,
+and $5^4\,25^c$ is a square. Thus these are weight-four forms of
+trivial character at level $25$, with cusp orders $1+c$ at infinity,
+$5-c$ at zero and $1$ at each of the four cusps of denominator five.
+They form a basis of $S_4(\Gamma_0(25))$. Indeed the orders at infinity
+give independence and the valence formula bounds a nonzero cusp form's
+order at infinity by $4\cdot30/12-5=5$, since the index is $30$.
+
+Multiplying the eta products through $q^{10}$ and applying
+$a_n(T_2 F)=a_{2n}(F)+8a_{n/2}(F)$, with nonintegral indices zero,
+gives, in the ordered basis above and acting on columns,
+\[
+ [T_2]=\begin{pmatrix}
+ -4&1&0&0&0\\
+ 0&4&-2&1&0\\
+ 0&10&-4&2&0\\
+ 0&25&-10&4&0\\
+ 0&0&0&5&-4
+ \end{pmatrix},\qquad
+ \det(zI-[T_2])=(z-4)(z-1)(z+1)(z+4)^2 .
+\]
+The $-1$ eigenspace is the line of $f$. It is Hecke stable by
+commutativity. At level $5$ the same criterion and the valence
+formula give the sole basis element $F_0$ (index $6$, two cusps).
+There are no level-one cusp forms of weight four. The oldspace is
+therefore spanned by $F_0,F_4$ and $T_2$ acts on it by $-4$.
+Since $T_2$ is self-adjoint, $f$ is new. Its normalization and the
+coefficients used here follow directly from
+\[
+ f=q-q^2-7q^3-7q^4+7q^6-6q^7+15q^8+22q^9
+       -43q^{11}+49q^{12}+28q^{13}+O(q^{14}).
+\]
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:geometry25}]
+Direct substitution, reproducible by the accompanying
+\texttt{trace25.py}, gives
+\[
+\begin{array}{c|rr|r|r}
+ p&T_p&M_p&-T_p-pM_p&a_p(f)\\ \hline
+ 3&1&2&-7&-7\\
+ 7&-8&2&-6&-6\\
+ 11&-1&4&-43&-43\\
+ 13&-54&2&28&28
+\end{array}
+\]
+The determinants agree and both representations are unramified outside
+$2,5$. Theorem~\ref{thm:four} gives the comparison. Even if stated for
+semisimplifications, it gives an isomorphism here since the odd trace
+at $3$ rules out a rational invariant line in either $2$-adic representation.
+Indeed both characters in a reducible representation have compact
+image in $\mathbf Q_2^\times$ and hence unit values.
+\end{proof}
+
+In particular, for \emph{every} prime $p\ne2,5$ we obtain the finite-field
+identity
+\[
+ \sum_{t,x,y\in\mathbf F_p}
+ \chi\!\left(P_t(x)y(y^2+a(t)y+b(t))\right)
+ =-a_p(f)-1-p\bigl(3+\chi(5)\bigr).
+\]
+
+\subsection{The complete middle cohomology}
+
+There is also a threefold interpretation. Form the fibre product of the
+minimal regular elliptic surfaces of $A$ and $B$. Take projective small
+resolutions over $0,\infty$ by successively blowing up fibre components,
+and blow up both nodes over the roots of $d$ in the ordinary way.
+Call the resulting smooth projective threefold $X$. This is the mixed
+resolution procedure of \cite[\S\S2--3]{Sch25}. At $0,\infty$ all
+components and nodes are split, so the small resolutions can be taken
+over $\mathbf Q$. The other two nodes form a degree-two closed centre defined over $\mathbf Q$. We make no claim that the mixed resolution is crepant.
+
+Let $\chi_5$ denote the quadratic character of $\mathbf Q(\sqrt5)$ and
+$E$ the fibre $A_r$, with integral equation
+\[
+ E:\quad y^2+9xy+64y=x^3+8x^2 .
+\]
+Then, writing $H^i$ for geometric $2$-adic cohomology, we have
+\begin{equation}\label{eq:split25}
+ H^3(X)\simeq U\ \oplus\
+ \left(H^1(E)(-1)\otimes
+ (\mathbf Q_2^{\oplus3}\oplus\chi_5^{\oplus2})\right).
+\end{equation}
+
+To see this, both elliptic surfaces are rational, as their minimal
+Weierstrass bundles have degree one. Their geometric Mordell--Weil
+ranks are $0,1$ by Shioda--Tate. The generic fibres cannot be isogenous,
+by the differing reduction at $r$. Hence the Picard rank over the
+geometric base function field of the product of the generic fibres is
+$1+2=3$. The mixed resolution formula
+\cite[\S2, eq.~(1)]{Sch25} yields
+$h^{1,2}=1+3-4+(6-1)=5$ and $b_3=12$.
+
+The five components of $B_r$ missing its zero section give Gysin maps
+from $H^1(E)(-1)$ to $H^3(X)$ over $\overline{\mathbf Q}$.
+Their pairing is the elliptic pairing multiplied by the intersection
+matrix of the five components, the negative Cartan matrix of type $A_5$.
+Thus their span has dimension ten and is nondegenerate. The two
+branches of $B_r$ have slopes $\pm\sqrt5/2$. Consequently Galois acts
+on these five components through the reflection of the chain over
+$\mathbf Q(\sqrt5)$, with multiplicities three and two as in
+\eqref{eq:split25}.
+
+Finally, write $X_V$ for the restriction of $X$ above $V$. The composite
+$H_c^3(X_V)\to H^3(X)\to H^3(X_V)$ has image $U$.
+Indeed in Leray for the smooth proper family over $V$ the only common
+graded term contributing to this map is in bidegree $(1,2)$, since
+$H_c^0$ and ordinary $H^2$ vanish for lisse sheaves on this affine
+curve. The compactly supported filtration has only degrees $1,2$
+and the ordinary one only $0,1$, so there is no extension ambiguity.
+By K\"unneth the relevant $R^2$ is
+$\mathcal L\oplus\mathbf Q_2(-1)^{\oplus2}$, and the constant terms have
+zero parabolic cohomology. The ten-dimensional Gysin span restricts to
+zero on $X_V$, so dimensions identify its orthogonal complement with
+$U$. This proves \eqref{eq:split25}.
+
+\subsection{The compatible system and the prime 2}
+For any prime $\ell$, let $U_\ell$ be the same parabolic group with
+$\mathbf Q_\ell$ coefficients. We have
+\[
+ U_\ell\simeq\rho_{f,\ell}.
+\]
+Indeed the construction of the ten-dimensional Gysin summand, its
+orthogonal complement and the Leray identification of that complement
+with $U_\ell$ works with every $\ell$. All dimensions and pairings in
+characteristic zero can also be compared with Betti cohomology.
+For all but finitely many $p$, the trace on $H^3(X)$ is independent
+of the auxiliary prime different from $p$, by smooth proper base change
+and separation of the weights in the zeta function of the reduction.
+Subtracting the elliptic summand gives the same compatibility for
+$U_\ell$. The theorem at 2 now identifies the trace at a density-one
+set of primes with $a_p(f)$. Chebotarev and Brauer--Nesbitt identify
+the semisimplifications, and the standard irreducibility theorem for
+the representation of a cuspidal newform of weight at least two
+gives the isomorphism. In particular for $\ell\ne2$ the representation
+$U_\ell$ is unramified at 2 and its reciprocal polynomial there is
+$1+T+8T^2$, even though our displayed pencils were used only away from 2.
+
+\paragraph{Related constructions.}
+The fibre pattern here is $5511$ paired with $62211$, the unmatched
+fibre being $I_0\times I_6$. The second case of Kapustka's correspondence
+theorem \cite[Thm.~2.7]{Kap25} explicitly excludes this configuration.
+The $\Gamma_1(5)$ row in Hulek--Verrill \cite[Table~3]{HV25} has level 55.
+The level-$25$ form itself is classical. Our comparison concerns the
+specific pair of elliptic pencils above. In particular it differs from
+the level-$55$ comparison in \cite[Conj.~3]{Sch25}, which was settled
+by a $2$-isogeny in \cite[\S2.2]{CS25}. No priority claim is needed for
+the argument.
