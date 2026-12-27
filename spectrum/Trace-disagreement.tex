@@ -1,0 +1,222 @@
+\documentclass[11pt]{article}
+\newcommand{\running}{Trace disagreement on GL(2)}
+\usepackage{research}
+\hypersetup{pdftitle={The trace disagreement spectrum below one quarter on GL(2)},pdfauthor={Research draft prepared with OpenAI Codex}}
+\newcommand{\C}{\mathbf C}
+\newcommand{\A}{\mathbf A}
+\newcommand{\AI}{\operatorname{AI}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\dd}{\underline{\delta}}
+\begin{document}
+\front{Strong multiplicity one \enspace / \enspace Dihedral forms}
+{The trace disagreement spectrum\\below one quarter on $\mathrm{GL}_2$}
+{For distinct unitary cuspidal representations of $\GL_2$ over a number field, we determine all possible lower Dirichlet densities of disagreement of their unramified traces strictly below $1/4$. They are $(n-1)/(4n)$ for integers $n\ge2$. Every finite subset occurs simultaneously in one weight-one newspace over $\Q$ with fixed nebentypus. More generally, over each number field one can prescribe the quadratic inducing extension and realize any finite list at one conductor and central character. The only possibility for a pair unrelated by twisting is $2/9$. Up to a common twist these pairs come from two independent anticyclotomic cubic characters over one quadratic field. The argument uses Walji's bounds to reduce to dihedral forms, then counts character kernels and simultaneous trace zeros.}
+
+\section{The spectrum and a rigidity statement}
+Let $F$ be a number field. For distinct unitary cuspidal automorphic representations $\pi_1,\pi_2$ of $\GL_2(\A_F)$ write $a_v(\pi_i)$ for the trace of the unramified Satake parameter in unitary normalization. Define
+\[
+ d(\pi_1,\pi_2)=
+ \liminf_{s\downarrow1}
+ \frac{\displaystyle\sum_{v:\ a_v(\pi_1)\ne a_v(\pi_2)}(Nv)^{-s}}
+ {\log(1/(s-1))}.
+\]
+We omit the finitely many archimedean and ramified places. Write $C_E$ for the id\`ele class group of a number field $E$. For a quadratic extension $K/F$ let $\sigma$ generate its Galois group. We call a character $\lambda$ of $C_K$ anticyclotomic if $\lambda^\sigma=\lambda^{-1}$. All characters below are continuous and unitary.
+
+\begin{theorem}\label{main}
+If $d(\pi_1,\pi_2)<1/4$, both representations are dihedral with a common inducing field $K$. Their disagreement has natural density and
+\[
+             d(\pi_1,\pi_2)\ \in\
+ \left\{\frac14-\frac1{4n}\ \middle|\ n=2,3,\ldots\right\}.
+\]
+In fact their disagreement away from a finite set is a union of Frobenius classes in a finite Galois extension. Every displayed value occurs already over $\Q$ with the same central character, for holomorphic weight-one newforms.
+
+If the pair is not twist-equivalent, then $d=2/9$ and for a single character $\xi$ of $C_F$ one has
+\[
+ \pi_i\simeq \xi\otimes\AI_{K/F}(\psi_i),\qquad i=1,2,
+\]
+where $\psi_1,\psi_2$ are independent anticyclotomic cubic characters of $C_K$. Conversely all such pairs are non-twist-equivalent and give $2/9$.
+\end{theorem}
+
+The first values are $1/8,1/6,3/16,1/5,5/24,\ldots$. In particular, disagreement strictly between $2/9$ and $1/4$ forces twist equivalence too. The value $2/9$ occurs for both kinds of pair.
+
+\paragraph{Context.}
+Ramakrishnan's refinement gives the endpoint $1/8$ with sharpness due to Serre. Walji \cite[Theorems 1--3 and \S4]{Walji} gives the bounds $1/4$ for two non-dihedral representations, $2/7$ for a mixed pair and $2/9$ for a non-twist pair, with a dihedral example for the last bound. The numerical examples alone also follow from Walji's discussion of Serre's construction and disjoint twists \cite[\S2.2 and proof of Theorem 1.2]{Matching}. At zero-trace density $3/4$, a disjoint twist of order $n$ gives disagreement $(1-1/n)/4$. Here we prove exhaustion of the range, characterize the non-twist pairs, and realize any finite list with a common conductor, central character and prescribed quadratic field. Martin and Walji \cite{MW} address the corresponding finite-group extremal problem and Wong \cite{Wong} treats rotated comparisons. We use Walji's bounds for pairs with at least one non-dihedral member.
+
+\begin{corollary}\label{local}
+The same set of values strictly below $1/4$ applies to the lower Dirichlet density of failure of local isomorphism.
+\end{corollary}
+\begin{proof}
+A nontrivial quotient of the central characters differs from $1$ on a set of Dirichlet density at least $1/2$ by Lemma~\ref{dist} below. For equal central characters at an unramified place the determinant is prescribed, so the trace determines the semisimple parameter. The examples in Theorem~\ref{main} have equal central characters.
+\end{proof}
+
+\section{Counting in a quadratic extension}
+We recall the character facts used in the proof. If $\theta$ is a character of $C_K$ with $\theta\ne\theta^\sigma$, quadratic automorphic induction gives a cuspidal representation $\AI_{K/F}(\theta)$. Its trace is zero at inert places. At a split place $v=w w^\sigma$ it is
+\[
+             \theta(w)+\theta^\sigma(w).
+\]
+Here characters at unramified primes are evaluated on a uniformizer. We use the cyclic induction theorem, including its converse for a quadratic self-twist, and strong multiplicity one \cite{AC,Harris}. A unitary induction can be written with unitary inducing character, since the absolute value of a Hecke quasicharacter is a power of the norm. Twisting below by $\xi$ multiplies the inducing character by $\xi\circ N_{K/F}$.
+
+\begin{lemma}\label{dist}
+For a finite list of characters of $C_E$, the joint values on prime ideals of $E$ are equidistributed in the Dirichlet sense for Haar measure on the closure of the joint image. An event defined by a Boolean combination of finitely many character equalities to constants has this density. A point condition on an infinite-order character has density zero.
+\end{lemma}
+\begin{proof}
+For each nontrivial monomial character on the compact image, the prime sum weighted by $(Nw)^{-s}$ is bounded as $s\downarrow1$, by the logarithm of its Hecke $L$-function and nonvanishing at $1$ \cite{Hecke}. For clarity, for a character $\chi$ of infinite order the nonvanishing follows also from $3+4\cos t+\cos(2t)\ge0$. The Euler products give $\zeta_E(s)^3|L(s,\chi)|^4|L(s,\chi^2)|\ge1$ after removal of ramified factors for real $s>1$. A zero at one is impossible since $L(s,\chi^2)$ is holomorphic there. This includes nonzero imaginary powers of the norm. Prime powers of exponent at least two give bounded terms. Normalizing gives the assertion by approximation by trigonometric polynomials. The finite-image conditions are clopen and each infinite-image level set is closed of measure zero.
+\end{proof}
+
+In applying the lemma to $K$ we can discard primes of relative degree two, whose sums stay bounded. Thus a $\sigma$-stable continuity set of Haar mass $p$ on $C_K$ (meaning its relevant compact image) contributes $p/2$ over the split places of $F$. Two inductions from $K$ agree globally only if their inducing characters agree up to $\sigma$. Indeed equality of the two sums at split primes gives equality of the corresponding functions on the compact joint image by Lemma~\ref{dist}, and its distinct characters are orthogonal.
+
+We also use the following descent. An invariant character $\eta$ of $C_K$ factors through the norm. For cyclic $K/F$, $\ker(N:C_K\to C_F)=(1-\sigma)C_K$ by class field theory \cite{CFT}. The induced character on the norm subgroup extends to $C_F$ since that subgroup is open of index two (choose a square root on a coset representative). The norm onto its image is open, for instance by the open mapping theorem for locally compact $\sigma$-compact groups. If $\eta$ is trivial on the embedded $C_F$, the extension is quadratic or trivial, as its square at $y\in C_F$ is $\eta(y)$.
+
+\paragraph{Reduction to a common extension.}
+By Walji's bounds, $d<1/4$ requires two dihedral representations. For an induction put $\lambda=\theta/\theta^\sigma$ and $m=\ord\lambda$, allowing infinity. Thus $m\ge2$. At split places the trace has absolute value $2$ precisely when $\lambda=1$ and vanishes precisely when $\lambda=-1$.
+
+If $m=2$, descent gives a quadratic character $\chi$ of $C_F$ pulling back to $\lambda$. The nonzero trace set consists of places split for both the quadratic character $\kappa_K$ and $\chi$, and there the magnitude is $2$. Equivalently these are places split completely in a biquadratic extension. Two different such extensions give support intersection of density at most $1/8$ and symmetric difference at least $1/4$. For identical extensions a common quadratic field can be used, since each of the three quadratic characters gives a self-twist. Indeed twisting fixes the trace at every good place and fixes the determinant. Apply strong multiplicity one and cyclic induction. In that common presentation the rotation order is again two, as the trace magnitude takes only the values $0,2$.
+
+For $m>2$, magnitude strictly between $0$ and $2$ occurs with density at least $1/4$ by Lemma~\ref{dist}. This excludes a comparison with $m=2$. Finally, for two orders greater than two and different inducing fields, each of the two split-inert patterns has density $1/4$. The split trace vanishes on a subset of absolute density at most $1/8$ in each pattern, since a finite even order must be at least four. Thus disagreement has lower density at least $1/4$. This proves the reduction.
+
+\section{Two inductions from the same field}
+Write $\pi_i=\AI_{K/F}(\theta_i)$, $\lambda_i=\theta_i/\theta_i^\sigma$. All probabilities in this section are conditional on splitting in $K$, i.e.\ computed on the compact joint image in Lemma~\ref{dist}. The disagreement over $F$ is half the conditional disagreement.
+
+\subsection{Twists}
+Twist equivalence is exactly $\lambda_1=\lambda_2^{\pm1}$. In one direction use uniqueness of induction up to conjugation. Conversely, after conjugating $\theta_2$ if necessary, the quotient $\eta=\theta_1/\theta_2$ is invariant and descends. Write $\lambda=\lambda_1=\lambda_2$, $m=\ord\lambda$, $j=\ord\eta\ge2$. The set of disagreement at split places is
+\begin{equation}\label{support}
+                \{\eta\ne1,\ \lambda\ne-1\}.
+\end{equation}
+
+For $m=2$, the result is $d=(1-1/n)/4$ where $n$ is the order of $\eta$ restricted to $\ker\lambda$, counting $1/\infty$ as zero. Here $n\ne1$ since otherwise $\eta=1$ or $\lambda$ and the inductions coincide. The hypothesis on $d$ forces $n$ finite, hence $\eta^{2n}=1$.
+
+For $m>2$, infinite or odd $m$ gives $d\ge1/4$. For finite even $m\ge4$, infinite $j$ gives $d\ge3/8$. Now both orders are finite. The cyclic character groups generated by $\eta$ and $\lambda$ meet in order at most two, because $\sigma$ fixes one and inverts the other. If they meet trivially, the coordinates are independent. If the intersection has order two, the joint image is cut out by $\eta^{j/2}=\lambda^{m/2}$, by duality. Hence
+\[
+  2d=
+  \begin{cases}
+  (1-1/j)(1-1/m) & \text{in the independent case},\\[2pt]
+  1-1/j-1/m+\mathbf 1_{4\mid m}\,2/(jm) & \text{in the second case}.
+  \end{cases}
+\]
+Indeed $\eta=1,\lambda=-1$ is compatible with the relation precisely for $4\mid m$. To have $2d<1/2$ requires $j=2$ in either case. In the first case $n=m$ in the asserted formula. In the second one needs $m\equiv2\bmod 4$ and obtains $n=m/2$.
+
+\subsection{Pairs unrelated by twisting}
+We may assume $\lambda_1\ne\lambda_2^{\pm1}$, with both orders greater than two. Indeed identical biquadratic supports give the same quadratic character over the common $K$, since the two choices of the other quadratic character differ by $\kappa_K$. Put
+\[
+  u=\theta_1/\theta_2,\qquad v=\theta_1/\theta_2^\sigma,\qquad
+  \Delta=uu^\sigma=vv^\sigma.
+\]
+We have $\lambda_1=uv/\Delta$ and $\lambda_2=v/u$. Neither $u$ nor $v$ is invariant. Two unit complex numbers with nonzero sum are determined as an unordered pair by that sum, since their product is the sum divided by its conjugate. Consequently agreement requires
+\[
+   \big(\Delta=1\ \text{and}\ (u=1\ \text{or}\ v=1)\big)
+                   \quad\text{or}\quad
+              (\lambda_1=\lambda_2=-1).
+\]
+The second event has probability at most $1/8$. Indeed both orders must be finite even and at least four for positive mass. A joint image of size less than eight would then be cyclic of order four or six with both characters generators, contrary to the assumption.
+
+If $\ord\Delta\ge3$, allowing infinity, the union has probability at most $1/3+1/8<1/2$. For order two, each of $u,v$ cuts a proper kernel on $\ker\Delta$, since otherwise it is a power of $\Delta$, hence invariant. Two proper kernels cover at most $3/4$ of the group by inclusion-exclusion and the product bound for their indices. Thus agreement has conditional probability at most $3/8+1/8=1/2$.
+
+It remains that $\Delta=1$. Equality of traces is now equivalent to $u=1$ or $v=1$, including at zeros, since the products are equal. Both characters are inverted by $\sigma$ and have orders at least three. Label their orders $a\le b$. The conditional agreement is
+\[
+                 \frac1a+\frac1b-\frac1{|\langle u,v\rangle|}.
+\]
+To exceed $1/2$ requires $a=3$, $b=3,4$ or $5$. The upper bound $1/a+1/b-1/(ab)$ removes $4,5$. Thus $u,v$ are independent cubics, giving agreement $5/9$ and $d=2/9$.
+
+Now $\lambda_1=uv,\lambda_2=v/u$ are themselves independent anticyclotomic cubics. Set $\psi_i=\lambda_i^2$. Then $\psi_i/\psi_i^\sigma=\lambda_i$ and $\psi_1/\psi_2=u$. Thus $\theta_i/\psi_i$ is the same invariant character for both $i$ and descends to one $\xi$. Conversely two independent anticyclotomic cubics give independent $u,v$ and the required non-twist pair. In every case below $1/4$ the agreement condition on split places involves only finite-order characters, and all inert places agree. The Galois closure of the finite extensions cut out over $K$ therefore gives the stated Chebotarev description. This also proves natural density.
+
+\section{Realizations in a single newspace}
+\begin{theorem}\label{space}
+For every finite set of integers $n\ge2$ there exist infinitely many levels $8p^2q^2$ with $p,q$ distinct odd primes at which all the corresponding densities occur simultaneously among normalized newforms of weight one and nebentypus $\kappa_{-8}$, the character of $\Q(\sqrt{-2})$. At these same levels $2/9$ occurs for both twist and non-twist pairs.
+\end{theorem}
+\begin{proof}
+Adjoin $9$ to the list. For each even $n$ put $m=n$ and for odd $n$ put $m=2n$. Take $p,q\equiv1\bmod 8M$ for the least common multiple $M$ of all the $m$. Both split in $K=\Q(\sqrt{-2})$, of class number one with units $\{\pm1\}$. For each $m$ and $r\in\{p,q\}$ take a character of order $2m$ of the residue field units at one prime over $r$. It kills $-1$ and gives a ray character $\phi_r$ of $K$. Write
+\[
+ A_r=\phi_r/\phi_r^\sigma,\qquad
+ \theta=A_pA_q,\qquad \lambda=\theta/\theta^\sigma=\theta^2.
+\]
+Thus $A_r$ is anticyclotomic, trivial on $C_\Q$, of order $2m$ on inertia at each prime above $r$. In particular $\lambda$ has order $m$.
+
+For even $n$ put $\eta=A_q^m$, which is quadratic and independent of $\lambda$ by restriction to inertia at $p$. For odd $n$ put $\eta=\lambda^{m/2}$. Both choices descend to quadratic characters by the descent argument above. Compare the inductions of $\theta$ and $\theta\eta$. In the first case \eqref{support} gives the required density with $n=m$, including $m=2$. In the second the dependent case gives $n=m/2$.
+
+Both inducing characters have conductor $pq\OO_K$. Twisting an inertia character of order $2m\ge4$ by a character of order at most two cannot remove its ramification. The classical theta-series construction for primitive finite-order characters of imaginary quadratic fields gives holomorphic weight-one newforms \cite{DS,AC}. Their common level is $|D_K|N_{K/\Q}(pq\OO_K)=8p^2q^2$ by induction of conductors. The determinant is $\kappa_{-8}$ since the inducing characters restrict trivially to $C_\Q$.
+
+Finally take $m=18$ and $a=A_p^{12}, b=A_q^{12}$. The independent anticyclotomic cubics $ab,a/b$ have this same conductor and trivial restriction to $C_\Q$. Their inductions realize the non-twist case by the preceding calculation. Dirichlet's theorem supplies infinitely many choices.
+\end{proof}
+This completes the realization claim in Theorem~\ref{main}.
+
+\paragraph{Example.}
+For $n=2,3,4,9$ one can take $M=36$, $p=577$ and $q=1153$. Thus $1/8,1/6,3/16$ and $2/9$ all occur in the same newspace of level $3\,540\,790\,471\,688$ with character $\kappa_{-8}$. The accompanying script checks the residue characters and their exact trace comparison on the split quotient.
+
+\subsection{Prescribing the quadratic extension}
+\begin{theorem}\label{general}
+Let $K/F$ be any quadratic extension of number fields, with discriminant ideal $\mathfrak d_{K/F}$ and quadratic character $\kappa_K$. Fix a finite list of integers $n\ge2$. For infinitely many pairs of distinct primes $v_1,v_2$ of $F$ split in $K$, all the listed densities $(n-1)/(4n)$ occur between cuspidal inductions from $K$ with common central character $\kappa_K$ and common finite conductor
+\[
+                        \mathfrak d_{K/F}(v_1v_2)^2.
+\]
+At the same conductor one can realize $2/9$ by a twist pair and by a non-twist pair. All inducing characters may be taken of finite order and trivial at infinity.
+\end{theorem}
+\begin{proof}
+Include $9$ and use the even numbers $m$ of Theorem~\ref{space}. Put $L=\mathrm{lcm}_m(2m)$. Choose ideals $\mathfrak a_i$ representing generators of a direct decomposition of the ordinary ideal class group of $K$ into cyclic groups of orders $h_i$, with $\mathfrak a_i^{h_i}=(\alpha_i)$. Fix also generators for the unit group, including torsion. Adjoin to $K$ the $L$-th roots of unity and $L$-th roots of the $\alpha_i$ and of the chosen units. Take a normal closure over $F$. Chebotarev gives infinitely many primes of $F$ splitting completely in this finite extension and avoiding the ideals just chosen, $L$, and all ramification.
+
+At a prime $w$ of $K$ above one such $v$ a residue character of order $2m$ exists and kills each unit and $\alpha_i$. It induces a character on principal fractional ideals prime to $w$ by evaluating a generator modulo $w$. Extend it to all fractional ideals prime to $w$ by assigning value one to each $\mathfrak a_i$. Indeed every such ideal has a representation as a principal ideal times powers of the $\mathfrak a_i$. The only ambiguities change the generator by a unit and powers of the $\alpha_i$, by independence in the class group. This extension retains order $2m$ and has conductor exactly $w$, since the residue character is nontrivial. It uses no infinite places in its modulus.
+
+For each of two selected primes form $A_i=\phi_{w_i}/\phi_{w_i}^\sigma$ from these ray characters. The two characters are independent on inertia at the respective split primes and trivial on $C_F$. Use $\theta=A_1A_2$ and $\eta=A_2^m$ for even $n$, or $\eta=\theta^m$ for odd $n$, as before. Both choices of $\eta$ descend quadratically. The two inducing characters $\theta,\theta\eta$ are noninvariant and have conductor $(v_1v_2)\mathcal O_K$ because no inertia character of order $2m\ge4$ is killed by the quadratic change. Their inductions have the stated conductor by the conductor-discriminant formula and central character $\kappa_K$ by restriction to $C_F$. The calculation of \S3 applies without change. The two independent cubics from $m=18$ in Theorem~\ref{space} give the last assertion as well.
+\end{proof}
+
+
+\section{Restricted ramification}
+Here we allow arbitrary powers in the level but limit its prime divisors. We use the established correspondence between normalized weight-one cusp newforms over $\Q$ and odd irreducible two-dimensional Artin representations, with level the Artin conductor \cite{DS,KW}. For the dihedral cases the classical theta construction and automorphic induction suffice. Equivalently one can work directly with the Artin representations, where a quadratic self-twist gives induction by splitting the restriction into the two eigenlines of an intertwiner. A self-twist of a form gives the same self-twist on the Artin side by Chebotarev. Twists relating two Artin representations unramified outside a set $S$ are unramified there as well, by restriction to inertia. The projective four-group case has three nontrivial self-twists. All other dihedral cases have just one, since a second would swap the two inducing characters and force their ratio to be quadratic.
+
+\begin{proposition}\label{smooth}
+For levels supported on $\{2,3\}$ the exact spectrum below $1/4$ is
+\[
+             \frac{n-1}{4n},\qquad n=2^a3^b>1,\quad a,b\ge0.
+\]
+It is unchanged if the nebentypus of every form is fixed to $\kappa_{-4}$.
+\end{proposition}
+\begin{proof}
+Every inducing quadratic field is $\Q(\sqrt d)$ with $d=-1,\pm2,\pm3,\pm6$. Their class numbers are one or two by Minkowski's bound (only $-6$ has class number two, with the primes over $2,3$ in the same class). The local residue unit orders at $2,3$ have only these prime factors, since the residue degree is at most two. The ray class sequence, including signs, now gives the necessity from the formulas of \S3.
+
+Conversely, take $K=\Q(i)$. Its anticyclotomic ray character group unramified outside $2,3$ contains characters of every order $2^a3^b$. Indeed the local unit logarithm at each of the two primes gives a one-dimensional minus space over $\Q_\ell$ for $\ell=2,3$, and global units are finite. The corresponding compact abelian pro-$\ell$ quotient thus has a free $\Z_\ell$ summand. Each such character is trivial on the embedded $C_\Q$. To see this by reciprocity, the transfer to $H=G_K$ from $G_\Q=H\rtimes\langle c\rangle$ sends $h$ to $h h^c$ modulo commutators and $c$ to $1$, with $c$ complex conjugation.
+
+Use the same $m$ as in Theorem~\ref{space}, and choose anticyclotomic $\theta$ of order $2m$, so $\lambda=\theta^2$ has order $m$. For even $n$ twist by a quadratic character independent on $H$ of $\lambda^{m/2}$. The restrictions of rational quadratic characters unramified outside $2,3$ have rank two, giving this choice. For odd $n$ extend $\lambda^{m/2}$ quadratically across the splitting by $c$. The argument of Theorem~\ref{space} gives the required pairs with determinant $\kappa_{-4}$.
+\end{proof}
+
+\begin{theorem}\label{prime}
+Restrict to levels which are powers of one fixed prime $p$.
+\begin{enumerate}
+\item For odd $p$, a disagreement density below $1/4$ occurs exactly when $p\equiv3\bmod4$ and $\mathrm{Cl}(\Q(\sqrt{-p}))$ has $3$-rank at least two. The only possible value is then $2/9$, realized at level $p$ itself by a non-twist pair.
+\item For $p=2$ the values below $1/4$ are $(n-1)/(4n)$ with $n=2^a$, $a\ge1$. None occurs with equal nebentypus.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For odd $p$ there is only one possible quadratic inducing field $K$, since the rational quadratic characters unramified outside $p$ have rank one. If the rotation order $m$ were even, $\lambda^{m/2}$ would give a second quadratic character. Indeed it is invariant on $G_K$ and trivial on the square of any outside representative $s$ because $\theta(s^2)=\theta^\sigma(s^2)$. It extends quadratically by assigning $s$ the value one, in the group unramified away from $p$ and infinity. This rules out the four-group and every twist case of \S3 below $1/4$. The non-twist case requires imaginary $K$ since the cubic rotations are trivial on any involution, whereas for real $K$ oddness forces $\lambda(c)=-1$. Thus $p\equiv3\bmod4$ and $K=\Q(\sqrt{-p})$.
+
+The independent cubic characters of \S3 are powers of rotation characters, unramified outside $p$. If $p>3$, the principal units at $p$ are pro-$p$. Conjugation acts trivially on the residue units of this ramified quadratic extension, whereas it inverts each cubic character. Thus the restrictions to inertia have order dividing both two and three, so are trivial. Conversely conjugation inverts the ideal class group. Two independent cubic characters of it give the required pair by induction.
+
+For $p=3$, $K=\Q(\sqrt{-3})$ has class number one. The local principal units at $3$ have pro-$3$ rank two by the logarithm on an open subgroup, and their torsion consists of the cube roots of unity (the ninth roots would require degree six). Global units remove this torsion. The minus space has rank one, so two independent anticyclotomic cubic characters cannot occur.
+
+For $p=2$ the only quadratic fields are given by $-1,2,-2$, all of class number one with $2$ ramified. All ray groups involved have $2$-power order. In the four-group case the plane uses all rational quadratic characters, so a quadratic twist is a self-twist. For larger rotation order $m$, necessarily divisible by four, a common-determinant pair below $1/4$ would require a quadratic twist independent on $G_K$ of $\lambda^{m/2}$ by \S3. This is impossible since the latter extends as above and the space of restrictions has rank one.
+
+Finally choose $\theta$ of order four anticyclotomic over $\Q(i)$ ramified only at $2$, available by the local rank argument of Proposition~\ref{smooth}. Its induction has four-group projective image. Its scalar kernel fixes precisely $\Q(\zeta_8)$, the compositum of the three allowed quadratic fields. A Dirichlet character of order $2^{a+1}$ on the factor $1+4\Z_2$ of $\Z_2^\times$, extended trivially on the sign, restricts to order $2^a$ on this kernel since $1+8\Z_2$ has index two in that factor. Twisting realizes every stated value.
+\end{proof}
+
+For example, $p=23$ gives no such pair because the class number is three (the reduced forms have leading data $(1,1),(2,\pm1)$ for discriminant $-23$). For $p=4027$ the integers
+\[
+ (69+\sqrt{-4027})/2,\qquad (125+\sqrt{-4027})/2
+\]
+have norms $13^3,17^3$. Neither is divisible by a rational prime, so each generates the cube of a prime ideal. The two classes have order three and are independent. Indeed ideals of norms $13,17$ or $13\cdot17$ cannot be principal since nonrational integers have norm at least $4027/4$ and rational integers have square norm. This also rules out relations using either conjugate prime.
+
+\paragraph{Scope.}
+The classification concerns a strict inequality. At $1/4$ even non-dihedral pairs can occur \cite{Walji}. The companion draft \emph{Counting simultaneous prime tests in weight one} counts distinct ways in which the first two disagreement densities arise under prescribed ramification.
+
+\disclosure
+
+\begin{thebibliography}{99}\small
+\bibitem{AC} J. Arthur and L. Clozel, \emph{Simple Algebras, Base Change, and the Advanced Theory of the Trace Formula}, Annals of Mathematics Studies 120, Princeton, 1989.
+\bibitem{DS} P. Deligne and J.-P. Serre, \emph{Formes modulaires de poids 1}, Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{7} (1974), 507--530.
+\bibitem{Harris} M. Harris, \emph{Monomial representations}, \href{https://webusers.imj-prg.fr/~michael.harris/SatoTate/notes/Monomialreps.pdf}{lecture notes}.
+\bibitem{Hecke} J. Neukirch, \emph{Algebraic Number Theory}, Springer, 1999, Ch.~VII (Hecke $L$-series and prime ideal theorems).
+\bibitem{KW} C. Khare and J.-P. Wintenberger, \emph{Serre's modularity conjecture (I)}, Theorem 10.1 and Corollary 10.2. \href{https://www.math.ucla.edu/~shekhar/papers/results.pdf}{Authors' copy}.
+\bibitem{MW} K. Martin and N. Walji, \emph{Distinguishing finite group characters and refined local-global phenomena}, \href{https://arxiv.org/abs/1607.07586}{arXiv:1607.07586}.
+\bibitem{CFT} J. S. Milne, \emph{Class Field Theory}, \href{https://www.jmilne.org/math/CourseNotes/CFT.pdf}{course notes}, global class field theory.
+\bibitem{Walji} N. Walji, \emph{Further refinement of strong multiplicity one for $\GL(2)$}, Trans. Amer. Math. Soc. \textbf{366} (2014), 4987--5007. \href{https://arxiv.org/abs/1308.1469}{arXiv:1308.1469}.
+\bibitem{Matching} N. Walji, \emph{Matching densities for Galois representations}, \href{https://arxiv.org/abs/1501.07343}{arXiv:1501.07343}.
+\bibitem{Wong} P.-J. Wong, \emph{Refinements of strong multiplicity one for $\mathrm{GL}(2)$}, \href{https://arxiv.org/abs/2203.10436}{arXiv:2203.10436}.
+\end{thebibliography}
+\end{document}

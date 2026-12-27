@@ -1,0 +1,634 @@
+\documentclass[11pt]{article}
+\newcommand{\running}{Simultaneous prime tests in weight one}
+\usepackage{research}
+\hypersetup{pdftitle={Counting simultaneous prime tests in weight one},pdfauthor={Research draft prepared with OpenAI Codex}}
+\newcommand{\C}{\mathbf C}
+\newcommand{\X}{\mathcal X}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\E}{\mathbf E}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\Ef}{\mathcal E}
+\newcommand{\V}{\mathcal V}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\front{Weight one \enspace / \enspace Densities of distinguishing tuples}
+{Counting simultaneous prime tests\\in weight one}
+{Fix a finite set $S$ of rational primes. Consider normalized holomorphic weight-one cusp newforms of arbitrary level supported on $S$. We study the probability that a list of $k$ good primes fails to distinguish some two forms by their exact coefficients. We count the two largest exponential terms, and obtain a separate asymptotic for comparisons up to twist. Each density is rational. The generating function of the unrestricted failure probabilities is rational unless $S$ contains $2$ and an odd prime. In that case infinitely many simple poles accumulate at an explicit point, ruling out every linear recurrence with polynomial coefficients. Their eventual weights are determined by torsion in anticyclotomic ray class groups. For $S=\{2,3\}$ the weight is $-8$. Allowing $r$ disagreements raises the eventual pole order to $1+r|S|$. For powers of $23$ we give the full distribution of the minimum distance, including identification of the form attached to $x^3-x-1$ with erroneous coefficients.}
+
+\section{Results}
+Write $\mathcal F(S)$ for the forms in the abstract. Distinct Galois conjugates count separately. Choose an ordered tuple of $k$ distinct primes outside $S$, uniformly among those at most $x$, and let $x\to\infty$ with $k$ fixed. A collision means that two distinct forms have equal $a_p$ at every sampled prime. Write
+\[
+ \begin{array}{cl}
+ f_k & \text{for the density of tuples admitting any collision},\\
+ h_k & \text{for collisions between forms of the same nebentypus},\\
+ u_k & \text{for collisions between forms unrelated by twisting}.
+ \end{array}
+\]
+The last test uses exact traces and only changes which pairs count. No local twist is applied to the data. Use the same existential convention for the empty tuple. Put $F(z)=\sum_{k\ge0}f_kz^k$ and $H(z)=\sum_{k\ge0}h_kz^k$.
+
+\begin{theorem}\label{poles}
+All three densities exist and are rational. The series $H$ is rational. For $F$ the following are equivalent.
+\begin{enumerate}
+\item $F$ is rational.
+\item $F$ is D-finite, i.e.\ satisfies a nonzero homogeneous linear differential equation with polynomial coefficients.
+\item $S$ omits $2$ or has no odd prime.
+\end{enumerate}
+If $2\in S$ and $S$ contains an odd prime, let $b$ be the smallest odd prime divisor of $\prod_{p\in S}p(p-1)$. Put
+\[
+                 a=\frac{b-1}{2b},\qquad q=1-a,\qquad
+                 p_j=q+a\,2^{-j}.
+\]
+Then $F$ is meromorphic on $|z|<1/q$. Apart from finitely many exceptions its poles there are exactly $1/p_j$, all simple, with
+\[
+                    \lim_{z\to1/p_j}(1-p_jz)F(z)=W_S\ne0 .
+\]
+The integer $W_S$ is given in \eqref{weight} below and has sign $(-1)^{|S|-1}$. These conclusions about the poles also hold for $F-H$.
+\end{theorem}
+
+\begin{theorem}\label{rates}
+For each $\epsilon>0$, as $k\to\infty$,
+\begin{align*}
+ f_k &= A (7/8)^k+B (5/6)^k+O_S((13/16)^k),\\
+ h_k &= A_0 (7/8)^k+B_0 (5/6)^k+O_S((13/16)^k),\\
+ u_k &= C (7/9)^k+O_{S,\epsilon}((3/4+\epsilon)^k).
+\end{align*}
+The constants count distinct disagreement sets. Formulas appear in \eqref{first}, \eqref{second} and \eqref{third}. For $S=\{2,3\}$ one obtains
+\[
+   (A,B)=(10,29),\qquad (A_0,B_0)=(6,23),\qquad
+   C=6,\qquad p_j=\tfrac23+\tfrac1{3\cdot 2^j},\quad W_S=-8.
+\]
+\end{theorem}
+
+The earlier project draft \cite{Prior} gives finite tests, rationality for each fixed $f_k,h_k$ and a criterion for the existence of a single governing finite extension. Nonexistence of such an extension does not by itself decide rationality of the series. In Theorem~\ref{distance} we also give exact error-correction probabilities for the motivating cubic. We reprove the needed reduction, then compute the effect of allowing successively deeper characters. Two issues are essential. Different zero-trace tests may share the same four-group obstruction, and a sum over witnesses can count one tuple many times. We separate the overlaps before extracting any poles. The companion paper \cite{Trace} supplies the pairwise classification used for Theorem~\ref{rates}. The pole argument is independent of that classification. Theorem~\ref{higher} extends it to any fixed number of disagreements, proving linear independence of the resulting series over $\C(z)$ even modulo D-finite functions.
+
+\section{Galois preliminaries}
+Let $G=G_{\Q,S}$, allowing ramification also at infinity, with normalized Haar measure $\mu$. By Deligne--Serre and the converse following from Serre's conjecture \cite{DS,KW}, we may work with the odd irreducible complex Artin representations of dimension two of $G$. In this correspondence a primitive form has the Artin conductor as level, determinant gives nebentypus, and $a_p$ is the Frobenius trace. All characters in this paper are continuous and finite order. Indeed a Hecke twist between two such forms has finite square by comparing central characters and therefore has finite order. On the Galois side it must be unramified outside $S$ by restriction to inertia, and the two notions of twisting agree by Chebotarev and strong multiplicity one. Let $\X=G^\vee$ denote its one-dimensional characters. Kronecker--Weber identifies these with the characters of $\prod_{p\in S}\Z_p^\times$. The quotient by squares is finite, bounded-order character sets are finite, and the possible prime divisors of orders are exactly those of $\prod_{p\in S}p(p-1)$.
+
+For every quadratic field $K$ allowed by $S$ write $\kappa_K$ for its character, $H_K=\ker\kappa_K$, $\sigma$ for conjugation by the other coset on its abelianization and
+\[
+               A_K=H_K^{\rm ab}/(1+\sigma)H_K^{\rm ab},
+               \qquad D_K=A_K^\vee .
+\]
+Thus characters in $D_K$ are inverted by $\sigma$. We identify $H_K$ with the corresponding Galois group over $K$, since taking normal closures preserves the ramification constraint. Class field theory \cite{CFT} gives
+\[
+ A_K\simeq
+ \begin{cases}
+  \text{a finite group}\ \times\prod_{\ell\in S}\Z_\ell & (K\text{ imaginary}),\\
+  \text{a finite group} & (K\text{ real}).
+ \end{cases}
+\]
+Indeed the ray class sequence has a finite class group quotient and kernel given by local units at $S$ and real signs modulo the closure of global units. The logarithm on an open subgroup at $\ell$ gives $K\otimes\Q_\ell$ after tensoring. Its minus line survives for imaginary $K$. In the real case the fundamental unit spans that line since its norm is a sign and a nontorsion algebraic unit has nonzero local logarithm. In particular only finitely many prime-order characters occur. When $2\in S$ and $K$ is imaginary, write
+\[
+                     A_{K,2}=\Z_2\oplus T_K
+\]
+for the pro-$2$ part. If $d=|S|$, then $\dim\X[2]=d+1$ by rational squareclasses. Every invariant quadratic character of $H_K$ extends quadratically over $G=H_K\rtimes\langle c\rangle$ using complex conjugation $c$. Hence $D_K[2]=\X[2]/\langle\kappa_K\rangle$ and
+\begin{equation}\label{rank}
+                 \dim_{\F_2}T_K[2]=d-1 .
+\end{equation}
+
+The finite projective image is dihedral (including the four-group) or $A_4,S_4,A_5$ by the classification of finite subgroups of $\mathrm{PGL}_2(\C)$. The dihedral representations are inductions from quadratic fields by the two eigenlines of the rotation subgroup. For $\rho=\Ind_{H_K}^G\theta$, irreducibility means $\lambda=\theta/\theta^\sigma\ne1$, and the projective rotation order is $\ord\lambda$. A nontrivial self-twist is quadratic by determinants. A $\kappa_K$ self-twist is equivalent to induction from $K$, since an intertwiner splits the restriction to $H_K$ into two eigenlines interchanged by the other coset. Conversely the trace is zero outside $H_K$. A second distinct nontrivial self-twist must interchange the two inducing characters on restriction, forcing rotation order two. A projective four-group has all three self-twists given by its nontrivial characters, since only projectively scalar elements have nonzero trace.
+
+\begin{lemma}\label{lift}
+For imaginary $K$, every nontrivial $\lambda\in D_K$ occurs as the rotation character of an odd irreducible induction with the required ramification. The same holds for real $K$ if $\lambda(c)=-1$ and $\lambda(s^2)=1$ for $s$ outside $H_K$.
+\end{lemma}
+\begin{proof}
+Map $h$ to the projective class of $\mathrm{diag}(\lambda(h),1)$ and an outside representative $s$ to the swap matrix, taking $s=c$ for imaginary $K$. Inversion and the square relation give a homomorphism. It is projectively nontrivial on $c$. Tate's lifting theorem \cite[Theorem 3.1 and \S2]{BG} gives a finite complex lift. For clarity about ramification, any unwanted inertia acts by scalars, giving locally a character of inertia which extends to the decomposition group by dividing by an unramified lift of the same projective map (lift Frobenius to a finite-order matrix). Local reciprocity identifies this inertia character with a character of $\Z_p^\times$. A global Dirichlet twist can cancel these finitely many characters simultaneously and add no new ramification. The lift is odd because the involution $c$ is nonscalar. The two diagonal characters on $H_K$ are distinct and exchanged by $s$, giving the asserted induction.
+\end{proof}
+
+Write $\Ef$ for the exceptional images $A_4,S_4,A_5$, the four-group, and inductions from real quadratic fields. This is a finite collection up to twisting. Indeed real rotation orders are bounded by finiteness of $A_K$. Normalize the determinant modulo squares using a twist. The linear image order is then bounded since a scalar has square prescribed by its determinant. Hermite--Minkowski and bounded local discriminant exponents in fixed degree give finitely many kernel fields, hence finitely many representations. Every form outside $\Ef$ has a unique inducing field, imaginary.
+
+\section{Densities and a finite covering estimate}
+\begin{proposition}\label{semi}
+For all three comparison rules the density at fixed $k$ equals the Haar probability of a collision on $k$ independent elements of $G$, and is rational.
+\end{proposition}
+\begin{proof}
+We give one argument which also accommodates the restriction to non-twist pairs. Allow the following finite list of types with varying character parameters.
+\begin{itemize}
+\item For each allowed $K$ take all inductions of characters of $H_K$.
+\item For each of finitely many representatives of exceptional projective types up to twist, take all its twists by characters of $G$.
+\end{itemize}
+Retain only odd irreducibles. For a fixed finite-index open normal subgroup $U$ contained in all $H_K$ and in the kernels of the fixed exceptional representatives, the needed row data on each coset of $U$ are finite labels and coordinates in an abelian quotient of $U$. Indeed take the simultaneous images in $G^{\rm ab}$ and all $H_K^{\rm ab}$, allowing conjugation. This compact image is a finite group times a product of finitely many free $\Z_\ell$-modules, by the ray class description and the structure of closed subgroups of finitely generated abelian pro-$\ell$ groups. Haar coordinates in this image are uniform. The maps to the original abelianizations are affine on a chosen coset, component by component.
+
+In these coordinates trace equality is a Boolean combination of character equations. On $H_K$ the eigenvalues are the two inducing characters evaluated at the row, and off $H_K$ the trace is zero. For exceptional types the eigenvalues are fixed roots of unity on the coset times the twisting character. Two sums of two unit complex numbers agree precisely when the unordered pairs agree or both sums vanish. Each alternative is described by equalities of roots of unity, including comparison to $-1$. Determinants of inductions off $H_K$ are $-\theta(g^2)$, with the square mapping affine in abelianized coordinates there (the variable part is $1+\sigma$). Oddness and irreducibility are character conditions too.
+
+For completeness, write the free parameters of a character on $\Z_\ell^r$ as a vector $y\in\Q_\ell^r$ modulo $\Z_\ell^r$, paired with a row $x$ by $x\cdot y\bmod\Z_\ell$. Identify this target with the $\ell$-power roots of unity. Finite coordinates and the finitely many constant roots are handled separately by primary decomposition. Thus every equation is a conjunction of semialgebraic conditions such as $x\cdot y-t\in\Z_\ell$. The characters range over all finite orders by quantifying these vectors. Isomorphism is equality of traces for every group element, and twist equivalence allows a quantified additional character of $G$. Both are expressible by the same procedure with the finite coset choices and the row coordinates just described. This handles exclusions as well as equality of nebentypus.
+
+Finite unions of rectangles of definable sets in the separate local fields are closed under Boolean operations and projections. By Macintyre elimination these local sets are semialgebraic. In free coordinates their boundaries have zero Haar measure, since power predicates on nonzero values are locally constant and zero sets of nonzero polynomials are null. Their bounded volumes are rational by $p$-adic integration \cite{Denef,Marker}. The same holds for the product and the finite coset average. Null boundaries pull back to null boundaries in $G^k$ by continuity and Haar pushforward. The event is conjugacy-invariant in each coordinate. Finite Chebotarev gives convergence to Haar on all finite quotients for independently sampled Frobenius elements with uniform conjugation, and excluding repeated primes changes the limit by zero. Weak convergence on the profinite product now gives the assertion.
+\end{proof}
+
+\begin{lemma}\label{cover}
+For any collection of pairs whose individual agreement sets have Haar measure at most $r$ and any $\epsilon>0$, the probability of some such pair agreeing on all $k$ rows is $O_{S,\epsilon}((r+\epsilon)^k)$.
+\end{lemma}
+\begin{proof}
+On the fixed cosets above each agreement event is a union of a bounded number of intersections of fibers of characters of $U$. The number of equations is uniformly bounded. Bounded-order characters of $U$ form finite sets, and a fixed finite list of primes suffices for all their orders by class field theory for its fixed field. Given $M$, coarsen any nonempty fiber of order $>M$ by composing with a cyclic quotient of order in $(M,PM]$, where $P$ bounds the primes. Such a divisor is obtained by multiplying prime factors until crossing $M$. The enlarged fiber has relative measure at most $1/M$. Leave empty fibers empty. There are finitely many resulting sets. Each covers the original with excess $O_S(1/M)$ by the union bound. Take $M$ large, then sum the $k$-th powers of the finitely many covering masses.
+\end{proof}
+
+\section{Which comparisons dominate?}\label{count}
+Write $V=\X[2]$, $n=\dim_{\F_2} V$, and $t=\dim_{\F_2}(V\cap\X^2)$. Let $\V$ be the set of planes $U\le V$ on which evaluation at complex conjugation is nontrivial. Put $Z_U=\bigcap_{\chi\in U}\ker\chi$. For a character group $Y$ let $L_r(Y)=(|Y[r]|-1)/(r-1)$ for primes $r$, counting lines. We use $D_\kappa=D_K$ for the field of a nontrivial quadratic $\kappa$.
+
+The companion classification \cite[Theorem 1.1 and \S3]{Trace} implies that the disagreement measures strictly below $3/16$ can only be $1/8$ and $1/6$. We count \emph{sets}, since many pairs have identical supports. The Haar and prime descriptions agree by Chebotarev.
+
+\subsection{Disagreement on one eighth}
+Here the projective image must be the four-group and the comparison a twist by $\alpha\in\X$. Its scalar kernel is $Z_U$ for an odd plane $U$ as above. Conversely every such plane occurs by Lemma~\ref{lift}, taking an odd $\kappa\in U$ and the restriction of another nontrivial member different from $\kappa$. The disagreement set is
+\[
+                        \{g\in Z_U:\alpha(g)=-1\},
+                 \qquad \alpha^2\in U,\quad\alpha\notin U.
+\]
+It generates $Z_U$ as a subgroup (it is the nonidentity coset of an index-two subgroup there), thus determines $U$ and then $\alpha$ modulo $U$. Equal determinant requires $\alpha^2=1$.
+
+If $\V$ is empty, set $A=A_0=0$. Otherwise put $h=2^{n-2}$. There are $2h-1$ nonzero even quadratics, each in $h$ odd planes by choosing an odd vector modulo that quadratic. Each plane has just one nonzero even element $e$. Its common-determinant contribution is $h-1$. If $e$ is a square there are another $h$ classes from $\alpha^2=e$. All squares are even. Thus
+\begin{equation}\label{first}
+           A_0=h(2h-1)(h-1),\qquad A=A_0+h^2(2^t-1).
+\end{equation}
+
+\subsection{Disagreement on one sixth}
+There are exactly two types.
+\begin{enumerate}
+\item On $Z_U$ a four-group twist has restriction of order three. The disagreement condition there is $\beta\ne1$ for a global cubic line, by squaring the twist character, since its cube factors through $G/Z_U$. These comparisons have unequal determinant.
+\item In the proper dihedral case \cite[\S3]{Trace} gives rotation order six with character $\lambda$ on $H_K$, and twisting character $\alpha$ restricting to $\lambda^3$. This twist is quadratic globally. Indeed $\lambda(s^2)=1$ off $H_K$ by the ratio of inducing characters, so $\alpha(s)^2=1$. The disagreement set is
+\[
+           \{g\in H_K:\alpha(g)=-1,\ \nu(g)\ne1\},\qquad
+                     \nu=\lambda^2\in D_K[3]\setminus\{1\}.
+\]
+Here $U=\langle\kappa_K,\alpha\rangle$ is odd. If $K$ is real, oddness gives $\lambda(c)=-1$. Conversely, given $U$, a nonidentity $\kappa_K\in U$ and a cubic line in $D_K$, take $\alpha\in U\setminus\langle\kappa_K\rangle$ and $\lambda=\alpha|_{H_K}\nu$ for a generator $\nu$. For real $K$ this is odd at $c$, and $\nu(s^2)=1$ because inversion fixes this value and the order is odd. Lemma~\ref{lift} realizes the desired pair. Replacing $\nu$ by its inverse preserves the set.
+\end{enumerate}
+The projection to the elementary quadratic quotient is a linear codimension-two subspace for the first type and a nonzero coset for the second. Every fiber in that coset meets the set by coprimality. The direction recovers $U$, and a nonzero coset singles out the unique nontrivial $\kappa_K\in U$ trivial on it. The excluded third of the coset recovers the cubic kernel on $Z_U$ by taking quotients of its elements. Restriction to $Z_U$ is injective on the relevant cubic character spaces by the power-of-two index. This proves
+\begin{equation}\label{second}
+ B_0=\sum_{U\in\V}\ \sum_{1\ne\kappa\in U} L_3(D_\kappa),\qquad
+ B=B_0+|\V|L_3(\X).
+\end{equation}
+
+Two distinct one-eighth sets are cosets of subgroups of index eight, so meet in measure at most $1/16$. The intersection of a one-eighth and a one-sixth set has measure at most $1/12$, since on any eligible fiber of the abelian exponent-four quotient the cubic character is still uniform. Two one-sixth sets from different quadratic cosets meet in measure at most $1/8$, and with the same coset distinct lines give $1/9$. Thus the union of any two distinct disagreement sets above has measure at least $3/16$. The first two estimates of Theorem~\ref{rates} now follow by the first two Bonferroni bounds and Lemma~\ref{cover}. Indeed the next possible disagreement after $3/16$ is at least $1/5$, and the $3/16$ sets themselves are finite in number. For that last assertion the four-group twists have order dividing eight, and proper dihedral pairs have rotation order four and a twist of order dividing four. These data range over finite sets up to common twisting.
+
+\subsection{Distinguishing twist classes}
+For non-twist pairs the only disagreement below $1/4$ is $2/9$ by \cite{Trace}. Up to a common twist the pair comes from independent anticyclotomic cubic characters $\psi_1,\psi_2$ of the same quadratic field. They are powers of the rotations and so have allowed ramification. The field must be imaginary because cubic characters at $c$ would both be trivial for a real field. Conversely every such pair for an imaginary field occurs. On $H_K$ disagreement means exactly one of $\psi_1,\psi_2$ is trivial, as the two possible traces are $2,-1$. Consequently the count is
+\begin{equation}\label{third}
+                C=\sum_{K\ {\rm imaginary}}\binom{L_3(D_K)}2 .
+\end{equation}
+To verify distinctness and the error term, different $K$ give intersection of measure at most $1/9$, by restricting the first condition to another index-two kernel. In the same field, work in the joint cubic vector space. In a common dual plane the set consists of the nonzero parts of two lines in its two-dimensional quotient. Different unordered pairs intersect in at most one such line, of conditional measure $2/9$. If the dual planes differ, condition on the values of the first pair. The second pair is uniform on the full plane or an affine line in it. At most two of three points of any affine line lie in the two punctured axes, since a line through zero loses zero and any other line meets each axis at most once. Thus the unconditional intersection is at most $(2/9)(2/3)$. In all cases the union has measure at least $1/4$. The last estimate of Theorem~\ref{rates} follows by Lemma~\ref{cover}.
+
+\section{Reducing all collisions to row sets}\label{reduction}
+We now prove Theorem~\ref{poles}. We give the reduction in detail because the shape of the finite comparisons matters. A row set $E$ contributes the event $E^k$ on tuples. Call it an agreement set if it is the full trace agreement set of a fixed pair of distinct forms.
+
+\begin{proposition}\label{core}
+Common-character failure is a finite union of powers of agreement sets. Absolute failure is the union of such a finite list $\mathcal B$ and the following additional powers. Index them by $i=(K,\langle\beta\rangle)$ for imaginary $K$ and a line generated by a character $\beta\in\X$ of odd prime order $b_i$. Put
+\[
+  J_i=\{g\in H_K:\beta(g)\ne1\},\qquad N_i=G\setminus J_i,\qquad
+  E_i(\lambda)=N_i\cup\{g\in J_i:\lambda(g)=-1\}.
+\]
+Include $E_i(\lambda)^k$ for every $\lambda\in D_K$ of $2$-power order, including $1$. For $\lambda\ne1$, $E_i(\lambda)$ is an agreement set.
+\end{proposition}
+\begin{proof}
+For comparisons inside $\Ef$ normalize the first determinant to a fixed representative modulo squares by twisting both sides. Equal determinants then give finitely many comparisons. The same holds for determinant ratio of order two. For any remaining ratio $\gamma$, take a power of order four or of odd prime order. At each row with common trace $t\ne0$, both determinants equal $t/\bar t$. Twisting the normalized first representation by that power therefore gives agreement on all the rows and changes its determinant. This requires only finitely many pairs in $\Ef$. Take just these types of finite comparisons for $\Ef$.
+
+For two inductions from the same imaginary field with equal determinant, set $u=\theta_1/\theta_2$, $v=\theta_1/\theta_2^\sigma$. Both lie in $D_K$ and both are nontrivial for distinct forms. On $H_K$ agreement means $u=1$ or $v=1$, since trace and determinant determine the unordered eigenvalues. Taking nontrivial prime-order powers enlarges the agreement set. For each resulting pair with different kernels the enlarged set is realized by distinct irreducible inductions. Indeed choose $\theta_1/\theta_1^\sigma=uv$ by Lemma~\ref{lift} and set $\theta_2=\theta_1/u$. The two rotations $uv,v/u$ are nontrivial and the determinants agree, including at the outside representative $c$. If the kernels coincide, keep $u$ and choose once and for all a $v$ avoiding $1,u,u^{-1}$ in the infinite group $D_K$ instead. This still covers all the rows under consideration. The choices are finite in number. Finally, for an equal-determinant collision involving an induction outside $\Ef$ from $K$, the other form agrees on all rows with its own $\kappa_K$-twist. Either this gives a distinct pair within one of the families just treated, or that form too is induced from $K$. This finishes the common-character reduction.
+
+In a remaining unequal-determinant comparison choose the member outside $\Ef$, induced from imaginary $K$. The determinant ratio is even at $c$. If it has even order, its quadratic power gives an equal-determinant collision by twisting this member. It cannot be a self-twist because the only nontrivial one is odd. Otherwise take a power $\beta$ of odd prime order. Traces must vanish on the sampled rows in $J_i$. The rotation character takes the value $-1$ there, hence so does its dyadic component. Conversely a nontrivial dyadic $\lambda$ gives precisely $E_i(\lambda)$ by comparing the induction of Lemma~\ref{lift} with its $\beta$-twist. For $\lambda=1$ there are no sampled rows in $J_i$, so any irreducible induction from $K$ and its $\beta$-twist suffice.
+\end{proof}
+
+A finite union of powers gives a finite integral combination of sequences $r^k$ with rational $r$ by inclusion-exclusion. Thus $H$ is rational. If $2\notin S$ there are only finitely many dyadic characters in each $D_K$, and if $S=\{2\}$ there are no indices $i$. This proves the rational cases of Theorem~\ref{poles}.
+
+\section{Separating the deep characters}
+Henceforth $2\in S$ and $S$ contains an odd prime. There is at least one imaginary field and at least one index. Put
+\[
+  a_i=\mu(J_i)=\frac{b_i-1}{2b_i},\qquad q_i=\mu(N_i)=1-a_i.
+\]
+Thus $q=\max q_i$ in Theorem~\ref{poles}. Conditional on $J_i$, the image in $A_{K,2}=\Z_2\oplus T_K$ is Haar, since the $\beta$ coordinate on $H_K$ has coprime order. Fix splittings and a common $e\ge1$ with $2^e T_K=0$. Define the depth of $\lambda$ as the integer $l\ge0$ for which its restriction to the free summand has order $2^l$. All row sets at depths $l>L\ge e$ are contained in
+\begin{equation}\label{envelope}
+ R_{i,L}=N_i\cup\{g\in J_i:x_K(g)\in 2^{L+1-e}\Z_2\},
+\end{equation}
+where $x_K$ is the free projection. This follows by raising the equation $\lambda=-1$ to $2^e$. These clopen envelopes have mass tending to $q_i$.
+
+\begin{lemma}\label{overlap}
+Fix $i$ with $q_i=q$. No member of $\mathcal B$ contains $N_i$, except possibly a set $E_i(\lambda)$ with quadratic $\lambda$. For $j\ne i$, if $E_j(\lambda')$ contains $N_i$, it too equals such a quadratic set for $i$.
+\end{lemma}
+\begin{proof}
+If an agreement set contains $N_i$, the pair agrees on $\ker\beta$. Restriction and induction, or the character inner product on this subgroup, show the pair differs by a nontrivial power of $\beta$, since
+\[
+  \langle\rho,\rho'\rangle_{\ker\beta}
+       =\sum_{\chi\in\langle\beta\rangle}
+                    \langle\rho,\rho'\otimes\chi\rangle_G .
+\]
+In particular the determinant ratio generates the same line. The trace of each member must vanish on the outside cosets of $H_K$ where $\beta\ne1$. To see that $\kappa_K$ is a self-twist, let $M=H_K\cap\ker\beta$. If there were no such self-twist the restriction to $M$ would be irreducible by the displayed inner product argument for $G/M$, as only quadratic self-twists are possible. Then on each coset of $M$ the mean of $|\tr\rho|^2$ would be one by matrix coefficient orthogonality. This contradicts the vanishing, so $\rho$ is induced from $K$.
+
+In the finite list the determinant and induction conditions force a member of $\Ef$ induced from imaginary $K$, necessarily with four-group image. Its agreement set with that twist is exactly $E_i(\lambda)$ for its quadratic rotation. For $E_j(\lambda')$ with $\lambda'\ne1$ use the realizing pair in Proposition~\ref{core}. The determinant forces the same odd line, so the two inducing fields differ. A second self-twist again forces four-group image. Finally distinct $N_i,N_j$ never contain one another. The quadratic and odd character coordinates are independent, and two distinct quadratic characters or two distinct odd prime-order lines permit independent choices of their respective values.
+\end{proof}
+
+Write $P_i(k)$ for the probability of the union over all $\lambda$ at $i$, and $P_{i,L}(k)$ for its truncation to depths at most $L$. Let $B_L(k)$ be the probability of the total union truncated at that same depth, including $\mathcal B$.
+\begin{proposition}\label{separate}
+For some fixed $L\ge e$ and $\epsilon>0$ one has
+\[
+ f_k=B_L(k)+\sum_{q_i=q}\big(P_i(k)-P_{i,L}(k)\big)
+                   + O((q-\epsilon)^k).
+\]
+\end{proposition}
+\begin{proof}
+First choose $L_0$ so the envelopes at nonmaximal indices have mass strictly below $q$, and the intersections of envelopes at different maximal indices also have mass strictly below $q$. This is possible by \eqref{envelope} and incomparability of the $N_i$. For a maximal $i$ only finitely many row sets remain to check from $\mathcal B$ and the other indices of depth $\le L_0$. Each either contains $N_i$, in which case Lemma~\ref{overlap} puts it in the own-index truncation, or intersects $N_i$ in mass strictly below $q$ by clopenness. Enlarge $L\ge L_0$ to retain this strict inequality with $R_{i,L}$ for the latter finite list. The intermediate depths at other indices are already in their $L_0$ envelopes.
+
+Now the part counted by $P_i-P_{i,L}$ is disjoint from the own-index truncation and lies in $R_{i,L}^k$. Its intersections with the total truncated union and with other such parts are covered by finitely many powers of row sets of mass strictly below $q$. The entire omitted contribution at nonmaximal indices has the same bound. The union bound gives the formula with a uniform positive gap.
+\end{proof}
+
+\section{An exact increment for one obstruction}
+Fix a maximal index and write $T=T_K$. Conditional on $n\ge1$ sampled rows in $J_i$, we have $n$ independent uniform elements of $\Z_2\oplus T$. The rows outside $J_i$ impose no conditions. Define $b_j(n)$ as the probability that in
+\[
+                        M_j=(\Z/2^j\Z)\oplus T
+\]
+some character takes the value $-1$ on all $n$ projected elements. Depth at most $j$ is exactly this finite problem.
+
+\begin{lemma}\label{increment}
+Let $Y$ be the subgroup of $T$ generated by $n-1$ independent uniform samples. Then, for $j\ge1$,
+\[
+ b_j(n)-b_{j-1}(n)=
+                2^{-jn}\frac{\E\big[|Y|\cdot|Y[2^j]|\big]}{|T|}.
+\]
+\end{lemma}
+\begin{proof}
+Replace the sampled elements by the first element $w$ and the differences from it, still independent uniform elements. Let $D$ be the span of the differences. A witnessing character exists precisely when $w\notin D$, since a nonzero element of a finite abelian $2$-group can be sent to $-1$ by a character (separate it and take a power). The new event relative to the preceding depth requires $D$ to miss $s=(2^{j-1},0)$ and $w\in s+D$.
+
+The subgroup $D$ misses $s$ precisely when it meets the cyclic summand trivially. Equivalently it is the graph of a homomorphism $Y\to\Z/2^j\Z$ over the projection of the differences. Conditional on the torsion differences there are $|Y[2^j]|$ such assignments of the free differences, all distinct because the projected differences generate $Y$. There are $2^{j(n-1)}$ possible assignments in total. Given a graph, the coset for $w$ has probability $|Y|/(2^j|T|)$. Multiplication proves the formula.
+\end{proof}
+
+Define an integral polynomial using the abstract dual $T^\vee$ and $r(B)=\dim_{\F_2}B[2]$,
+\begin{equation}\label{poly}
+ P_T(X)=\sum_{B\le T^\vee}
+   \frac{|T|}{|B|}\prod_{i=1}^{r(B)}(1-2^{i+1})\,
+                         X^{\log_2 |B|}.
+\end{equation}
+For $j\ge e$ the expectation factor in Lemma~\ref{increment} is $\E |Y|^2/|T|=P_T(2^{-n})$.
+
+\begin{proof}[Proof of the polynomial identity]
+For a finite abelian $2$-group $M$,
+\[
+ |M|^{-2}=\sum_{B\le M}|B|^{-2}\prod_{i=1}^{r(B)}(1-2^{i+1}).
+\]
+Indeed invert $|M|^{-2}$ on the subgroup lattice. The subgroup M\"obius function for $A\le B$ is zero unless $B/A$ is elementary abelian of rank $j$, when it is $(-1)^j2^{\binom j2}$. This follows by the defining recursion, since the elementary subgroups lie in the $2$-torsion and the Gaussian identity
+\[
+       \sum_j \genfrac{[}{]}{0pt}{}{r}{j}_2(-1)^j2^{\binom j2}t^j
+                     =\prod_{i=0}^{r-1}(1-2^it)
+\]
+vanishes at $t=1$ for $r>0$. The identity itself follows by multiplying one factor at a time. Counting elementary quotients of $B$ via $B/2B$ and using $t=4$ gives the inversion stated above. Apply it to $M=Y^\perp\le T^\vee$, noting $|Y|^2/|T|=|T|/|M|^2$ and $\Prob(B\le M)=|B|^{-(n-1)}$.
+\end{proof}
+
+\begin{lemma}\label{sign}
+The integer $P_T(1)$ is odd and has sign $(-1)^{r(T)}$.
+\end{lemma}
+\begin{proof}
+Only $B=T^\vee$ contributes an odd term. Let $W_r$ be the sum of absolute weights in \eqref{poly} over subgroups of rank $r$. For $r<r(T)$, each such subgroup can be enlarged by one outside element of order two. Its new weight is $(2^{r+2}-1)/2$ times the old one. A resulting rank-$(r+1)$ group has $2^{r+1}-1$ index-two subgroups, so even assigning just one enlargement per group gives
+\[
+              W_{r+1}\ \ge\
+           \frac{2^{r+2}-1}{2(2^{r+1}-1)}W_r>W_r .
+\]
+An alternating sum of strictly increasing positive terms has the sign of its last term.
+\end{proof}
+
+\section{Poles and the recurrence obstruction}
+For $n\ge1$ put $X=2^{-n}$. Summing Lemma~\ref{increment} above $L\ge e$ gives the exact conditional tail
+\[
+               b_\infty(n)-b_L(n)=
+            \frac{X^{L+1}P_T(X)}{1-X}=\sum_{j>L}w_j(T)X^j .
+\]
+Every finite-order witness occurs at finite depth. For $n=0$ the difference is zero since both events hold. The coefficients $w_j(T)$ equal $P_T(1)$ once $j\ge L+1+\log_2|T|$. Taking the binomial distribution of $n$ into account gives
+\begin{equation}\label{series}
+ P_i(k)-P_{i,L}(k)=\sum_{j>L} w_j(T_K)\big((q+a2^{-j})^k-q^k\big).
+\end{equation}
+The subtraction removes the case of zero sampled rows in $J_i$ and guarantees absolute convergence.
+
+By Proposition~\ref{separate}, up to a rational function with finitely many simple poles and a function analytic on $|z|<1/(q-\epsilon)$, the series $F$ equals
+\[
+ \sum_{q_i=q}\sum_{j>L}w_j(T_K)
+              \left(\frac1{1-p_jz}-\frac1{1-qz}\right).
+\]
+The inner difference is $O(2^{-j})$ uniformly on compact sets avoiding its poles and their limit, by putting it over a common denominator. This proves normal convergence there and justifies the generating series identity first near zero, then meromorphically on $|z|<1/q$ by continuation. For all sufficiently large $j$ the coefficient of $(1-p_jz)^{-1}$ is exactly
+\begin{equation}\label{weight}
+              W_S=L_b(\X)\sum_{K\ {\rm imaginary}}P_{T_K}(1).
+\end{equation}
+By \eqref{rank} and Lemma~\ref{sign} the summands have the same sign, proving noncancellation. The complex residue is $-W_S/p_j$.
+
+A solution of a nonzero polynomial-coefficient linear differential equation can have finite singularities only among the zeros of its leading coefficient. Hence $F$ is not D-finite. Equivalently the sequence admits no eventual nontrivial linear recurrence with polynomial coefficients, as also follows by multiplying a proposed recurrence by $z^k$ and using $z\,d/dz$ to encode $k$, then differentiating away the finite initial polynomial. This completes Theorem~\ref{poles}.
+
+\begin{corollary}
+In the mixed case neither $(f_k)$ nor $(f_k-h_k)$, even after deleting finitely many initial terms, is a moment sequence of a finite complex measure on $[0,1]$.
+\end{corollary}
+\begin{proof}
+Such a measure would give the continuation $\int(1-tz)^{-1}\,\dd\mu(t)$ in the upper half-plane. At $z=(1+i\varepsilon)/p_j$, multiply by $1-p_jz$ and let $\varepsilon\downarrow0$. The multiplier inside the integral is bounded by $\sqrt{1+\varepsilon^2}$, so dominated convergence identifies the limit with the atom at $p_j$. These infinitely many atoms would all have mass $W_S$, or $p_j^m W_S$ after shifting by $m$ terms, impossible for finite total variation.
+\end{proof}
+
+\subsection{Continuation beyond the first accumulation point}
+The first accumulation point need not prevent continuation through the upper or lower half-plane. In fact there is the following general restriction.
+\begin{proposition}\label{global}
+There is a compact countable set $D\subset[0,1]$ whose iterated derived set is empty after finitely many steps, such that $F$ continues meromorphically to
+\[
+                  \C\setminus\{1/t:t\in D',\ t>0\}.
+\]
+Here $D'$ is the set of accumulation points of $D$. Poles there are at most simple and lie among the reciprocals of isolated positive elements of $D$.
+\end{proposition}
+\begin{proof}
+Normalize a character of depth $l\ge1$ by an odd power so that its free component is $x\mapsto x/2^l$ in additive $\Q_2/\Z_2$ notation. Write $\tau$ for its remaining character on $T_K$, allowing any $\tau$ also at depth zero with zero free component. For fixed $i,\tau$, abbreviate the row sets to $E_l$. Then
+\[
+             \bigcup_{l\ge0} E_l^k
+     =E_0^k\ \sqcup\ \bigsqcup_{l\ge1}(E_l^k\setminus E_0^k).
+\]
+Indeed a tuple outside $E_0^k$ has a row in $J_i$ with $1/2-\tau(t)\ne0$. At that row the order of $x/2^l$ must equal this fixed nontrivial order, determining $l$ uniquely if a solution exists.
+
+Apply inclusion-exclusion over the finitely many indices $(i,\tau)$ and the finite core. For each intersection, use the displayed disjoint unions, expanding the subtractions only within each fixed vector of depths. Every resulting term is an integral combination of $m^k$ for masses $m$ of intersections of single-row sets. In the generating function replace each by $(1-mz)^{-1}$. These masses, over every expansion, belong to a finite union $D$ of continuous images of finite products of $\{0,1,\ldots,\infty\}$, with the one-point compactification topology. Indeed $E_l$ tends in measure to $N_i$ by \eqref{envelope}. Such products have finite derived length, since each successive derivative requires another infinite coordinate. A continuous image of a compact metric space has its derived set contained in the image of the derived set, by taking convergent subsequences of preimages. Thus $D$ has the required property.
+
+For a vector with largest positive depth $l$, pair the terms differing by inclusion of $E_0$ at that index. Their masses differ by at most $\mu(E_l\setminus E_0)\le2^{-l}$ by uniformity of the free coordinate. The differences of their resolvents are therefore $O(2^{-l})$ on compact sets off the reciprocal set. The number of vectors with maximum $l$ is polynomially bounded. This proves normal convergence in the grouped expansion and justifies the identity near zero. For isolated $t\in D$, take $\delta>0$ separating $t$ from $D\setminus\{t\}$. In any pair with $2^{-l}<\delta$ either neither mass is $t$ or the terms cancel. Thus only finitely many nonzero pairs can produce the pole at $1/t$ for $t>0$, and the other terms converge normally near that point. This proves the claimed meromorphic continuation.
+\end{proof}
+
+\section{The first mixed example}
+Let $S=\{2,3\}$. Here $V$ is generated by the characters for $-1,2,-3$, only the line for $2$ admits a quartic lift, and $\X[3]$ has dimension one by the rational local unit groups. We record the field calculation. Write $C_m=\Z/m\Z$.
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$K=\Q(\sqrt d)$, $d$ & $-1$ & $-2$ & $-3$ & $-6$ & $2,\ 3$ & $6$\\
+\midrule
+$\dim_{\F_3}D_K[3]$ &1&1&2&1&0&1\\
+$T_K$ (imaginary only) & $C_4$ & $C_2$ & $C_2$ & $C_2$ & --- & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Class field calculation.}
+In the imaginary case the image of transfer from $G^{\rm ab}$ equals $(1+\sigma)H_K^{\rm ab}$ since $c$ splits the extension and transfers to $1$. For real $K$ these images agree on odd parts, since the transfer modulo the latter subgroup is killed by two. By reciprocity transfer is diagonal inclusion of rational id\`eles. The rational class number is one, so one quotients the local unit groups at $2,3$ by the rational units at the corresponding places and then by the diagonal global units of $K$. Write $U_p=(\OO_K\otimes\Z_p)^\times/\Z_p^\times$. Real signs do not affect odd parts. The remaining quotient beyond this local contribution is the class group of $K$. Minkowski's bound gives class number one except for $-6$. In the real case $6$, the prime over two is principal by $2+\sqrt6$. For $-6$, the primes over $2,3$ generate, their product is $(\sqrt{-6})$, their squares are principal and norm two is impossible. Thus the class number there is two.
+
+For $d=-1$, $U_2=C_2\times\Z_2$ with the finite factor generated by $i$. Indeed after multiplication by a power of $i$ and by a rational unit we have $1+xi$ with $x\in2\Z_2$. For $d=-2,-6$ the representatives are $1+x\sqrt d$ with $x\in\Z_2$. In each indicated range squaring sends $x$ to $2x/(1+dx^2)$ and increases its valuation by exactly one. The smallest permitted valuation thus generates each finite reduction of this parameter subgroup, giving $\Z_2$. For $d=-3$ the residue contributes $C_3$ and the remaining group is $C_2\times\Z_2$. Indeed the subgroup from $1+4\OO_{K,2}$ modulo rational units is $\Z_2$ by logarithms and has index two in the principal part. The class of $\sqrt{-3}$ splits that index since $\sqrt{-3}=2\omega-1$ for $\omega=(1+\sqrt{-3})/2$. In the real fields $2$ is ramified, so there is no dyadic contribution of order three.
+
+At $3$ the unramified cases $d=-1,-2,2$ give respectively a residue quotient $C_4,C_2,C_4$, each with a free $\Z_3$ by logarithms. For $d=\pm3,\pm6$ the representatives are $1+x\sqrt d$ with $x\in\Z_3$, and $x\in3\Z_3$ gives a $\Z_3$ subgroup of index three. For $-3$ the root of unity of order three splits the quotient. For $-6$ cubing the element with $x=1$ gives $x=3/17$, a generator of the subgroup, so there is no extra torsion.
+
+For $-1$ the diagonal global unit $i$ eliminates the dyadic $C_2$ and leaves the order-four factor coming from $U_3$. For $-3$ the diagonal cube root eliminates one of the two order-three factors. For $-6$ adjoining the class group of order two to the free local $\Z_2$ gives $\Z_2\oplus C_2$ by \eqref{rank}, since a nonsplit extension would be procyclic. In the real fields the fundamental units for $2,3,6$ are $1+\sqrt2,2+\sqrt3,5+2\sqrt6$ respectively, obtained from the smallest solutions of the norm equations. For $2$ the fourth power is $17+12\sqrt2$ and generates the principal quotient at $3$. For $3,6$ the ratios of the irrational to the rational coefficient are nonzero modulo three. Their cubes are $26+15\sqrt3$ and $485+198\sqrt6$, giving ratio valuations one and two. Thus the residual indices at three are respectively one and three. This proves the table.
+
+\paragraph{Substitution.}
+There are six odd planes. Every imaginary quadratic occurs in three planes, every real quadratic in two. The four imaginary line counts are $1,1,4,1$, and only $6$ contributes a real line. Thus
+\[
+  A_0=6,\quad A=10,\quad B_0=3(1+1+4+1)+2=23,\quad
+  B=29,\quad C=\binom42=6.
+\]
+Finally $P_{C_2}(X)=2-3X$ and $P_{C_4}(X)=4-6X-3X^2$. Thus the eventual pole weight is $-5+3(-1)=-8$. The negative sign is consistent with the moment obstruction even though every coefficient $f_k$ is nonnegative.
+
+\section{Exact distances for the cubic of discriminant \texorpdfstring{$-23$}{-23}}\label{cubic}
+There is a direct interpretation of simultaneous tests as error correction. For a finite prime list, let the distance between two forms be the number of entries at which their coefficients differ. Write $D$ for the minimum over distinct forms, and $D_f$ for the minimum when one form is fixed at $f$. Exact recovery in the presence of up to $e$ arbitrarily changed coefficients requires disjoint Hamming balls of radius $e$, equivalently distance greater than $2e$. For $D_f$ this compares the ball around $f$ with every other ball. The prime list itself need not be random.
+
+We work in $\mathcal F(\{23\})$ and let $f=\eta(z)\eta(23z)$. The classical identity \cite[\S2.1.2]{Serre} gives
+\[
+             a_p(f)=\#\{x\bmod p:x^3-x-1=0\}-1
+                    \qquad(p\ne23).
+\]
+Our question is the frequency with which a list recognizes this form among \emph{all} powers of $23$, and how much the answer changes if we require separation of every pair.
+
+\begin{theorem}\label{distance}
+For a uniformly sampled tuple in the limiting sense of \S1, let $s$ count the primes splitting in $K=\Q(\sqrt{-23})$. Then $s$ has distribution $\mathrm{Bin}(k,1/2)$. Conditional on $s$, the marginal laws of $D$ and $D_f$ are the laws of minima of three independent binomial variables with $s$ trials and the following success probabilities.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Comparison & First scalar & Second scalar & Inducing characters\\
+\midrule
+All pairs, $D$ & $10/11$ & $22/23$ & $44/69$ \\
+Fixed cubic, $D_f$ & $10/11$ & $22/23$ & $22/23$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+With equal nebentypus, or when comparing only non-twist pairs, keep only the last column. For a single random prime the respective unrestricted success densities are $440/1587$ and $220/529$. The minimum natural density of disagreement over distinct pairs is $22/69$, and over pairs involving $f$ it is $5/11$.
+\end{theorem}
+
+For example, writing $Q(s,t,r)=\Prob(\mathrm{Bin}(s,t)>r)$, the exact probability of distinguishing $f$ even with $e$ errors is
+\[
+       2^{-k}\sum_{s=0}^k\binom{k}{s}
+                     Q(s,10/11,2e)\, Q(s,22/23,2e)^2.
+\]
+The following are the smallest $k$ at which the corresponding limiting success probability reaches each percentage. They follow by exact binomial summation, independently checked by propagating the three distances with each coordinate capped at $2e+1$. The probabilities are nondecreasing by adjoining a row.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Comparison & Errors $e$ & $95\%$ & $99\%$ & $99.9\%$\\
+\midrule
+Fixed cubic &0&6&9&12\\
+&1&13&16&21\\
+&2&18&22&28\\
+\midrule
+All pairs &0&9&13&19\\
+&1&18&23&31\\
+&2&26&33&41\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are limits for random lists. A deliberately chosen list can do better, as with $p=2$ alone with no errors \cite{Prior}.
+
+The two inducing-character counts in Theorem~\ref{distance} are generally dependent on each other. Independence is asserted within each row.
+
+\subsection{The family at 23}
+We include the needed classification from \cite{Prior} with short certificates for the finite exclusions. Write $C_m=\Z/m\Z$. The class number of $K$ is three by the reduced forms $(1,1,6),(2,\pm1,3)$. Set
+\[
+       R=\Z_{23}^\times/\{\pm1\}\simeq C_{11}\times\Z_{23},
+       \qquad B=A_K\simeq C_3\times\Z_{23}.
+\]
+Indeed transfer kills the rational local units as in \S9. For the remaining local factor the logarithm on $1+\sqrt{-23}\OO_{K,23}$ is an isomorphism onto $\sqrt{-23}\OO_{K,23}$ since $1/2>1/(23-1)$. Quotienting by rational principal units leaves one copy of $\Z_{23}$, and the class group has coprime order.
+
+\begin{lemma}\label{tower}
+All forms in this family are uniquely parametrized by
+\[
+             \chi\otimes\Ind_{H_K}^G\theta,\qquad
+             \chi\in R^\vee,\quad 1\ne\theta\in B^\vee
+                             \quad(\theta\ \mathrm{modulo\ inversion}).
+\]
+\end{lemma}
+\begin{proof}
+The only quadratic field allowed is $K$. We first exclude the three exceptional projective images. A cyclic cubic quotient is impossible by Kronecker--Weber, excluding $A_4$. An $S_4$ quotient has an $S_3$ resolvent. The unique cubic line of $B^\vee$ gives the only possible $S_3$ extension, since its cubic character over $K$ is inverted. It is the splitting field of $X^3-X-1$, irreducible modulo two with discriminant $-23$.
+
+Write $L=\Q(t)$ for $t^3=t+1$. An $S_4$ lift would give a nontrivial square class of $L$, of square norm and unramified outside $23$ and infinity. Indeed $S_4=V_4\rtimes S_3$ with $V_4$ the even-sum plane of $\F_2^3$. The plane component is a cocycle nonzero on the kernel of the resolvent and hence nonzero in cohomology. The permutation module splits as this plane plus constants. Shapiro's lemma and Kummer theory identify the plane summand of $H^1$ with the norm kernel on square classes, as coordinate sum induces corestriction. The cocycle factors through the group with the stated ramification.
+
+Minkowski's bound is less than two for $L$. There are two primes above $23$ from the factors $(X-3)(X-10)^2$ modulo $23$, since the discriminant is squarefree. The unit square classes have dimension two and the two prime valuations add two dimensions. Norm hits both $-1$ and $23$ by restriction from $\Q$, leaving a plane. Its basis is $t$ and $w=23(3t^2-1)$, of norms $1,23^4$. Indeed $w$ has odd valuation at the simple root, and $t$ is a nonsquare already modulo four. None of $t,w,tw=69+46t$ is a square modulo four, by squaring the eight elements $a+bt+ct^2$ for $a,b,c\in\{0,1\}$. This contradicts unramifiedness at two. In an unramified extension the residue of a square root of one of these units lies in the base residue field by uniqueness. A lift of the residue in the base is therefore a square root modulo four.
+
+For $A_5$ inertia at $23$ is tame. It cannot have order five, since Frobenius must act by the $23$rd power while the normalizer acts by $\pm1$ on a five-cycle. Trivial inertia would give an everywhere finitely unramified nontrivial field, impossible by Minkowski. The other cycle types give discriminant $23^2$ in degree five, by tame inertia orbits and the square discriminant. Oddness makes complex conjugation a double transposition. Thus the quintic has signature $(1,2)$, contradicting Hunter's minimum discriminant $1609$ \cite[Theorem 3]{Hunter}.
+
+For an independent finite certificate, projecting the Minkowski lattice orthogonally off $1$ in the metric $\sum|\sigma(\alpha)|^2$ gives covolume $\sqrt{529/5}$ in dimension four. By the Hermite constant $\gamma_4=\sqrt2$, translating and negating as necessary, there is a nonrational integer with minimal polynomial
+\[
+             X^5+aX^4+bX^3+cX^2+dX+e,\quad a=0,1,2
+\]
+and sum of squared root moduli $\le(2116/5)^{1/4}+a^2/5$. Here degree five follows from primality, and the trace contribution is $a^2/5$. The bound is below five for $a=0,1$, impossible by the norm and AM--GM. For $a=2$ it is below six, so $|e|=1$ and $|d|\le7$ by the elementary symmetric mean bound $5(6/5)^2$. The next power sums give $|a^2-2b|<6$, $|-a^3+3ab-3c|<15$, hence $|b|\le5, |c|\le12$. Of the 1500 tuples in this box satisfying both inequalities only $(a,b,c,d,e)=(2,3,-1,7,1)$ has positive discriminant divisible by $529$. Its discriminant $7850889$ is nonsquare. The supplied \texttt{check\_23.py} verifies this short enumeration by two determinant formulas, allowing arbitrary index of the polynomial order. This excludes $A_5$.
+
+It remains to normalize an induction. The determinant divided by $\kappa_K$ is even, so has a unique even square root $\chi$ since $R$ has only odd-order finite quotients. Untwisting leaves determinant $\kappa_K$, hence the inducing character factors through $B$. Every nontrivial character of $B$ gives an odd irreducible induction since it has odd order and is inverted. The determinant determines $\chi$, and the restriction to $H_K$ determines $\theta$ up to inversion. In particular $f$ corresponds to the nontrivial cubic line with $\chi=1$, by the classical trace identity.
+\end{proof}
+
+\subsection{The three distances}
+At split primes let $x\in R$ be the rational coordinate and $y\in B$ the class of either prime above the given prime, defined up to sign. Conditional on splitting, the coordinates are independent Haar for the conditions used here. On $H_K$ the first quotient is full since its finite quotients have odd order. The second is full by definition. Any common quotient through which these maps on $H_K$ agree would have both trivial and inversion action of conjugation, hence be trivial. All events below are unchanged by switching the chosen prime. This proves independence by finite Chebotarev. Inert primes give only zeros.
+
+Write $R_l$ for the kernel of the quotient of order $l=11,23$ in $R$ and $B_j$ for that of order $j=3,23,23^2,\ldots$ in $B$. On split rows the trace is $\chi(x)(\theta(y)+\theta(y)^{-1})$. The real factor is nonzero and the scalar ratio has odd order. Thus equality requires equality of scalar values and equality of inducing values up to inversion. Scalar disagreement for a nontrivial quotient character contains one of the conditions $x\notin R_l$, each realized by twisting alone.
+
+For distinct inducing parameters, agreement requires $y$ in the union of the kernels of $\theta_1/\theta_2$ and $\theta_1\theta_2$. Both are nontrivial, so that union lies in $B_3\cup B_{23}$. The bound is attained by taking $\theta_1=\psi\tau$, $\theta_2=\psi\tau^{-1}$ for characters $\psi,\tau$ of orders $3,23$. For the cubic itself a different parameter must have nontrivial $23$-part, since there is just one nontrivial pure cubic up to inversion. Both kernels therefore lie in $B_{23}$, attained in union by comparing $\psi$ with $\psi\tau$.
+
+These containments and attaining pairs prove deterministic identities for $D,D_f$. Take the minimum of the numbers of split rows outside $R_{11}$, outside $R_{23}$, and outside $B_3\cup B_{23}$ or $B_{23}$ respectively. Distinct inducing parameters give distinct twist classes since their rotations are their squares and squaring is injective on the odd-order dual. With equal determinant only the third count remains. For non-twist pairs the inducing parameters must differ up to inversion. An additional scalar change cannot decrease the distance and the third count is attained with unchanged scalar. The three counts have the asserted conditional laws by independence, and the minimum prime densities follow by the same containments. This proves Theorem~\ref{distance}. \hfill$\square$
+
+\subsection{Individual forms deeper in the tower}
+For a fixed form with inducing parameter $\theta=\psi\tau$, $\psi$ of order dividing three and $\tau$ of order $23^r$, $r\ge1$, the last count can still be given explicitly. For a subset $A$ of $B$, let $n(A)$ count the split rows outside $A$. Replace that last count by
+\[
+ \begin{cases}
+  \min(n(B_{23}),n(B_3)) & \psi=1,\\
+  \min(n(B_{23}),n(B_3\cup B_{23^r})) & \psi\ne1 .
+ \end{cases}
+\]
+Indeed a change between trivial and nontrivial cubic part forces agreement inside $B_3$, achieved by keeping $\tau$. With both cubic parts trivial the two kernels are nested and lie inside $B_{23}$. With both nontrivial choose matching cubic parts by inversion. If the respective $23$-orders of $\tau/\tau'$ and $\tau\tau'$ are $23^a,23^b$, then $a\ge1$ and agreement is on $B_{23^a}\cup(B_3\cap B_{23^b})$, with $B_1=B$. When $b\ge1$ this lies in $B_{23}$. When $b=0$, one has $\tau'=\tau^{-1}$ and $a=r$, giving the other set exactly. In every case the $B_{23}$ alternative is achievable by changing $\tau$ by an order-$23$ factor avoiding cancellation and inversion. The twists of the cubic form therefore maximize the chance of identification. Every other target admits the $B_{23}$ agreement set as well as an alternative containing $B_3$, so its distance cannot be larger on any list.
+
+
+\subsection{Optimal lists, with and without individually useful primes}
+\begin{theorem}\label{lists}
+For $e\ge0$ the minimum length correcting $e$ errors is $2e+1$ for both the fixed cubic and the full family. If every prime in the list must fail by itself even for the fixed cubic, the minimum length for distinguishing the full family is $3e+2$. Among lists of this latter length the smallest possible largest prime is asymptotic to
+\[
+                            \frac{1587}{20}\,e\log e .
+\]
+\end{theorem}
+\begin{proof}
+Mark a row by the three bits indicating its contributions to the three distance counts of Theorem~\ref{distance}. The inert row is $000$. In the unrestricted design the lower bound is the required distance $2e+1$. There are infinitely many $111$ rows, and at that length every row must be $111$. Taking the first such rows also minimizes the largest prime.
+
+Under the additional restriction, each row contributes at most two to the three full-family counts. Thus $2k\ge3(2e+1)$, giving $k\ge3e+2$. Choose $e+1,e,e+1$ rows missing only the first, second, third bit respectively, always with individual failure for the cubic. These types have respective prime densities
+\[
+                     \frac{44}{1587},\quad
+                     \frac{20}{1587},\quad
+                     \frac{30}{1587}.
+\]
+Indeed the first two require success on both inducing coordinates, and the third requires failure on the $23$-part of the inducing coordinate. Multiply by $1/2$ for splitting and use the independent probabilities in Theorem~\ref{distance}. All are positive, proving attainability.
+
+At length $3e+2$ at most $e+1$ misses are allowed in each column, hence at most one row can miss twice and none can miss three times. If all rows miss once, each type occurs at least $e$ times. If there is a double miss, each column has $e+1$ misses, so each singleton type still occurs at least $e$ times. In particular we need the $e$-th prime of the second type. By the prime number theorem for these finite Chebotarev sets, for sufficiently large $e$ at least $e+1$ primes of each other type have appeared by then. Thus that $e$-th prime is the exact optimum eventually, with the asymptotic claimed.
+\end{proof}
+
+\paragraph{Evaluating the bits.}
+Split primes satisfy $p^{11}\equiv1\bmod23$. For such primes the first two bits are $p\not\equiv1\bmod23$ and $p^{22}\not\equiv1\bmod529$ by the structure of the local units and the fact that $-1$ is a nonsquare modulo $23$. To test the last bit, find a primitive solution
+\[
+       4p^3=a^2+23b^2,\qquad \gcd((a-b)/2,b)=1 .
+\]
+It exists since a prime above $p$ has principal cube. Conversely primitivity forces the ideal to be a cube of one of the two primes. In the local units the coefficient of $\sqrt{-23}$ in the logarithm of $1+(b/a)\sqrt{-23}$ has valuation $v_{23}(b)$, since $23\nmid a$ and all higher odd terms have strictly greater valuation. Here cubing preserves the $23$-adic valuation of the free coordinate. Thus $y\notin B_{23^r}$ precisely when $23^r\nmid b$. Also $y\notin B_3$ precisely when $4p=A^2+23B^2$ has no integral solution, by the class group. The program \texttt{distance23.py} uses norms $p$ or $2p$ and divides out an auxiliary prime cube above two in the nonprincipal case. The two primes above two represent the two nontrivial classes and their cubes have generators $(3\pm\sqrt{-23})/2$.
+
+\begin{center}
+\begin{tabular}{@{}rlll@{}}
+\toprule
+$e$ & Fixed cubic & All pairs & All pairs, each prime fails alone for the cubic\\
+\midrule
+0 & $2$ & $2$ & $47,71$\\
+1 & $2,3,13$ & $2,3,13$ & $47,71,139,487,541$\\
+2 & $2,3,13,29,31$ & $2,3,13,29,31$ & $47,71,139,277,487,541,647,859$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These lists minimize length and then the largest prime. For the first two columns simply test the bits up to $31$. For the last, the primes through $859$ failing alone for the cubic and contributing the first bit are precisely $71,487,541,647,859$. The necessary count $2e+1$ in this column certifies the displayed optima. As a further example, at $e=3$ the first six full rows in both unrestricted problems are $2,3,13,29,31,41$. The seventh is $59$ for the cubic and $73$ for the entire family.
+
+
+\section{How errors change the order of the poles}\label{outliers}
+For any $S$ and nonnegative integer $r$ write $f_{k,r}$ for the limiting probability that some distinct pair in $\mathcal F(S)$ disagrees on at most $r$ of the $k$ sampled primes. In particular $f_{k,0}=f_k$. For $r=2e$ this is the probability that a list fails to correct $e$ arbitrary coefficient errors. Put
+\[
+                        F_r(z)=\sum_{k\ge0}f_{k,r}z^k .
+\]
+The following result relates the number of primes allowed in the level to an analytic invariant of the error probabilities.
+
+\begin{theorem}\label{higher}
+Each $f_{k,r}$ exists and is rational. In the rational cases of Theorem~\ref{poles}, $F_r$ is rational for every $r$. Otherwise let $d=|S|$, and let $q,p_j$ be as in that theorem. Then $F_r$ is meromorphic on $|z|<1/q$ with, apart from finitely many exceptions, exactly the poles $1/p_j$. For all sufficiently large $j$ their order is exactly
+\[
+                              1+rd .
+\]
+The leading coefficient with respect to $(1-p_jz)^{-1}$ has sign $(-1)^{d+1}$. In particular no nonzero finite $\C(z)$-linear combination of distinct $F_r$ is D-finite.
+\end{theorem}
+
+\subsection{The reduction with a tolerance}
+For a row set $E$ write $E^{[k,r]}$ for tuples with at most $r$ entries outside it. One may apply Proposition~\ref{core} to any subtuple obtained by omitting up to $r$ positions, so its reduction carries over with $E^k$ replaced throughout by $E^{[k,r]}$. Rationality at fixed $k$ follows from the same finite disjunction and the argument of Proposition~\ref{semi}. A finite list of clopen sets yields a rational generating function. Indeed, in an intersection of $h$ such relaxed events, at most $hr$ rows lie outside the common intersection. Partitioning those rows by membership pattern gives a finite sum of constant multiples of $\binom{k}{t}m^{k-t}$, with $m$ the mass of the common intersection and $t\le hr$ (finite support if $m=0$).
+
+In the mixed case the separation in Proposition~\ref{separate} still holds for the relaxed probabilities, after possibly shrinking $\epsilon$. In fact inclusions of row sets persist, and two intersecting relaxed events have at most $2r$ rows outside the intersection of the underlying sets. The finitely many bounds with masses $<q$ therefore acquire only polynomial factors in $k$, absorbed into a smaller exponential gap. This leaves the full single-index probability for each maximal $i$, up to a rational function and an error analytic on a larger disk.
+
+\subsection{Counting witnesses by the subgroup they generate}
+Fix one such $i$ and use $T=T_K$. Conditional on $n$ rows in $J_i$, we seek a character of $\Z_2\oplus T$ taking value $-1$ on all but at most $r$ of these rows. Work first with characters of the finite quotient $M_l=C_{2^l}\oplus T$, with $l$ arbitrary. We may assume
+\[
+                         n\ge N:=r(d+1)+1.
+\]
+We apply inclusion-exclusion over all nontrivial characters, even when some events repeat. For a nonempty selected set $I$ let $D=\langle I\rangle\le M_l^\vee$ and $s=\dim_{\F_2}D/2D\le d$ by \eqref{rank}. Choose $s$ members of $I$ giving a basis modulo doubling. They generate $D$, since a finite $2$-group equal to its double is zero.
+
+Write $P=D^\vee$ additively. A uniform row projects to a uniform point of $P$ by duality. If the intersection contributes, at least $n-rs>r$ rows meet all $s$ chosen equations. Their projection is a single point $x_0$ because those characters generate $D$. It has order two, and every member of $I$ must take value $-1$ there, since otherwise it misses more than $r$ rows. Thus at most $t\le rs$ projected rows differ from $x_0$. Write these as $x_0+y_1,\ldots,x_0+y_t$ with each $y_h\ne0$, in positional order. For fixed $D,x_0$ and this list of differences put
+\[
+ U=\{\lambda\in D:\lambda(x_0)=-1,\ 
+                 \#\{h:\lambda(y_h)\ne1\}\le r\},
+ \qquad
+ \omega(U,D)=\sum_{\substack{I\subseteq U\\\langle I\rangle=D}}(-1)^{|I|+1}.
+\]
+The contribution of these data is exactly $\omega(U,D)\binom nt|D|^{-n}$, since the exceptional positions can be chosen freely. Conversely every generating subset in this sum has the required intersection. For a fixed selected set the common value is unique, so there is no duplication of its assignments.
+
+\begin{lemma}\label{matroid}
+The weight is zero if $U$ fails to generate $D$, and otherwise has sign $(-1)^{s+1}$ and absolute value bounded in terms of $d$ alone.
+\end{lemma}
+\begin{proof}
+Generation depends only on residues in $D/2D$. None is zero since $\lambda(x_0)=-1$ and $2x_0=0$. Repeated residues collapse to one by summing $(-1)^j\binom mj$ over nonempty selections from $m$ copies. For the remaining spanning set take the alternating sum with signs $(-1)^{|I|}$ over its spanning subsets. This has sign $(-1)^s$. Indeed delete one vector and subtract the corresponding sum for the projections of the others to the quotient by that vector. The deletion term is zero or has sign $(-1)^s$. The projected set spans in rank $s-1$ and has no zero vectors over $\F_2$ because the originals were distinct. After merging repetitions, induction on the number of vectors applies, starting with the empty configuration in rank zero. Reversing sign proves the claim. The bound follows from at most $2^d-1$ distinct residues.
+\end{proof}
+
+Let $c_{j,t}(T,r)$ be the sum of these weights over all subgroups $D$ of order $2^j$ in $(\Q_2/\Z_2)\oplus T^\vee$, all nonzero $x_0\in P[2]$ and ordered lists of $t$ nonzero $y_h\in P$. There are boundedly many $D$ for each $j$, uniformly in $j$. Indeed $B=D\cap T^\vee$ determines the order of the cyclic projection, and a lift of its fixed generator is specified modulo $B$ by an element of $T^\vee/B$. Each such $D$ occurs at all sufficiently large cutoffs $l$. Since there are at most $2^d$ choices of $x_0$, the same argument gives the uniform bound $O_{T,r}(2^{jt})$ on the sum of absolute grouped weights. Passing to the limit over $l$, the single-index conditional probability for $n\ge N$ is consequently
+\begin{equation}\label{tolerated}
+             \sum_{j\ge1}\ \sum_{t=0}^{rd}
+                   c_{j,t}(T,r)\binom nt\,2^{-jn}.
+\end{equation}
+The convergence is absolute after the indicated grouping because $n>rd$.
+
+\subsection{The highest order survives}
+For $r>0$ only subgroups of rank $d$ can contribute at $t=rd$. By Lemma~\ref{matroid} all nonzero contributions then have the same sign. Such a contribution always exists for large $j$. Take the direct product of $T^\vee$ with the cyclic subgroup of order $2^j/|T|$ in the first factor. Choose cyclic generators for the resulting $d$ factors. In the dual let $x_0$ be the sum of the $d$ coordinate involutions, and take as differences $r$ copies of each coordinate involution. Every generator takes $-1$ at $x_0$ and misses exactly $r$ exceptional rows. Thus $U$ generates $D$.
+
+Average \eqref{tolerated} over $n\sim\mathrm{Bin}(k,a)$, writing $q=1-a$. Contributions with $n<N$ yield a rational function with possible pole only at $1/q$. Each weight in \eqref{tolerated} multiplies the following generating function, by summing over $k$ before $n$.
+\begin{equation}\label{resolvent}
+ \sum_{n\ge N}\binom nt\frac{(a2^{-j}z)^n}{(1-qz)^{n+1}}
+    = \frac{(a2^{-j}z)^t}{(1-p_jz)^{t+1}}
+                -\sum_{n=t}^{N-1}\binom nt\frac{(a2^{-j}z)^n}{(1-qz)^{n+1}} .
+\end{equation}
+On compact subsets of $|z|<1/q$ the left-hand series is $O(2^{-jN})$ for all sufficiently large $j$, since its geometric ratio apart from the polynomial factor tends uniformly to zero. This proves normal convergence of the grouped tail, justifies the identity near zero and yields continuation by the right side. The finitely many omitted rational terms from truncation and the finite core cannot affect any sufficiently late pole. At such a pole the exact coefficient is
+\begin{equation}\label{top}
+ \lim_{z\to1/p_j}(1-p_jz)^{1+rd} F_r(z)
+ = \left(\frac{a2^{-j}}{p_j}\right)^{rd} L_b(\X)
+                       \sum_{K\ {\rm imaginary}} c_{j,rd}(T_K,r).
+\end{equation}
+Its sign and nonvanishing follow from the preceding paragraph, or Theorem~\ref{poles} for $r=0$. In a finite linear combination the largest tolerance with nonzero rational multiplier has strictly highest pole order, except possibly at finitely many zeros and poles of the multipliers. This proves Theorem~\ref{higher}. \hfill$\square$
+
+
+\subsection{Computing the leading coefficient without inclusion-exclusion}
+For $r\ge1$ fix a full-rank $D$ of order $2^j$ with $P=D^\vee$. For a nonzero involution $v\in P[2]$ define
+\[
+  M_v=\sum_{\substack{h\ge1\\v\in 2^{h-1}P}}
+        \frac{|P[2^{h-1}]|}{2^{h-1}}\big((2^h-1)^r-(2^{h-1}-1)^r\big).
+\]
+This counts ordered $r$-tuples of nonzero elements generating a cyclic group of involution $v$. Indeed the number of cyclic groups of order $2^h$ with that involution is the number of solutions of $2^{h-1}x=v$ divided by the number of generators of each. In each such group one subtracts tuples in its maximal proper subgroup.
+
+\begin{proposition}\label{topcount}
+The contribution of $D$ to $c_{j,rd}(T,r)$ is
+\[
+       (-1)^{d+1}\frac{(rd)!}{(r!)^d}
+                 \sum_{\mathcal V_0}\prod_{v\in\mathcal V_0}M_v ,
+\]
+where the sum is over unordered bases of $P[2]$.
+\end{proposition}
+\begin{proof}
+Suppose $U$ generates $D$ and choose $d$ members giving a basis modulo two. At $t=rd$ every exceptional row must miss exactly one of these generators, and each generator must be missed $r$ times. The differences in the block for generator $i$ lie in the annihilator of all the other generators, which is cyclic since its dual is generated by the image of generator $i$. They generate a nonzero cyclic subgroup with involution $v_i$. The $v_i$ form the basis dual to the selected residues since all generators except the $i$-th kill $v_i$, and the $i$-th cannot kill it. Thus $x_0=\sum_i v_i$. A character nontrivial on $v_i$ is nontrivial on every difference in that block. Consequently each member of $U$ is nontrivial on exactly one of the $v_i$, by its budget and value at $x_0$. Its set of possible residues consists precisely of the dual basis. The weight is therefore $(-1)^{d+1}$.
+
+Conversely choose the involution basis, assign the labelled positions to its $d$ blocks of size $r$ and choose the cyclic tuples counted by the $M_v$. The cyclic subgroups sum directly since any nonzero kernel of their sum map would contain an involution, contradicting independence. On the direct sum take a faithful character on each coordinate trivial on the others, and extend these characters individually to $P$ by finite abelian duality. They satisfy the constraints with $x_0=\sum_i v_i$ and have independent residues, hence generate. The blocks and labels are recovered from each difference by taking the unique involution in the subgroup it generates. This proves the formula without overcounting.
+\end{proof}
+
+For $S=\{2,3\}$ put $Y=2^j$. The sum in \eqref{top} for $j\ge4$ is
+\[
+ \sum_K c_{j,2r}(T_K,r)=
+ \begin{cases}
+ 220-40Y & r=1,\\
+ -81Y^2+528Y+1236 & r=2 .
+ \end{cases}
+\]
+To see this, $D\cap T^\vee$ must have order $2^h$ for $h=1$ or $2$. Lifting a generator of the cyclic projection gives $|T|/2^h$ possibilities, each of type $C_{2^{j-h}}\oplus C_{2^h}$ because $2^{j-h}$ kills $T$. The multiplicities over the four fields are five and one, respectively. For the two involutions having nonzero second coordinate, $M_v$ is $A_1=1$ or $A_2=2\cdot 3^r-1$, according to $h$. For the remaining involution it is $A_h+2^h((2^{j-h}-1)^r-(2^h-1)^r)$. Substitution gives the stated expressions. The coefficient identities here concern the single-index sums. As in \eqref{top}, their interpretation as leading terms of the full generating function holds for all sufficiently large $j$.
+
+
+\paragraph{Reproducibility.}
+The accompanying programs check the cubic distance law by two exact calculations. They also verify the local indices using finite units, the first two counts by enumerating support sets, and the increment formula by exact enumeration on small groups. A two-field probability model checks overlaps including a duplicated quadratic event. These checks do not enumerate the full Galois group. The bounds above concern $k\to\infty$ after the prime cutoff tends to infinity. They give no uniform error term in the cutoff and do not determine the shortest test at $\{2,3\}$.
+
+\disclosure
+
+\begin{thebibliography}{99}\small
+\bibitem{BG} M. Bhargava and E. Ghate, \emph{On the average number of octahedral newforms of prime level}, \href{https://mathweb.tifr.res.in/~eghate/exotic.pdf}{authors' preprint}.
+\bibitem{DS} P. Deligne and J.-P. Serre, \emph{Formes modulaires de poids 1}, Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{7} (1974), 507--530.
+\bibitem{Denef} J. Denef, \emph{The rationality of the Poincar\'e series associated to the $p$-adic points on a variety}, Invent. Math. \textbf{77} (1984), 1--23.
+\bibitem{Hunter} J. Hunter, \emph{The minimum discriminants of quintic fields}, Proc. Glasgow Math. Assoc. \textbf{3} (1957), 57--67. \href{https://doi.org/10.1017/S2040618500033463}{doi:10.1017/S2040618500033463}.
+\bibitem{KW} C. Khare and J.-P. Wintenberger, \emph{Serre's modularity conjecture (I)}, Theorem 10.1 and Corollary 10.2. \href{https://www.math.ucla.edu/~shekhar/papers/results.pdf}{Authors' preprint}.
+\bibitem{Marker} D. Marker, \emph{Model Theory of Valued Fields}, \href{https://homepages.math.uic.edu/~marker/math512-f18/vf-7.pdf}{Ch.~7}, especially Theorem 7.57.
+\bibitem{CFT} J. S. Milne, \emph{Class Field Theory}, \href{https://www.jmilne.org/math/CourseNotes/CFT.pdf}{course notes}.
+\bibitem{Prior} \emph{Prime tests for weight-one newforms of unbounded level}, earlier project draft prepared for C. Mattioni with OpenAI Codex, December 2026.
+\bibitem{Serre} J.-P. Serre, \emph{Lectures on $N_X(p)$}, \S2.1.2, A typical cubic equation. \href{https://www.college-de-france.fr/media/jean-pierre-serre/UPL9140953003901187132_14___Lectures_on_N_X.pdf}{Lecture notes}.
+\bibitem{Trace} \emph{The trace disagreement spectrum below one quarter on $\mathrm{GL}_2$}, companion research draft prepared for C. Mattioni with OpenAI Codex, December 2026, included in the source archive.
+\end{thebibliography}
+\end{document}

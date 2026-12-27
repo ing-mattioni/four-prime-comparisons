@@ -1,0 +1,128 @@
+
+== check_realization.py ==
+First primes 1 mod 288: 577, 1153. Common level 3540790471688.
+n=2: inertia order 4, 16 split rows, disagreement 1/8
+n=3: inertia order 12, 144 split rows, disagreement 1/6
+n=4: inertia order 8, 64 split rows, disagreement 3/16
+n=9: inertia order 36, 1296 split rows, disagreement 2/9
+Independent cubic pair: inertia order 3, disagreement 2/9
+Class groups: -23 has order 3, -4027 has two independent classes of order 3.
+
+== check_spectrum.py ==
+Joint images up to order 96 {'stable': 12453, 'irreducible': 11691, 'V4': 94, 'dihedral twist': 742, 'non-twist': 10665}
+Densities below 1/4 (number of images): 1/8 (2), 1/6 (4), 3/16 (4), 1/5 (4), 5/24 (4), 3/14 (4), 7/32 (4), 2/9 (5), 9/40 (4), 5/22 (4), 11/48 (4), 3/13 (4), 13/56 (4), 7/30 (4), 15/64 (4), 4/17 (4), 17/72 (4), 9/38 (4), 19/80 (4), 5/21 (4), 21/88 (4), 11/46 (4), 23/96 (4), 6/25 (4), 25/104 (4), 13/54 (4), 27/112 (4), 7/29 (4), 29/120 (4), 15/62 (4), 31/128 (4), 8/33 (4), 33/136 (4), 17/70 (4), 35/144 (4), 9/37 (4), 37/152 (4), 19/78 (4), 39/160 (4), 10/41 (4), 41/168 (4), 21/86 (4), 43/176 (4), 11/45 (4), 45/184 (4), 23/94 (4), 47/192 (4)
+S={2}: odd planes 1, 1/8 common 0, absolute 1
+S={2,5}: odd planes 6, 1/8 common 6, absolute 18
+S={2,3,5}: odd planes 28, 1/8 common 84, absolute 132
+S={2,3}: odd planes 6, 1/8 common 6, absolute 10
+Cubic dimensions at S={2,3}: {-3: 2, 2: 0, -6: 1, -1: 1, 3: 0, -2: 1, 6: 1}
+S={2,3}: 1/6 common 23, absolute 29, sample size 34992
+Maximum intersection 1/8 vs 1/8: 1/16
+Maximum intersection 1/8 vs 1/6: 1/12
+Maximum intersection 1/6 vs 1/6: 1/9
+All checks passed.
+
+== check_fields.py ==
+Transfer quotient indices for n = 2, 4, 8, 3
+d = -1   (4, 16, 32, 3)
+d = -2   (4, 8, 16, 3)
+d = -3   (4, 8, 16, 9)
+d = -6   (4, 8, 16, 3)
+d =  2   (4, 8, 8, 1)
+d =  3   (4, 4, 4, 1)
+d =  6   (4, 4, 4, 3)
+
+== check_marginal.py ==
+T=()                L=0..3  H(1)=F(4)=     1  H=[1]
+T=(2,)              L=0..3  H(1)=F(4)=    -1  H=[2, -3]
+T=(4,)              L=0..3  H(1)=F(4)=    -5  H=[4, -6, -3]
+T=(8,)              L=0..4  H(1)=F(4)=   -13  H=[8, -12, -6, -3]
+T=(16,)             L=0..5  H(1)=F(4)=   -29  H=[16, -24, -12, -6, -3]
+T=(2, 2)            L=0..3  H(1)=F(4)=     7  H=[4, -18, 21]
+T=(4, 2)            L=0..3  H(1)=F(4)=    23  H=[8, -36, 30, 21]
+T=(4, 4)            L=0..3  H(1)=F(4)=   103  H=[16, -72, 12, 126, 21]
+T=(8, 2)            L=0..4  H(1)=F(4)=    55  H=[16, -72, 60, 30, 21]
+T=(2, 2, 2)         L=0..3  H(1)=F(4)=   -97  H=[8, -84, 294, -315]
+T=(4, 2, 2)         L=0..3  H(1)=F(4)=  -305  H=[16, -168, 540, -378, -315]
+T=(2, 2, 2, 2)      L=0..3  H(1)=F(4)=  2911  H=[16, -360, 2940, -9450, 9765]
+PASS: 364 finite probabilities (n=1..7), 984 transformed tails (k=0..7, b=3,5,7).
+
+== check_joint.py ==
+PASS shared_parity=False, depths 0..5, lengths 0..8, separated increments 2..5
+PASS shared_parity=True, depths 0..5, lengths 0..8, separated increments 2..5
+
+== check_23.py ==
+Hunter candidates 1500 positive discriminant multiples of 529 [([1, 2, 3, -1, 7, 1], 7850889)]
+Cubic squares mod 4 [(0, 0, 0), (0, 0, 1), (0, 1, 1), (1, 0, 0), (1, 1, 3), (1, 2, 1), (2, 3, 2), (3, 1, 0)]
+Excluded classes [(0, 1, 0), (1, 0, 1), (1, 2, 0)]
+Classical eta product and cubic roots agree at 302 good primes through 2000
+
+== check_cubic.py ==
+PASS d=1, 8602 forms, all targets and unrestricted, both determinant rules, maximal masks and densities k=1..6
+PASS d=2, 4614467 forms, all targets and unrestricted, both determinant rules, maximal masks and densities k=1..6
+
+== check_distance.py ==
+Cubic errors 0 first k for 95%, 99%, 99.9% [6, 9, 12]
+Cubic errors 1 first k for 95%, 99%, 99.9% [13, 16, 21]
+Cubic errors 2 first k for 95%, 99%, 99.9% [18, 22, 28]
+All errors 0 first k for 95%, 99%, 99.9% [9, 13, 19]
+All errors 1 first k for 95%, 99%, 99.9% [18, 23, 31]
+All errors 2 first k for 95%, 99%, 99.9% [26, 33, 41]
+Exact joint distance checks: 152
+
+== distance23.py ==
+Primitive norms and cubic classes verified through 2000, 302 good primes, 145 split.
+Cubic errors 0 optimal [2]
+All errors 0 optimal [2]
+Cubic errors 1 optimal [2, 3, 13]
+All errors 1 optimal [2, 3, 13]
+Cubic errors 2 optimal [2, 3, 13, 29, 31]
+All errors 2 optimal [2, 3, 13, 29, 31]
+Cubic errors 3 optimal [2, 3, 13, 29, 31, 41, 59]
+All errors 3 optimal [2, 3, 13, 29, 31, 41, 73]
+Individually failing cubic and detecting scalar-11 through 1153 [71, 487, 541, 647, 859, 863, 1153]
+Individually failing, errors 0 optimal [47, 71]
+Individually failing, errors 1 optimal [47, 71, 139, 487, 541]
+Individually failing, errors 2 optimal [47, 71, 139, 277, 487, 541, 647, 859]
+Individually failing, errors 3 optimal [47, 71, 139, 277, 461, 487, 541, 647, 859, 863, 1153]
+Split 2 (a,b) (3, 1) scalar11 scalar23 anti3 anti23 (1, 1, 1, 1)
+Split 3 (a,b) (4, 2) scalar11 scalar23 anti3 anti23 (1, 1, 1, 1)
+Split 13 (a,b) (74, 12) scalar11 scalar23 anti3 anti23 (1, 1, 1, 1)
+Split 29 (a,b) (282, 28) scalar11 scalar23 anti3 anti23 (1, 1, 1, 1)
+Split 31 (a,b) (344, 6) scalar11 scalar23 anti3 anti23 (1, 1, 1, 1)
+Split 41 (a,b) (426, 64) scalar11 scalar23 anti3 anti23 (1, 1, 1, 1)
+Split 47 (a,b) (48, 134) scalar11 scalar23 anti3 anti23 (0, 1, 1, 1)
+Split 59 (a,b) (396, 170) scalar11 scalar23 anti3 anti23 (1, 1, 0, 1)
+Split 71 (a,b) (1176, 46) scalar11 scalar23 anti3 anti23 (1, 1, 1, 0)
+Split 73 (a,b) (1226, 48) scalar11 scalar23 anti3 anti23 (1, 1, 1, 1)
+List [2, 3, 13, 29, 31, 41, 59] (all, cubic, 23, 69, 1587) -> [(6, 6), (7, 7), (6, 6), (6, 6), (6, 6)]
+List [47, 59, 71] (all, cubic, 23, 69, 1587) -> [(1, 1), (2, 2), (2, 2), (1, 1), (2, 2)]
+List [2, 5, 7, 13, 19, 29, 47, 59, 71, 73] (all, cubic, 23, 69, 1587) -> [(5, 5), (6, 6), (6, 6), (5, 5), (6, 6)]
+List [103, 127, 199, 271, 367, 449, 491, 577, 619, 727, 863, 907, 1031] (all, cubic, 23, 69, 1587) -> [(4, 4), (5, 6), (4, 4), (4, 4), (4, 4)]
+
+== check_outliers.py ==
+G=(2,), r=1, n=3..7, top for full span=1
+G=(2,), r=2, n=5..9, top for full span=1
+G=(4,), r=1, n=3..7, top for full span=3
+G=(4,), r=2, n=5..9, top for full span=9
+G=(8,), r=1, n=3..7, top for full span=7
+G=(8,), r=2, n=5..9, top for full span=49
+G=(2, 2), r=1, n=4..8, top for full span=-6
+G=(2, 2), r=2, n=7..11, top for full span=-18
+G=(4, 2), r=1, n=4..8, top for full span=-22
+G=(4, 2), r=2, n=7..11, top for full span=-210
+G=(8, 2), r=1, n=4..8, top for full span=-54
+G=(8, 2), r=2, n=7..11, top for full span=-1170
+G=(4, 4), r=1, n=4..8, top for full span=-150
+G=(4, 4), r=2, n=7..11, top for full span=-5202
+G=(2, 2, 2), r=1, n=5..9, top for full span=168
+G=(2, 2, 2), r=2, n=9..13, top for full span=2520
+G=(4, 2, 2), r=1, n=5..9, top for full span=744
+G=(4, 2, 2), r=2, n=9..13, top for full span=37080
+Exact outlier probability checks: 90
+S={2,3}, j=4, r=1, combined top=-420
+S={2,3}, j=4, r=2, combined top=-11052
+S={2,3}, j=5, r=1, combined top=-1060
+S={2,3}, j=5, r=2, combined top=-64812
+
+All finite checks passed.

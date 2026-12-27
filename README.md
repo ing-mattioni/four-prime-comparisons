@@ -1,12 +1,38 @@
-# Four-prime comparisons at levels 23 and 25
+# Frobenius comparisons and prime tests
 
-**Research drafts · 26 December 2026 · [ing-mattioni](https://github.com/ing-mattioni)**
+**Research drafts · 27 December 2026 · [ing-mattioni](https://github.com/ing-mattioni)**
 
-Can four Frobenius calculations determine a global Galois representation? These three papers study two examples. The level-23 papers describe the 2-adic image of the Jacobian of the modular curve and the arithmetic factor for collision primes. The level-25 paper identifies a geometric realization of a weight-four modular form.
+How often can two distinct automorphic forms have the same trace at a prime? How many coefficients determine a form, even when some entries are wrong? The two new papers study these questions. The three earlier papers treat specific arithmetic and geometric comparisons at levels 23 and 25.
 
-The proofs are open for independent review. The computations are reproducible in standard Python. Peer review, priority checks and formal verification remain open.
+These five drafts are open for independent mathematical review. Priority and correctness remain to be established independently. The computations use standard Python. The proofs are written in prose and have not been formalized in Lean. Claudio Mattioni directed the research. OpenAI Codex developed the mathematical arguments, exposition, code and checks.
 
-## Papers
+## Trace disagreement and simultaneous prime tests
+
+| Paper | Proposed result | Files |
+| --- | --- | --- |
+| The trace disagreement spectrum below one quarter on GL₂ | For distinct unitary cuspidal representations over a number field, the only lower Dirichlet densities of trace disagreement below 1/4 are (n−1)/(4n) for integers n ≥ 2. Only 2/9 occurs for pairs unrelated by twisting. | [PDF](spectrum/Trace-disagreement.pdf) · [LaTeX](spectrum/Trace-disagreement.tex) |
+| Counting simultaneous prime tests in weight one | A classification of when the generating function for failed tests is rational, with exact distance laws and optimal error-correcting lists at powers of 23. | [PDF](spectrum/Prime-test-densities.pdf) · [LaTeX](spectrum/Prime-test-densities.tex) |
+
+For a concrete example, see §10 of the second paper. Among normalized holomorphic weight-one cusp newforms of 23-power level, the coefficients at **2, 3 and 13** identify any form uniquely even if one entry is wrong. If every prime must fail on its own to identify the form attached to x³ − x − 1, the five primes **47, 71, 139, 487 and 541** still suffice for the entire family with one error. These are uniqueness statements for exact coefficients. The papers use established arithmetic–modular correspondences.
+
+[Reading guide and reproduction instructions](spectrum/README.md) · [Standalone archive of both papers and all ten checks](spectrum/Trace-and-prime-tests.zip) · [Recorded output](spectrum/checks.txt)
+
+From the repository root, with Python 3.10 or later and assertions enabled, run
+
+```sh
+sha256sum -c SHA256SUMS
+cd spectrum
+python3 distance23.py --errors 1
+python3 distance23.py --errors 1 --blind
+sh check.sh > fresh.txt
+diff -u checks.txt fresh.txt
+```
+
+The program computes minimum distances and chooses prime lists. The ten checks test finite instances of the arguments. To rebuild both papers with pdfLaTeX, run `sh build.sh` inside `spectrum/`.
+
+## Four-prime comparisons at levels 23 and 25
+
+The [v1.0.0 release](https://github.com/ing-mattioni/four-prime-comparisons/releases/tag/v1.0.0) preserves the initial three-paper collection. For the following papers, use the repository root as the working directory.
 
 | Paper | Main result | Files |
 | --- | --- | --- |
@@ -18,7 +44,7 @@ At level 23, the proof uses the splitting field of X³ − X − 1 and the prime
 
 At level 25, the residual cubic has discriminant −200. Theorem 2.1 gives a four-prime test for representations unramified outside 2 and 5 under the stated determinant and odd-trace conditions. Theorem 3.1 applies it to the two elliptic pencils. The geometric and modular traces at 3, 7, 11 and 13 are −7, −6, −43 and 28, respectively.
 
-## Reproduce the finite calculations
+### Reproduce the original seven checks
 
 Use Python 3.10 or later with the standard library, from this directory. Run without optimization so assertions are active.
 
@@ -41,7 +67,7 @@ On systems with GNU Coreutils, run `sha256sum -c SHA256SUMS` from the repository
 
 The programs verify the computations appearing in the arguments. They cannot certify mathematical inputs such as Eichler–Shimura, the cohomology comparison and specialization, residual-image theorems, class field theory, or the proofs of the infinite lifting and density statements. The new results have not been formalized in Lean.
 
-## Rebuild the papers
+### Rebuild the three original papers
 
 With a standard TeX Live installation including pdfLaTeX, mathpazo, amsmath, microtype, hyperref and fancyhdr, run the following command in this directory.
 
@@ -49,8 +75,8 @@ With a standard TeX Live installation including pdfLaTeX, mathpazo, amsmath, mic
 
 The new PDFs are written to output/pdf. The included PDF copies are in this directory. The common style is research.sty. The included sources geometry25.tex, geometry25.bibitems.tex, refs23.tex, eleven.tex and eleven.refs are required by the three main files.
 
-## Review and provenance
+### Review and provenance
 
 The first reference for the 2-adic question is [Jesús Vilela Jato, Collision primes of J0(23), §6(1)](https://hexagonmath.org/pdf/2611.00935v1). The [pinned repository](https://github.com/Dojo-1/J0-23-collision-primes/tree/b827908b5d8c9c3036d4a96b91747bf8fbc6c49f) credits R14c with the three-cycle congruence and R14d with the 3-adic result. Both are prior work. The level-25 paper discusses [Kapustka, Theorem 2.7](https://arxiv.org/abs/0802.3763), whose hypotheses exclude the unmatched I6 fibre considered here. This exclusion alone does not establish priority.
 
-For independent review the most useful places to start are the Kummer formula (4), the scalar-residue Haar count, the common-field analysis at 11 and 23, and the geometric specialization and Gysin arguments at level 25. The project was directed by [ing-mattioni](https://github.com/ing-mattioni). OpenAI Codex developed the mathematical arguments, code, exposition and computational checks. Independent mathematical review is welcome.
+For independent review the most useful places to start are the Kummer formula (4), the scalar-residue Haar count, the common-field analysis at 11 and 23, and the geometric specialization and Gysin arguments at level 25.
