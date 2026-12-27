@@ -1,0 +1,52 @@
+leading minors [2548, 3357039, 490915454, 469099532, 784512986, 7763796]
+leading minors [925, 1261, 527]
+leading minors [48, 143, 10]
+nonzero coefficients (x exponent, y exponent) {(0, 0): '2548', (0, 2): '-1634', (0, 4): '5249/16', (0, 6): '-78', (0, 8): '669/32', (1, 1): '2834', (1, 3): '-2025/2', (2, 0): '-1634', (2, 2): '20455/8', (2, 4): '-1215/2', (3, 1): '-2025/2', (3, 3): '445', (4, 0): '5249/16', (4, 2): '-1215/2', (4, 4): '2819/16', (6, 0): '-78', (8, 0): '669/32'}
+expectation 4917/4 trace bound 5083/10000
+negative side
+  minimum nonzero coefficient in each cell: 171 198 1131 6537 69
+  minimum nonzero coefficient in each cell: 870 9463125 3121305 3121305 43125
+  minimum nonzero coefficient in each cell: 10395 9463125 3121305 3121305 43125
+  minimum nonzero coefficient in each cell: 712620 88552500 5281680 5281680 690000
+  minimum nonzero coefficient in each cell: 7 223058 179913 179913 69
+  minimum nonzero coefficient in each cell: 7 223058 179913 179913 69
+  minimum nonzero coefficient in each cell: 220 27500 14080 14080 27500
+nonnegative coefficients 700
+positive side
+  minimum nonzero coefficient in each cell: 717 53 1559 13822 86
+  minimum nonzero coefficient in each cell: 1501095 19023125 9055030 9055030 53750
+  minimum nonzero coefficient in each cell: 1510395 19023125 9055030 9055030 53750
+  minimum nonzero coefficient in each cell: 24712620 204342500 25511680 25511680 860000
+  minimum nonzero coefficient in each cell: 2407 177557 125838 125838 86
+  minimum nonzero coefficient in each cell: 2407 177557 125838 125838 86
+  minimum nonzero coefficient in each cell: 220 27500 14080 14080 27500
+nonnegative coefficients 700
+one-sided bound 27/200
+two-sided upper limit for this moment method 1752277178103099275/6419153272725404901
+equal fourth powers, extra lower bound 15/112
+All exact checks passed.
+directions 35/144 35/144
+(12,12;1)  Z=1/16  W_ker=1/144,11/48,65/144  min d=205/288
+directions 1/16 1/16
+(12,12;3)  Z=3/16  W_ker=1/48,11/16  min d=15/32
+directions 95/288 101/288
+(12,24;1)  Z=3/32  W_ker=1/288,65/288  min d=457/576
+directions 197/576 197/576
+(24,24;1)  Z=9/64  W_ker=65/576,101/576  min d=889/1152
+directions 71/288 71/288
+(24,24;2)  Z=5/32  W_ker=65/288,101/288  min d=385/576
+directions 5/32 5/32
+(24,24;6)  Z=7/32  W_ker=11/32,15/32  min d=35/64
+A5 twist order 1 difference 2/5
+A5 twist order 2 difference 23/40
+A5 twist order 3 difference 19/30
+p=5: [(4,)]
+p=7: [(1, 3)]
+cubic seed discriminant 49 irreducible modulo 2
+cubic seed discriminant 232713 irreducible modulo 2
+All projective and local checks passed.
+Sixth power identities and exterior square factorization passed.
+Triple moments, 2/3 tail, and tenth moment 45 passed.
+Nine binary icosahedral character rows, all 81 inner products and power maps passed.
+Both symmetric-power decompositions through degree 60 passed.
+All companion checks passed.

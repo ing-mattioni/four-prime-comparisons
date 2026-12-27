@@ -1,0 +1,52 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking Trace.lean
+'Hecke.Trace.minorsQ' depends on axioms: [propext]
+'Hecke.Trace.minorsB' depends on axioms: [propext]
+'Hecke.Trace.minorsJ' depends on axioms: [propext]
+'Hecke.Trace.symmetry' depends on axioms: [propext]
+'Hecke.Trace.positiveMinors' depends on axioms: [propext]
+'Hecke.Trace.squaresQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.Trace.squaresB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.Trace.squaresJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.Trace.clearDenominators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.Trace.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.Trace.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.Trace.momentValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.Trace.requiredMoments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.Trace.pushMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.Trace.nonnegQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.Trace.nonnegB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.Trace.nonnegJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.Trace.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.Trace.onDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.Trace.majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.Trace.originalMajorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.Trace.empiricalBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hecke.Trace.agreementBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Quadrant.lean
+'Quadrant.degrees' does not depend on any axioms
+'Quadrant.mean' does not depend on any axioms
+'Quadrant.entryCount' does not depend on any axioms
+'Quadrant.check₀' does not depend on any axioms
+'Quadrant.check₁' does not depend on any axioms
+'Quadrant.nonnegative' does not depend on any axioms
+Checking Companion.lean
+'Companion.formal_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Companion.formal_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Companion.formal_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Companion.exterior_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Companion.equal_square_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Companion.swap_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Companion.local_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Companion.local_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Characters.lean
+'Icosahedral.orthogonality' does not depend on any axioms
+'Icosahedral.classData' does not depend on any axioms
+'Icosahedral.agreement' does not depend on any axioms
+'Icosahedral.distribution' does not depend on any axioms
+'Icosahedral.moments' does not depend on any axioms
+'Icosahedral.companionIdentities' does not depend on any axioms
+'Icosahedral.degrees' does not depend on any axioms
+'Icosahedral.parity' does not depend on any axioms
+'Icosahedral.orbitCertificate' does not depend on any axioms
+'Icosahedral.powerClosure' does not depend on any axioms

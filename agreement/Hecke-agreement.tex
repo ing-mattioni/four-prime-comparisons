@@ -1,0 +1,643 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\definecolor{navy}{HTML}{133652}
+\definecolor{teal}{HTML}{086668}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Hecke Eigenvalue Agreement and an Icosahedral Companion Theorem on GL(2)},pdfauthor={Claudio Mattioni project with OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}Agreement of Hecke eigenvalues on $\mathrm{GL}_2$}
+\fancyhead[R]{\small\sffamily\color{teal}Preprint v1.3.0}
+\fancyfoot[L]{\small\sffamily\color{navy}Mattioni project \quad / \quad December 2026}
+\fancyfoot[R]{\sffamily\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Ad}{\mathrm{Ad}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Fr}{\mathrm{Frob}}
+\newcommand{\ld}{\underline d}
+\newcommand{\wt}{\widetilde}
+\newcommand{\PP}{\mathbb P}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\color{teal}\bfseries AUTOMORPHIC FORMS\quad / \quad PREPRINT v1.3.0 \hfill 27 DECEMBER 2026\par}
+\vspace{7mm}
+\noindent{\sffamily\color{navy}\fontsize{22.5}{26}\selectfont\bfseries Hecke Eigenvalue Agreement and an\\[3pt]Icosahedral Companion Theorem on $\mathbf{GL}_2$\par}
+\vspace{4mm}
+\noindent{\sffamily Claudio Mattioni project \enspace$\cdot$\enspace Mathematical work and text by OpenAI Codex\par}
+\noindent{\color{teal}\rule{\linewidth}{0.7pt}}
+\begin{abstract}
+For two non-dihedral unitary cuspidal representations of $\GL_2$ over a number field, unrelated by twisting, we classify the cases in which their Hecke eigenvalues agree at a set of upper natural density at least one half. The density is then $3/5$ or $17/32$. The first case is characterized by equal central characters and isomorphic symmetric cubes with cuspidal fourth powers. The second is characterized by two tetrahedral representations with the same cubic subfield and equal central characters. Otherwise the upper natural density is at most $4917/10000$. Except for tetrahedral pairs sharing a cubic field, each absolute value is larger on a set of lower natural density at least $27/200$. We also recover a special icosahedral companion from a cuspidal fourth power and an automorphic noncuspidal sixth power, without assuming automorphy of the fifth.
+\end{abstract}
+\section{The two exceptions}
+Fix a number field $F$. Throughout, $\pi_1,\pi_2$ are non-dihedral unitary cuspidal automorphic representations of $\GL_2(\A_F)$, and $\pi_1\not\simeq\pi_2\otimes\chi$ for every Hecke character $\chi$. We omit the archimedean places and finitely many finite places including all ramified ones. Let $a_i(v)$ be the trace of the unramified Satake parameter in unitary normalization, and $\omega_i$ the central character. Write $\ld$ for lower natural density among prime ideals ordered by norm, $d$ for natural density when it exists, and set
+\[
+ d_c=\ld\{v:a_1(v)\ne c\,a_2(v)\},\qquad |c|=1.
+\]
+For a tetrahedral representation the projective image is $A_4$. Its unique quotient of order three determines what we call its cubic field.
+
+\begin{thm}\label{main}
+Exactly one of the following holds for $c=1$.
+\begin{enumerate}
+\item Both fourth powers are cuspidal, $\omega_1=\omega_2$ and $\Sym^3\pi_1\simeq\Sym^3\pi_2$. Then $d_1=2/5$.
+\item Both forms are tetrahedral with the same cubic field and $\omega_1=\omega_2$. Then $d_1=15/32$.
+\item In every other case, $d_1\ge5083/10000$.
+\end{enumerate}
+The first two densities exist. For $c=-1$ only the second exception persists. For $c\notin\{1,-1\}$ there is no exception. The classification for $c=1$ also holds for failure of local isomorphism.
+\end{thm}
+\newpage
+\begin{thm}\label{magn}
+If the two forms are tetrahedral with a common cubic field, each of $|a_1|>|a_2|$ and $|a_2|>|a_1|$ has density $1/16$, irrespective of the central characters. Otherwise
+\[
+ \ld\{|a_i|>|a_j|\}\ge\frac{27}{200}\quad(i\ne j),
+ \qquad \ld\{|a_1|\ne|a_2|\}\ge\frac{27}{100}.
+\]
+\end{thm}
+All lower bounds imply the corresponding lower Dirichlet density bounds by partial summation. The same exceptional values and characterizations therefore hold with lower Dirichlet densities. The hypotheses on dihedral forms and twists are essential.
+
+\paragraph{Relation to the literature.}
+Walji \cite[Theorem 3(ii), Theorem 4 and Section 4]{Walji} proved the sharp lower Dirichlet bound $2/5$ and gave examples with $2/5$ and $15/32$. He suggested $15/32$ upon excluding dihedral and icosahedral types. We seek the converse, the gap above the examples and a version with an explicit symmetric-cube exception. Theorem~\ref{main} does \emph{not} establish that every pair in the first case comes from icosahedral Galois representations. Ramakrishnan \cite{RamC} studies these fibres and gives further conclusions under automorphy of the symmetric fifth power. Identifying the first case with actual icosahedral Galois image over general number fields would require more.
+
+Wong \cite{Wong} considers comparison with a phase. Tsang \cite[Theorems 1.1 and 1.2]{Tsang} proves sharp general bounds $1/16$ and $1/8$ for the one- and two-sided absolute comparisons. For two forms with cuspidal fourth powers his bounds are approximately $0.0718$ and $0.1436$ in lower Dirichlet density. Theorem~\ref{magn} gives $0.135$ and $0.27$ in this case. Section~\ref{magproof} shows why a substantial further gain requires information beyond the moments used there. For related finite group comparisons see Martin--Walji \cite{MW} and Bull-Weizel \cite{BW}.
+
+\paragraph{Further results.}
+For two cuspidal fourth powers the estimates extend to individual prime classes in abelian extensions (Section~\ref{ab}). A common normalized fourth power forces the two strict magnitude comparisons to have density $1/5$ each. A third twist class in the same fibre would force a positive contribution from non-tempered primes to the eighth moment (Section~\ref{tail}). For holomorphic weight-one newforms the possible values of $d_1$ through $39/64$ are exactly
+\[
+ \frac25,\quad\frac{15}{32},\quad\frac{35}{64},\quad
+ \frac{23}{40},\quad\frac{39}{64}.
+\]
+The two solvable minima $15/32$ and $35/64$ occur in infinite families with a fixed nebentypus per family, for every distinct pair in the family.
+
+\paragraph{A converse for icosahedral forms.}
+In Section~\ref{six} we return to a single form with cuspidal fourth power. If the sixth power is automorphic and noncuspidal, we recover a unique non-twist companion with the same central character and symmetric cube, as well as weak automorphy of all symmetric powers. This gives a converse to Proposition B of \cite{RamI}. The argument uses the exterior square of a rank-four constituent to determine the signs of the traces.
+
+\paragraph{Proof outline.}
+A polynomial majorizing trace agreement is useful only if all its surviving monomials have known prime averages. The comparison theorems use transfers only through degree four. The first certificate cancels the unavailable mixed moments of high degree. The second treats an inequality on the entire nonnegative quadrant. When two transfers coincide, the moments change, and the local eigenvalue ratios supply the missing information.
+\newpage
+\section{Prime averages}\label{averages}
+Put $X=|a_1|^2$, $Y=|a_2|^2$. For a representation $\pi$ of central character $\omega$ set
+\[
+ A=\Ad\pi,\qquad C=\Sym^3\pi\otimes\omega^{-1},\qquad
+ U=\Sym^4\pi\otimes\omega^{-2}.
+\]
+Their traces, with $a$ the trace of $\pi$ and $t=|a|^2$, are
+\[
+ T(t)=t-1,\qquad a(t-2),\qquad V(t)=t^2-3t+1.
+\]
+Indeed $\bar a=a/\omega(v)$ by unitarity, also for powers of the parameter with the corresponding determinant. We use the transfers of Gelbart--Jacquet, Kim--Shahidi and Kim \cite{GJ,KS3,Kim,KS}. Each $A_i$ is cuspidal and $A_1\not\simeq A_2$ by \cite{Ram}. A non-dihedral form either has cuspidal $U$ (then $C$ is cuspidal as well), or is tetrahedral or octahedral. In the latter two cases we use the associated Weil representations with finite projective image \cite[Proposition 3.3.8]{KS}.
+
+Write $\E_Z$ for the average over the prime ideals of norm at most $Z$, and $\E$ for its limit, with restrictions to sets written as indicator factors. When conditioning on an abelian class we divide by the count in that class. These are averages over primes, including for unbounded functions below.
+
+\begin{lem}\label{RS}
+For the cuspidal transfers used here of symmetric degree zero through four (rank one through five), including finite character twists, the mean of $a_R\overline{a_S}$ is $\ind_{R\simeq S}$ provided $R$ and $S$ are not related by a nonzero imaginary norm twist.
+\end{lem}
+\begin{proof}
+First sum over $q^r\le Z$, $q=Nv$, weighting by $\log q$ and dividing by $Z$, using the traces at the $r$-th powers of the parameters. The Dirichlet series is the incomplete logarithmic derivative $-L'/L(s,R\times\widetilde S)$. We use the Rankin--Selberg pole criterion and nonvanishing on $\Re s=1$ \cite{JS,Sh,Br}. The excluded twists are precisely the obstruction to an additional pole on this line. Removing finitely many factors causes no change there by the local bounds for unitary generic representations. For a diagonal sum the coefficients are nonnegative. The series converges absolutely for $\Re s>1$ by Landau's lemma, starting from the Euler product far to the right. Indeed, a singularity at a real abscissa greater than one could only come from a zero of $L$, which would make $-L'/L$ negative just to its right. Cauchy--Schwarz handles cross sums. Apply Wiener--Ikehara to the squared absolute values of sums of the two traces with coefficients $1,\pm1,\pm i$, then polarize. This proves the claimed limit for the weighted prime powers.
+
+To discard higher powers even in the eighth moment, let $M_v$ be the largest eigenvalue modulus of a $\GL_2$ parameter. Then $1\le M_v\le q^\theta$ with $\theta=7/64<1/8$ \cite{BB}. Also $M_v\le\max(1,|a(v)|)$ since the eigenvalues have the same phase in the non-tempered case. The diagonal logarithmic derivatives give
+\[
+ \sum_v(1+|a(v)|^8)(\log q)q^{-\sigma}<\infty\qquad(\sigma>1).
+\]
+Indeed $t^4\ll 1+|V(t)|^2$. For solvable types the eigenvalues have modulus one. For each form
+\[
+ \sum_v\sum_{r\ge2}\frac{M_v^{8r}\log q}{q^r}
+ \ll\sum_v \frac{(1+|a(v)|^8)\log q}{q^{2-8\theta}}<\infty.
+\]
+Every product here is bounded in absolute value by a constant times the sum of these eighth powers for the two underlying forms, including when a bounded finite-image trace is used. Convergence gives $o(Z)$ before normalization by splitting off a fixed initial segment. Partial summation and the prime ideal theorem finish the proof.
+\end{proof}
+The argument extends by linearity to finite sums of unitary cuspidal traces whenever the same higher-power estimate and the exclusion of nonzero imaginary norm twists hold for each pairing of constituents. In the applications a nonzero imaginary twist is excluded by rank, by central characters (equal up to finite order), or by non-twist-equivalence. For even transfers $A,U$ the central character is trivial.
+
+\begin{lem}\label{self}
+If $U$ is cuspidal, $\pi,A,C,U$ have no nontrivial self-twist. For the two forms with cuspidal $U_i$, an isomorphism between $A_1,A_2$ or $U_1,U_2$ up to twist must be an untwisted isomorphism.
+\end{lem}
+\begin{proof}
+A self-twist has order dividing the rank. The assertions for ranks two through four follow from non-dihedrality and the tetrahedral and octahedral criteria \cite{KS}. For rank four a twist of order four would square to one of order two. If $U$ had an order-five self-twist, cyclic base change to the associated quintic extension would split it into five distinct characters \cite{AC}. Both $\pi$ and $A$ remain cuspidal by their ranks. Since $U$ is self-dual, inversion permutes the five characters, so at least one is fixed. The five form a single Galois orbit, hence all have order dividing two. Over this extension write $T$ for the adjoint trace and $V$ for the sum of those characters. The identity $T^2=1+T+V$ holds at unramified places by base change. Pair it with the trivial character using Lemma~\ref{RS}. Since the adjoint remains cuspidal, $V$ has no trivial constituent. Pairing instead with any of the five quadratic characters forces it to be a self-twist of that adjoint, impossible by its odd rank. Finally a twist between self-dual transfers has square a self-twist. Its order also divides the common odd rank since both central characters are trivial.
+\end{proof}
+
+\paragraph{Moment table.}
+Suppose both $U_i$ are cuspidal. Then
+\begin{equation}\label{mom}
+ \E X^j=\E Y^j=m_j,\quad (m_0,\ldots,m_4)=(1,1,2,5,14),\qquad
+ \E X^iY^j=m_i m_j\quad(0\le i,j\le2),
+\end{equation}
+except that $\E X^2Y^2=5$ if $U_1\simeq U_2$. Indeed $1,T,V$ are orthonormal on either side, and across the pair the adjoints are distinct. Expand $t=1+T$ and $t^2=2+3T+V$. By Lemma~\ref{self} and character orthogonality the table is unchanged on any class of a finite abelian extension.
+
+\section{Trace comparison when both fourth powers are cuspidal}\label{ab}
+We prove a stronger assertion. Fix an abelian extension $L/F$ of finite degree, with group $G$, and fix $g\in G$. All averages in this section may be taken just over $\Fr_v=g$, using reciprocity to identify characters of $G$ with Hecke characters by their prime values. For $L=F$ this gives the first and third alternatives in Theorem~\ref{main} for the current types.
+
+\begin{prop}\label{abel}
+The relative lower natural density of $a_1\ne c\,a_2$ in this class is at least $5083/10000$, except precisely when there is a character $\nu$ of $G$ with
+\[
+ C_1\simeq C_2\otimes\nu,\qquad \nu(g)=c .
+\]
+In this exceptional case the relative natural density exists and equals $2/5$.
+\end{prop}
+
+\subsection{The central characters}
+Set $\delta=\omega_1/\omega_2$. Nonzero agreement requires $\delta(v)=c^2$ since $a_i/\bar a_i=\omega_i(v)$ for a nonzero trace. In any abelian class the proportion with $X+Y>0$ has lower limit at least $2/3$, by Cauchy--Schwarz and the moments $2,6$ of $X+Y$ in degrees one and two.
+
+If $\delta$ has infinite order, $\delta(v)=c^2$ has natural density zero. Indeed, if no positive power is a pure imaginary norm character, the prime number theorem for each nonzero power gives equidistribution on the circle by Weyl's criterion. The prime number theorem here follows by the same polarization as above for characters. Otherwise some power is $|\cdot|^{i\tau}$ with $\tau\ne0$, and the allowed norms lie in a geometric progression, giving $O_F(1+\log Z)$ primes up to norm $Z$ with the implied constant also depending on $\tau$.
+
+For finite $\delta$, enlarge $L$ by its cyclic field. Within the original class the compatible fraction is zero, one, or at most $1/2$. In a compatible class choose any square root $b_v$ of $\omega_1(v)$ and put
+\[
+ x=a_1(v)/b_v,\qquad y=c\,a_2(v)/b_v .
+\]
+Both are real, $x^2=X$, $y^2=Y$. All the monomials used have even total degree. We have
+\[
+ \E[xy]=\E[x^3y]=\E[xy^3]=0.
+\]
+Indeed $xy=\bar c a_1\bar a_2$ and $x^3y-2xy=\bar c\,a_{C_1}\bar a_2$, with the analogous formula for $xy^3$. Their means vanish by non-twist-equivalence or unequal ranks after expanding the class indicator. In particular $\E[(x-y)^2]=2$ and $\E[(x-y)^4]=10$. This gives at least $2/5$ disagreement in each compatible class. If at most half is compatible the combined bound is at least $8/15$. We may henceforth assume $\delta$ factors through the original $G$ and $\delta(g)=c^2$.
+
+\subsection{Coincidence of transfers}
+If $C_1\simeq C_2\otimes\nu$ for a character of $G$, then
+\[
+ \omega_1=\omega_2\nu^2,\qquad U_1\simeq U_2.
+\]
+Indeed the exterior square of $C_i$ has unramified parameters of $\omega_i\otimes(1\boxplus U_i)$, so compare isobaric constituents. The character is unique by Lemma~\ref{self}. In this case $c=\pm\nu(g)$. If no such twist exists, $\E[x^3y^3]=0$ by expanding $x(x^2-2)y(y^2-2)$ and applying Lemma~\ref{RS} to $C_1,C_2$ with the class indicator.
+
+Suppose $U_1\simeq U_2$. The set $D=\{X\ne Y\}$ satisfies
+\begin{equation}\label{roots}
+ \{X,Y\}=\{(3+\sqrt5)/2,(3-\sqrt5)/2\}\ \text{on }D,\quad
+ \ind_D=(X-Y)^2/5.
+\end{equation}
+Indeed, for a Satake eigenvalue ratio $z$ the normalized fourth parameter has multiset $1,z,z^{-1},z^2,z^{-2}$. Equality of multisets with different adjoint traces requires the other ratio to be $z^2$ up to inversion. Cancelling $1,z^2,z^{-2}$ forces $z^4=z^{\pm1}$, leaving exactly order five. Now $X=2+z+z^{-1}$. In every abelian class,
+\[
+ d(D)=2/5,\qquad d(X>Y)=d(Y>X)=1/5,
+\]
+by \eqref{mom} and $\E[X-Y]=0$. This computation is independent of phase or determinant.
+
+When $c=\nu(g)$, equality of cube traces gives $x(x^2-2)=y(y^2-2)$. On $D$ it forces $xy=-1$, so $(x-y)^2=5$. This already accounts for the whole mean $2$. On the complement an unequal pair must have $x=-y$ and $x^2=2$, contributing $8$, hence has density zero. For $c=-\nu(g)$ the roles of the two signs reverse on the complement. There $X$ has restricted first and second moments $2/5,3/5$, so the nonzero part contributes at least $4/15$ by Cauchy--Schwarz in addition to $D$.
+
+It remains here to handle coincident $U_i$ without a cube twist by a character of $G$. On the complement of $D$ split into $R_+=\{x=y\}$ and $R_-=\{x=-y\ne0\}$, and write $t=X$. The moments on $R_+\cup R_-$ in degrees zero to four are
+\[
+ 3/5,\quad 2/5,\quad 3/5,\quad 7/5,\quad 23/5
+\]
+by subtraction of the two roots in \eqref{roots}. Set $a_\pm=\E_Z[t\ind_{R_\pm}]$. Up to $o(1)$ the restricted second and third moments on each piece are $3a_\pm/2$ and $1/2+a_\pm$. To see this, the means of $xy,xy(X+Y)/2,(xy)^3$ vanish. On $D$ the last two are $3xy/2,xy$, respectively. This determines the differences of moments on $R_\pm$, while their sums are given above. Expanding yields
+\begin{align*}
+0&\le \E_Z\big[(3t^2-20t+15)^2\ind_{R_-}
+                  +(3t^2-6t+1)^2\ind_{R_+}\big]\\
+ &=224\,\E_Z[\ind_{R_-}]-30+o(1).
+\end{align*}
+Thus disagreement has lower density at least $2/5+15/112=299/560$.
+
+\subsection{Distinct fourth powers}
+Suppose $U_1\not\simeq U_2$. We seek a nonnegative polynomial at least one on $x=y$. The moment table evaluates pure even powers through degree eight, but only mixed terms with both exponents at most four. The following matrices realize that restriction. Put
+\[
+ u=(x+y)^2/4,\quad v=(x-y)^2/4,\quad
+ w=(1,u,v,u^2,uv,v^2)^t,\quad l=(1,u,v)^t,\quad h=(1,u,u^2)^t .
+\]
+Define $P=w^tQw+uv\,l^tBl$, where
+\[
+ Q=\begin{pmatrix}
+2548&-217&-3051&-74&-1286&719\\
+-217&1336&235&-463&-1094&-52\\
+-3051&235&3800&181&1063&-908\\
+-74&-463&181&218&178&-51\\
+-1286&-1094&1063&178&3464&-211\\
+719&-52&-908&-51&-211&218
+ \end{pmatrix},
+\]
+\[
+ B=\begin{pmatrix}925&-317&-906\\-317&110&311\\-906&311&888\end{pmatrix},
+ \qquad J=\begin{pmatrix}48&-217&102\\-217&984&-463\\102&-463&218\end{pmatrix}.
+\]
+The leading principal minors are respectively
+\begin{gather*}
+2548,\ 3357039,\ 490915454,\ 469099532,\ 784512986,\ 7763796,\\
+925,\ 1261,\ 527\qquad\text{and}\qquad48,\ 143,\ 10 .
+\end{gather*}
+Thus $P\ge0$ everywhere, and at $x=y$ we have $P=2500+h^tJh\ge2500$.
+Expansion gives
+\begin{align*}
+P={}&2548-1634(X+Y)+\tfrac{5249}{16}(X^2+Y^2)-78(X^3+Y^3)
+ +\tfrac{669}{32}(X^4+Y^4)\\
+ &+\tfrac{20455}{8}XY-\tfrac{1215}{2}XY(X+Y)+\tfrac{2819}{16}X^2Y^2\\
+ &+xy\big(2834-\tfrac{2025}2(X+Y)+445XY\big).
+\end{align*}
+The last line has mean zero. The first two lines have total mean $4917/4$ by \eqref{mom}. Therefore the upper density of agreement is at most $4917/10000$, as required in Proposition~\ref{abel}.
+
+\section{Comparing absolute values}\label{magproof}
+Continue to assume both $U_i$ cuspidal. In the case $U_1\simeq U_2$ we have already proved the exact $1/5$ law. For distinct fourth transfers the following inequality works in every abelian class.
+
+\begin{lem}\label{direction}
+For all $X,Y\ge0$, let
+\begin{align*}
+ B_0(X,Y)={}&-171+1308X+100X^2-86X^3-342Y+336Y^2-69Y^3\\
+ &-2198XY+712X^2Y+543XY^2-220X^2Y^2 .
+\end{align*}
+Then $B_0(X,Y)\le2400\ind_{X>Y}$.
+\end{lem}
+\begin{proof}
+Here is a finite integer certificate, including the unbounded region. Put $t=\min(X,Y)$ and $h=|X-Y|$. It suffices to check both
+\[
+ P_0(t,h)=-B_0(t,t+h),\qquad P_1(t,h)=2400-B_0(t+h,t)
+\]
+on the nonnegative quadrant, using $P_0$ for ties. Divide the axes at the following endpoints.
+\[
+\begin{array}{c|l}
+t&0,\ 2/5,\ 3/5,\ 9/10,\ 23/20,\ 2,\ 11/5,\ \infty\\
+h&0,\ 13/5,\ 14/5,\ 13/4,\ 17/5,\ \infty .
+\end{array}
+\]
+On each interval $[a/c,b/d]$ in lowest terms, with $1/0$ at infinity, substitute $(a+br)/(c+dr)$ for the coordinate, $r\ge0$. Use separate variables on the two axes and clear denominators to degrees four and three, respectively. All coefficients are nonnegative. For reproducibility the complete computation for either polynomial is the following. Form the $5\times4$ array $P$ of coefficients of $t^ih^j$, starting at index zero. For an interval $I$ as above use
+\[
+ M_e(I)_{ji}=\sum_k \binom{i}{k}\binom{e-i}{j-k}
+ a^{i-k}b^k c^{e-i-j+k}d^{j-k},
+\]
+summing over the terms with valid binomial indices and taking $0^0=1$. For every pair of intervals, one from each axis, take the minimum of the entries of $M_4(I)P M_3(J)^t$. As a short checksum, the minimum \emph{nonzero} entry for each row of five rectangles is
+\[
+\begin{array}{c|rrrrrrr}
+ P_0 &69&870&10395&690000&7&7&220\\
+ P_1 &53&1501095&1510395&860000&86&86&220 .
+\end{array}
+\]
+This checks $700$ coefficients per polynomial. The endpoint limits follow by continuity. The file \texttt{verify.py} implements exactly these sums.
+\end{proof}
+Using \eqref{mom} gives $\E B_0=324$. Dividing by $2400$ gives $27/200$. Interchange the pair to prove the other direction, then add. No bound on the size of an individual trace was imposed in Lemma~\ref{direction}.
+
+\paragraph{How much room is left?}
+A universal one-sided lower bound based only on \eqref{mom} for distinct $U_i$ and nonnegativity cannot reach $0.1365$. To see this, take the eight points below, divide both coordinates by ten and symmetrize each point by exchanging the two coordinates with probability $1/2$.
+\[
+ (0,26),\ (0,27),\ (4,4),\ (5,5),\ (11,44),\ (14,1000),\ (20,20),\ (21,21).
+\]
+Solve for their weights using the moments of $1,X,X^2,X^3,X^4,XY,X^2Y,X^2Y^2$ in \eqref{mom}. Exact elimination gives positive weights and
+\[
+ \min_i w_i=\frac{14648386275}{5705914020200359912},\qquad
+ \PP(X\ne Y)=\frac{1752277178103099275}{6419153272725404901}<0.273.
+\]
+The two directions have equal probability. These checks are included in \texttt{verify.py}. This is a probability measure for the truncated moment problem only. It makes no claim of automorphic realization.
+
+\section{One solvable projective image and one cuspidal fourth power}\label{one}
+Assume $U_1$ cuspidal and the second form tetrahedral or octahedral. Write $Y=|a_2|^2$. The values of $Y$ for projective order $j$ are $2+2\cos(2\pi/j)$. Their counts are
+\[
+\begin{array}{c|rrrr}
+ &0&1&2&4\\ \hline
+ A_4&3&8&0&1\\
+ S_4&9&8&6&1 .
+\end{array}
+\]
+On each $Y$-level the first two conditional moments of $X$ are $1,2$. Indeed every class function of the projective image is spanned by the characters of its irreducibles. For $A_4$ these are three characters and the adjoint. For $S_4$ they are the trivial and sign characters, the two-dimensional dihedral representation of $S_3$, the adjoint and its sign twist. All are automorphic by class field theory, quadratic induction and the adjoint lift. Their traces are orthogonal to $T(X)$ and $V(X)$ by Lemma~\ref{RS}. In rank three, a twist between the adjoints would have order dividing both two (by self-duality and Lemma~\ref{self} on the first side) and three, contradicting non-twist-equivalence via \cite{Ram}.
+
+For $Y=1$ the third moment is also $5$. In the tetrahedral case this condition is nontrivial Frobenius in the cubic quotient, so use the single-form assertion of \eqref{mom} on the two classes. In the octahedral case pass to the quadratic sign field. There $U_1$ stays cuspidal by cyclic base change and odd rank. The second projective image becomes $A_4$. Only split primes contribute to $Y=1$ over $F$, and each contributes twice upstairs. For precision, the nonsplit primes upstairs have relative degree two and contribute $o(Z/\log Z)$ to the third moment through norm $Z$ by H\"older, using the bounded fourth moment upstairs and $O_F(\sqrt Z)$ such primes. This proves the claimed conditional statement.
+
+For $Y=0$ the lower proportion with $X>0$ is at least $1/2$ by Cauchy--Schwarz. For $Y=2,4$ the respective lower proportions with $X<Y$ are at least $1/2,9/10$ by the one-sided variance bound with mean and variance one. For $Y=1$, use
+\[
+ \ind_{t<1}\ge (1-t)(t-3)^2/9,\qquad
+ \ind_{t>1}\ge t(t-1)(21-5t)/36\quad(t\ge0).
+\]
+For the latter inequality the difference from one is $(t-3)^2(5t+4)/36$ on $t>1$. The means are $1/3,1/6$ respectively. Hence for $A_4$ the two lower bounds for $X>Y$ and $Y>X$ are
+\[
+ \frac18+\frac19,\qquad\frac29+\frac{3}{40}.
+\]
+For $S_4$ they are $3/16+1/18$ and $1/9+1/8+3/80$. Each exceeds $27/200$, and in each row the sum exceeds $5083/10000$. This handles traces as well, since unequal magnitudes suffice for every phase.
+
+\section{Two solvable projective images}\label{solv}
+Let $G_i$ be $A_4$ or $S_4$ and let $H$ be the joint projective image in $G_1\times G_2$. By Goursat's lemma $H$ is a fibre product over a common quotient $B$. Graphs of isomorphisms are excluded since all automorphisms of $S_4$ are inner and all automorphisms of $A_4$ are realized by its octahedral normalizer. The projective representations would then be conjugate and the linear ones would differ by a character. The remaining possibilities come from the normal subgroups of $A_4,S_4$. For $C_3$ either identification gives the same counts, and all identifications of $S_3$ are inner.
+
+Write $Z_0$ for the probability of simultaneous zeros under the uniform measure on $H$, $W$ for the event $X=Y\ne0$, and $w$ for its probability. Direct counting gives
+\[
+\begin{array}{ccc|cccc}
+\toprule
+G_1&G_2&B&Z_0&w&\PP(X>Y)&\PP(Y>X)\\\midrule
+A_4&A_4&1&1/16&65/144&35/144&35/144\\
+A_4&A_4&C_3&3/16&11/16&1/16&1/16\\
+A_4&S_4&1&3/32&65/288&95/288&101/288\\
+S_4&S_4&1&9/64&101/576&197/576&197/576\\
+S_4&S_4&C_2&5/32&101/288&71/288&71/288\\
+S_4&S_4&S_3&7/32&15/32&5/32&5/32\\
+\bottomrule
+\end{array}
+\]
+For example, condition on the common quotient. Each fibre of $A_4\to C_3$ is either the Klein group, with three zeros and one identity, or four elements of order three. For $S_4\to S_3$ the three additional fibres each have two transpositions and two four-cycles. Given the quotient element the two choices are independent. This proves the table, using also the previous section's counts. Chebotarev proves Theorem~\ref{magn} in these cases.
+
+\paragraph{How signs enter.}
+Each $H$ contains $V_4\times1$. Lifts of two different nonidentity elements in this subgroup have commutator $(-I,I)$ in the joint linear image. Indeed distinct commuting projective involutions can be represented by a diagonal matrix with entries $1,-1$ and an antidiagonal matrix, which anticommute. The second components are scalar. This sign change fixes both determinants.
+
+For a finite-order relative determinant $\delta$ we may count in the joint image modulo simultaneous scalars. It is finite since the projective data and $\delta$ leave a kernel of size at most two. The quotient is a finite Galois quotient since a continuous map from the global Weil group to a finite group factors through a finite Galois quotient. On $W$ with $\delta=c^2$ the two possible signs occur equally often, interchanged by the central element above. Thus
+\begin{equation}\label{signs}
+ 1-d_c=Z_0+\tfrac12\PP(W,\ \delta=c^2).
+\end{equation}
+For infinite order use just $Z_0$, by the zero-density observation in Section~\ref{ab}. Off the second row, $1-Z_0-w/2\ge35/64$. On the second row equality of determinants with $c=\pm1$ gives $15/32$. If $\delta$ is nontrivial on the kernel of projection to $H$, at most half the mass of $W$ can survive. Otherwise $\delta$ factors through $H$, whose abelianization here is the common $C_3$ since the action of $C_3$ on each Klein group has no nonzero coinvariants. A nontrivial character selects at most one third of the entire group. This proves the remaining cases of Theorem~\ref{main}. Local isomorphism requires trace equality, and in both exceptions the common determinant makes the two equivalent.
+
+\section{Weight one}\label{weight}
+We keep the hypotheses from Section 1. Now take normalized holomorphic weight-one cusp newforms over $\Q$. Deligne--Serre \cite{DS} gives finite image representations. Their projective images are $A_4,S_4,A_5$ by the classification of finite subgroups of $\mathrm{PGL}_2(\C)$.
+
+\begin{thm}\label{five}
+The densities $d_1\le39/64$ are exactly
+$\{2/5,15/32,35/64,23/40,39/64\}$.
+\end{thm}
+\begin{proof}
+For the solvable rows of the table only the common $C_3$ and common $S_3$ can contribute. A nontrivial restriction of $\delta$ to the projective kernel makes $d_1\ge 1-Z_0-w/4>39/64$ in both. The common $C_3$ contributes only $15/32$ since a nontrivial character restricts $W$ to mass $1/48$ in the identity fibre. In the $S_3$ row the abelianization is the common sign quotient, by the same coinvariant argument. The trivial character gives $35/64$, and the sign character retains mass $11/32$ of $W$ and gives $39/64$.
+
+If one image is $A_5$, the joint projective image is a direct product or the graph of an automorphism of $A_5$, by simplicity. In the product the sign argument holds again using a Klein subgroup in the $A_5$ factor. Here $Z_0\le 3/32$ and $w\le1/3$ since the $A_5$ orders $1,2,3,5,5$ in its five classes have counts $1,15,20,12,12$ and the two order-five classes give different magnitudes. So the product is excluded.
+
+An inner graph gives a twist. For an outer graph take a reference lift of the second representation by applying the outer automorphism on the binary icosahedral factor of the first and leaving scalars fixed. More explicitly write each matrix as $sB$ with $B$ in the inverse image of $A_5$ in $\mathrm{SL}_2(\C)$, isomorphic to $\mathrm{SL}_2(\mathbb F_5)$. Conjugation on this abstract finite group by a matrix of nonsquare determinant over $\mathbb F_5$ lifts the nontrivial outer automorphism and fixes $-I$. Thus the ambiguity in $(s,B)$ cancels. On projective elements of order three the sign of the lift's trace is determined by whether its order in the binary group is three or six. Thus the reference traces agree on orders one, two and three. The two order-five classes are exchanged, and the magnitudes there differ. This is the binary icosahedral comparison of \cite[Section 4.3]{Walji}.
+
+After conjugation, the actual second lift differs from the reference by a character of order $n$. This character is independent of the $A_5$ quotient by perfectness. Only the identity and order-three classes can add disagreement. Hence
+\[
+ d_1=\frac25+\frac7{20}\left(1-\frac1n\right).
+\]
+The only possibilities up to $39/64$ are $n=1,2$. Both occur by the odd example in \cite[Section 4.3]{Walji} and a quadratic twist. The next subsection realizes the solvable minima with equal determinant. A further octahedral seed below realizes the last value.
+\end{proof}
+
+\subsection{Infinite families with a fixed determinant}\label{sec:inf}
+For each of the two extremal cases one can find infinitely many holomorphic weight-one newforms over $\mathbb Q$, with the same nebentypus, for which every distinct pair realizes the extremum. We give first the construction starting with a single odd lift, then specify the two starting points.
+
+Write $G=V\rtimes B$, where $V$ is the normal Klein group, and $B=C_3$ for $A_4$ or $S_3$ for $S_4$. Identify $V$ with $\mathbb F_2^3/\langle(1,1,1)\rangle$ with the permutation action. Let $P=(v,\beta)$ be the projective map of an odd finite-image representation of determinant $\chi$ with projective group $G$. Then $v$ is a cocycle for the action through $\beta$. Write $R$ for the field of $\beta$ and $L$ for the cubic subfield corresponding to a point stabilizer in $B$.
+
+Choose a rational prime $q$ unramified in all earlier fields, splitting completely in the normal closure of a narrow ray class field of $L$. Include in the modulus all places over $2$ and over primes ramified in the original representation, with exponents large enough that principal congruence units are local squares. Infinitely many $q$ exist by Chebotarev. A prime of $L$ above $q$ has a totally positive generator $u$ congruent to one modulo the finite part of this modulus. Choosing square roots of the three conjugates of $u$ gives a signed permutation action with permutation part $\beta$. Its sign vector, taken modulo the diagonal, is a cocycle $w$ with values in $V$. Put $P'=(v+w,\beta)$.
+
+At the prescribed places, including infinity, $w$ is a coboundary since local choices of the square roots can be made equivariantly. Thus $P'$ is locally conjugate to $P$ there. Away from the prescribed places and $q$, both maps are unramified. At $q$ exactly one of the three conjugates has odd valuation, so inertia maps nontrivially to $V$ under $P'$. Its conjugates span $V$ by irreducibility of the action of $B$. Hence $P'$ surjects onto $G$, has the same quotient $\beta$ and has a new projective field.
+
+For clarity, the obstruction to lifting a projective map with specified determinant lies in $H^2(\mathbb Q,\mu_2)=\mathrm{Br}(\mathbb Q)[2]$. Indeed, choose continuous setwise lifts with the desired determinant and take their multiplication defects in $\{\pm I\}$. A vanishing class permits correction by a continuous sign cochain. The lift then has finite image since both the projective map and determinant have finite image. At a finite place where both data are unramified, a lift exists by lifting a Frobenius generator with the given determinant. Thus the obstruction for $(P',\chi)$ can be nonzero only at $q$, and vanishes by Brauer reciprocity. Repeating with fresh primes gives infinitely many odd irreducible lifts. Distinct projective fields exclude twisting since a twist preserves trace magnitude, hence preserves the set of primes with projective identity, which determines the projective field by Chebotarev. The odd Artin modularity theorem supplies the weight-one newforms.
+
+\paragraph{Tetrahedral seed.}
+Take $L=\mathbb Q(\zeta_7)^+$, $t=2\cos(2\pi/7)$ with polynomial $X^3+X^2-2X-1$. Use the signed permutation construction above on the three conjugates of $t$, retaining the permutation action and reducing signs modulo the diagonal. The unit $t$ has mixed real signs, so complex conjugation has nonzero image in $V$ and the group is $A_4$. We prescribe the determinant $\chi_{-4}$ of $\mathbb Q(i)$. At infinity the projective involution has a lift of order two and determinant $-1$. Away from $2,7,\infty$ the data are unramified. At $7$ the extra square roots of units are unramified over $L$, so projective inertia has order three. Its normalizer in $A_4$ has order three, hence the whole decomposition image is cyclic of order three and lifts to $\mathrm{SL}_2(\mathbb C)$. Multiply this local lift by an unramified square root of the local determinant. Only $2$ remains, so reciprocity gives the global lift.
+
+\paragraph{Octahedral seed.}
+Use the odd octahedral lift from the $3$-torsion of $y^2=x^3-x-1$ in \cite[Section 6]{Project}. Its determinant is $\chi_{-3}$. Indeed the $3$-division quartic $3X^4-6X^2-12X-1$ has factor degrees $(4)$ and $(1,3)$ modulo $5$ and $7$, giving projective image $S_4$. A lift of a four-cycle to $\mathrm{GL}_2(\mathbb F_3)$ has order eight, giving the full linear group. Its faithful complex octahedral lift has determinant the sign of the projective permutation, equal to the mod-$3$ cyclotomic character.
+
+\paragraph{An octahedral seed with even projective sign.}
+To realize $39/64$ keep the representation odd but make the projective sign even. Take the cubic field $L$ defined by $X^3-39X+13$. This polynomial is irreducible modulo two with positive discriminant $81\cdot17\cdot13^2$. The field is totally real, its normal closure has group $S_3$, the sign character is $\chi_{17}$, and its completion at two is the unramified cubic. We prescribe determinant $\chi_{-4}$.
+
+Choose $\alpha\in L$ generating a prime ideal away from $2,3,13,17$, with mixed real signs, locally square at all places above $3,13,17$, and in the local square class of the preceding tetrahedral unit $t$ at two. Here we identify the two unramified cubic completions, since $t$ also has irreducible polynomial modulo two. For existence, approximate the desired local values by an element $a$ which is a unit at the specified finite places. Choose a narrow ray modulus there so that congruence units are squares. Take a prime ideal in the class of $(a)$, using the theorem on primes in ray classes. Its generator can be chosen as $a$ times a totally positive congruence unit at the specified places. This gives $\alpha$ with the asserted conditions.
+
+Use the same signed permutation construction with $\alpha$. Complex conjugation has nontrivial image in $V$, so its conjugates generate $V$ and the group is $S_4$. The local lifting problem at two is conjugate to the one already solved for the tetrahedral seed, by the local square classes and the permutation of the three embeddings. At infinity use again an involution of determinant $-1$. At $3,13,17$ the local projective map is conjugate into the complement $S_3$ because the sign cocycle is a coboundary there. The standard two-dimensional representation of $S_3$ lifts this complement up to conjugacy and has determinant $\chi_{17}$ on the local Galois group. The ratio $\chi_{-4}/\chi_{17}$ has a local square root there, since $\chi_{-4}$ is unramified and $\chi_{17}$ has a quartic Dirichlet square root. Twisting the local lift solves the determinant problem. The only possible outstanding obstruction lies at the single rational prime below $(\alpha)$, so it vanishes by reciprocity.
+
+Apply the infinite-family construction to this seed. Before twisting, it gives a $35/64$ family with the same determinant $\chi_{-4}$ as the tetrahedral family. Now twist one of two members by a quartic character modulo $17$ with square $\chi_{17}$. The determinant quotient now equals the common projective sign. The fields remain distinct and the two forms remain odd. This realizes $39/64$.
+
+\paragraph{Arithmetic inputs.}
+The lifting arguments use the Kummer sequence and the local-global theorem for the Brauer group \cite{CFT}. The odd finite-image representations used here give weight-one newforms by odd Artin modularity \cite{KW}. Two distinct projective fields in the same family have precisely the prescribed common quotient by the normal subgroup lists in Section~\ref{solv}.
+
+\section{How many forms can share the fourth power?}\label{tail}
+Here we use the normalized fourth power $U=\Sym^4\pi\otimes\omega^{-2}$ throughout. No equal-central-character hypothesis is needed.
+\begin{thm}\label{triple}
+Suppose two distinct twist classes have the same cuspidal $U$. In each class of every finite abelian extension the upper natural density of zero traces for either form is at most $1/4$. If there are three distinct twist classes with this $U$, then for each of the three, with $t=|a(v)|^2$, even in each such abelian class, the zero bound improves to $1/6$ and for $4\le L<4+\sqrt{10}$,
+\[
+ \liminf_{Z\to\infty}\E_Z[t^4\ind_{t>L}]
+ \ \ge\ \frac{-L^2+8L-6}{5(L-1)},\qquad
+ \liminf_{Z\to\infty}\E_Z[t^5]\ \ge\ 45 .
+\]
+Thus a triple forces $\limsup_v t\ge 4+\sqrt{10}$ and a contribution of at least $2/3$ to the eighth moment of $|a|$ from non-tempered primes. If one member has $\limsup_v t<4+\sqrt{10}$, the fibre has at most two twist classes.
+\end{thm}
+\begin{proof}
+Zeros are simultaneous by \eqref{roots}. At a common zero $1-T(X)-T(Y)+V(X)=4$. The four terms are orthonormal by Lemmas~\ref{RS} and \ref{self}, so the mean square divided by $16$ is $1/4$. This bound is attained for the two icosahedral lifts in the outer graph case with $15$ involutions out of $60$.
+
+Write $t_i=|a_i|^2$. At any prime the $t_i$ have at most two distinct values since $V(t_i)$ is common. For a triple let $E_i$ be the event that the $i$-th value differs from the other two, which coincide. Each $D_{ij}=\{t_i\ne t_j\}$ has density $2/5$ and is the disjoint union of $E_i,E_j$. Solving the three equations shows that each $E_i$ has density $1/5$. These linear identities hold first for proportions up to $Z$ and then for their limits.
+
+To distinguish the two possible values on $E_i$, use the cuspidal products
+\[
+ P_{ij}=\pi_i\boxtimes A_j\qquad(i\ne j).
+\]
+Here and below $\boxtimes$ denotes the functorial tensor product. Existence and cuspidality follow from \cite{KS3} and \cite[Theorem A]{RW} since $A_j$ is not a twist of $A_i$. For distinct $i,j,k$, $P_{ij}$ and $P_{ik}$ are not twists. On $D_{jk}$ all three values are among the two positive roots of \eqref{roots}, and the numbers $|t_j-1|,|t_k-1|$ are different. The trace magnitudes of the products therefore differ. The proof of Lemma~\ref{RS} applies to their cross average, also after finite character twists, since the total degree in the original parameters is six. The diagonal averages are one directly by \eqref{mom}. Consequently
+\[
+  5\E[t_i\ind_{D_{jk}}]=\E[t_i(t_j-t_k)^2]=2 .
+\]
+On $D_{jk}=E_j\sqcup E_k$, $t_i$ is the repeated value. The three equations give restricted first moment $1/5$ for the repeated value on each $E_j$, hence $2/5$ for the single value. More precisely, on $E_j$ the densities for the single value $(3\pm\sqrt5)/2$ are $(5\pm\sqrt5)/50$.
+
+Let $H$ be the event that all three values are equal. Off $H$ the mass and restricted first moment for each $t=t_i$ are $3/5,4/5$. Recursing by $t^2=3t-1$ there and subtracting from \eqref{mom} gives
+\begin{equation}\label{residual}
+ \big(\E[t^j\ind_H]\big)_{j=0}^4=(2,1,1,2,10)/5.
+\end{equation}
+The restricted mean of $(t^2-8t+6)^2/36$ is $1/6$, proving the zero bound. For $b=(L-2)/(L-1)$ we have
+\[
+ t(t-L)(t-b)^2\le t^4\ind_{t>L}\qquad(t\ge0).
+\]
+Its mean on $H$, including the indicator, is $(-L^2+8L-6)/(5(L-1))$ by \eqref{residual}. This proves the tail assertion. For a unitary unramified parameter, $t>4$ is exactly failure of temperedness. Finally $t(t^2-8t+6)^2\ge0$ on $H$ gives a lower fifth moment there of $68/5$. Off $H$ the identity $t^5=55t-21$ gives $157/5$ more, as required.
+\end{proof}
+The cutoff $4+\sqrt{10}$ cannot be raised with these restricted moments alone. Place mass $1/6$ at zero and masses $7/60\mp11\sqrt{10}/300$ at $4\pm\sqrt{10}$ on $H$, then use the six masses off $H$ just found. This probability model also attains the tenth moment $45$. It is a statement about moment data, with no assertion that a triple exists.
+
+\begin{cor}\label{law}
+Under the two-class hypothesis, if one form is tempered away from finitely many primes, the empirical distribution of its squared trace magnitudes, even in each abelian class, converges weakly to the measure
+\begin{equation}\label{measure}
+\begin{array}{c|ccccc}
+ t&0&1&4&(3-\sqrt5)/2&(3+\sqrt5)/2\\\midrule
+ \text{mass}&1/4&1/3&1/60&1/5&1/5 .
+\end{array}
+\end{equation}
+\end{cor}
+\begin{proof}
+Set $t=X$, $D=\{X\ne Y\}$ and $R=D^c$. For $f(t)=t(t-1)^2(4-t)$, \eqref{mom} gives $\E f(t)=2$. On $D$ we have $f(t)=4t-1$, with the two roots each of mass $1/5$. Their contribution is already $2$. On $R$, $f$ is nonnegative on $[0,4]$ with zero set $\{0,1,4\}$ and restricted mean zero. Hence the mass outside each neighbourhood of these points tends to zero. The first three restricted moments, including the mass, are $3/5,2/5,3/5$ and give the displayed weights by interpolation. The second form has the same distribution since the two traces have equal magnitudes on $R$.
+\end{proof}
+Weak convergence need not yield exact prime frequencies at the three points in $R$. Compare Booker's results for Maass forms with additional arithmetic hypotheses \cite{Booker}.
+
+\newpage
+\section{Recovering the companion from the sixth power}\label{six}
+This section concerns a single unitary cuspidal $\pi=\pi_1$ with cuspidal normalized fourth power $U=U_1$. Here an automorphic power means an isobaric representation with the specified local parameters off a finite set. Put $\omega=\omega_1$ and write
+\[
+ S_5=\Sym^5\pi\otimes\omega^{-2},\qquad S_6=\Sym^6\pi\otimes\omega^{-3}.
+\]
+Initially these symbols denote formal local data. An identity involving them need only hold at almost all places. We say that $\pi'$ is a \emph{companion} if it is cuspidal, not a twist of $\pi$, and
+\begin{equation}\label{comp}
+ \omega_{\pi'}=\omega,\qquad \Sym^3\pi'\simeq\Sym^3\pi,\qquad
+ S_5\simeq\pi\boxtimes\Ad\pi'.
+\end{equation}
+These are the special icosahedral conditions in \cite{RamI}, with the central characters aligned. In the definition there, equality of symmetric cubes allows this alignment by a cubic twist \cite[Key Lemma 2.2]{RamC}, which leaves the adjoint unchanged. A twist of $\pi$ cannot give the last identity. With $t=|a_\pi|^2$, comparison of its traces would force $t(t-1)(t-4)=0$ at almost every prime, contradicting mean $5-10+4=-1$.
+
+\begin{thm}\label{sixth}
+For such $\pi$, the following are equivalent.
+\begin{enumerate}
+\item $S_6$ is automorphic and noncuspidal.
+\item $\pi$ has a companion.
+\end{enumerate}
+The companion, when it exists, is unique with the normalization \eqref{comp}. It has the same normalized fourth power, and $\pi$ is in turn its companion. One has
+\[
+ S_6\simeq\Ad\pi'\boxplus\big((\pi\boxtimes\pi')\otimes\omega^{-1}\big).
+\]
+The two twist classes exhaust the normalized fourth-power fibre. The masses in \eqref{measure} are exact relative natural densities within each class of every finite abelian extension. All symmetric powers of both forms are weakly automorphic.
+\end{thm}
+
+Ramakrishnan's quasi-icosahedral hypothesis includes automorphy through degree six, cuspidality through degree four and noncuspidality in degree six \cite{RamP,RamI}. Proposition B in \cite{RamI} goes from the special condition to the quasi-icosahedral one assuming the sixth power is automorphic, and raises the converse issue. Theorem A$'$(b) of \cite{RamP} identifies a fifth-power product under automorphy through degree six. For the implication from a companion to a split sixth power, see also \cite[Corollary B and equations (4.1), (4.5)]{RamC}. We use the determinant twists of (4.1).
+
+The main step here is to deduce \eqref{comp} from a noncuspidal sixth lift without assuming a fifth lift. We follow the low-rank constituent strategy of \cite{RamP}, using prime-power averages in place of an automorphic fifth power. Descent of a rank-four constituent then determines signs. Over function fields, Lomel\'i and Navarro \cite[Theorem 4.1, Propositions 4.2--4.3 and Theorem 4.6]{LN} obtain related splittings and a symmetric-cube comparison by passing to the Galois side. The argument here over number fields stays on the automorphic side and does not construct an Artin representation.
+
+\subsection{The constituents of degree three and four}
+For this section use the positive averages on unramified prime powers
+\[
+ \mathcal L_s(f)=\frac{1}{\log(1/(s-1))}
+   \sum_{v\notin S}\sum_{r\ge1}\frac{f(v,r)}{r(Nv)^{rs}},
+ \qquad s\downarrow1 .
+\]
+Here $S$ denotes an enlarged finite exceptional set. All traces in these averages are taken at the $r$-th power of the local parameter. The mass tends to one. Write $\langle R,Q\rangle$ for the limit of $\mathcal L_s(a_R\overline{a_Q})$ for unitary isobaric sums, including multiplicities. It counts common cuspidal constituents with multiplicity by the logarithm of the Rankin--Selberg Euler product, absolute convergence and nonvanishing as in Lemma~\ref{RS}. This assertion needs only the pole order at one. In particular \eqref{mom} holds with these weights. We use $t=|a_\pi|^2$, and write
+\[
+ T(t)=t-1,\quad V(t)=t^2-3t+1,\quad B(t)=t^3-5t^2+6t-1 .
+\]
+These are the respective traces of $A=A_1,U,S_6$. The formal fifth trace is $s_5=a_\pi(t^2-4t+3)$.
+
+Assume $S_6$ is automorphic and noncuspidal. Its cuspidal constituents are unitary. Indeed \eqref{mom} gives infinitely many primes with bounded $t$, hence with every parameter modulus bounded above and away from zero. The same holds for any submultiset, excluding a nonzero real norm exponent in its determinant. This argument also applies to the tensor products of two $\GL_2$ forms and their low-degree transfers below by taking simultaneous bounds, and to the exterior square of a constituent of $S_6$.
+
+Choose a cuspidal summand $\tau$ of $S_6$ of smallest rank $r\le3$. We show $r=3$ without using $S_5$. If $r\le2$, Clebsch--Gordan gives
+\[
+ L^S(s,U\times (A\boxtimes\tau)^\vee)
+ =
+ L^S(s,S_6\times\tau^\vee)
+ L^S(s,U\times\tau^\vee)
+ L^S(s,A\times\tau^\vee).
+\]
+The left product exists by \cite{KS3} when $r=2$, and is a twist when $r=1$. The pole on the right at one requires a rank-five constituent in $A\boxtimes\tau$. For $r=1$ the rank is too small. For $r=2$ this would leave a character $\xi$ in the product. Then $L^S(s,A\times(\tau\otimes\xi^{-1}))$ has a pole at one, impossible by the unequal ranks. Hence
+\[
+ S_6=\eta\boxplus\Omega
+\]
+with cuspidal summands of ranks three and four. Both are self-dual by uniqueness and self-duality of $S_6$.
+
+The determinant of $\eta$ has order dividing two. If nontrivial, on its negative Frobenius class the inversion-stable eigenvalue multiset of $\eta$ contains $-1$. It is a submultiset of $\{1,z^{\pm1},z^{\pm2},z^{\pm3}\}$ for the eigenvalue ratio $z$ of $\pi$. Consequently $t=2+z+z^{-1}$ lies in $\{0,2,3\}$. This contradicts the single-form moments \eqref{mom} on that abelian class, since the mean of $t(t-2)(t-3)$ is $5-10+6=1$. Thus both determinants are trivial. The inverse adjoint theorem \cite[Theorem A]{Ram3} gives $\eta=A_2=\Ad\pi_2$ for a unitary non-dihedral cusp form $\pi_2$. We have $\eta\not\simeq A$ since
+\[
+ \langle S_6,A\rangle=14-6\cdot5+11\cdot2-7+1=0 .
+\]
+Even a twist between $\eta$ and $A$ is excluded by self-duality, the trivial central characters and Lemma~\ref{self}. In particular $\pi_2$ is not a twist of $\pi$ and $M=\pi\boxtimes\eta$ is cuspidal by \cite{RW}.
+
+\subsection{Comparing with a formal fifth power}
+Write $y=|a_{\pi_2}|^2$. No automorphy of $S_5$ has been used. The identities
+\[
+ |s_5|^2=1+V(t)B(t),\qquad s_5\overline{a_M}=(B(t)+V(t))T(y)
+\]
+hold on every prime power. Since $U$ is cuspidal of rank five, $\langle U,S_6\rangle=0$ and $\langle U,\eta\rangle=0$. Since $\eta$ occurs once in $S_6$, the two displayed quantities have limiting mean one. The diagonal mean for $M$ is also one. Therefore
+\begin{equation}\label{err}
+ \mathcal L_s\!\left(t\big((t-2)^2-y\big)^2\right)
+ =\mathcal L_s(|s_5-a_M|^2)\longrightarrow0,\qquad
+ \mathcal L_s(t^5)=O(1).
+\end{equation}
+In fact $\mathcal L_s(t^5)\to42$ by expanding $|s_5|^2$ and using the lower moments.
+
+To convert \eqref{err} to an isomorphism, let $W=\wedge^2\Omega$, automorphic by \cite{Kim}. Set
+\[
+ H=a_W-T(y)-V(y)+V(t)-T(t).
+\]
+We have the exact factorization
+\begin{equation}\label{factor}
+ H=t(t-2)(t-3)\big((t-2)^2-y\big).
+\end{equation}
+Indeed, on passing to the squared parameter, $t$ becomes $(t-2)^2$. Subtracting $\wedge^2\eta=\eta$ and the cross term from $\wedge^2 S_6$ gives
+\[
+ a_W=\tfrac12\big(B(t)^2-B((t-2)^2)\big)
+      -T(y)\big(B(t)-T(y)\big)-T(y).
+\]
+Expansion gives \eqref{factor}. Cauchy--Schwarz in \eqref{err} now gives $\mathcal L_s(|H|)=o(1)$ since $\mathcal L_s(t(t-2)^2(t-3)^2)=O(1)$.
+
+We spell out the passage to pairings, since a small first moment alone would not justify every product. The function $H$ is a linear combination of traces of unitary isobaric sums, hence $\mathcal L_s(|H|^2)=O(1)$. For $J=V(t),T(t),T(y)$ we have $\mathcal L_s(|J|^{5/2})=O(1)$ by \eqref{err} and the bounded fourth moment of $y$ (automatic for finite projective image). Truncate at $|J|=K$. The bounded part contributes at most $K\mathcal L_s(|H|)$, and the rest is $O(K^{-1/4})$ by Cauchy--Schwarz. Thus $\mathcal L_s(HJ)\to0$ for all three choices. Pairing first with $U$ yields
+\[
+ 0\le \langle W,U\rangle=\langle U_2,U\rangle-1.
+\]
+Since $U_2$ has rank five this forces $U_2\simeq U$, even though we had not assumed $U_2$ cuspidal. Pairing next with $A,\eta$ gives $\langle W,A\rangle=\langle W,\eta\rangle=1$. Ranks exhaust the transfer, so
+\begin{equation}\label{splitW}
+ \wedge^2\Omega\simeq A\boxplus\eta .
+\end{equation}
+
+\subsection{Descent and the signs}
+By \cite[Theorem 1.1 and Propositions 3.2, 3.3, 3.5]{AR}, \eqref{splitW} forces $\Omega=\sigma_1\boxtimes\sigma_2$ for two cuspidal $\GL_2$ forms. Indeed the symplectic case gives a character in the exterior square. The dihedral Asai case gives a summand of rank at most two by inducing the character constituent of a twisted symmetric square. The quadratic induction case likewise gives the induction of a character. None has the two rank-three constituents of \eqref{splitW}. One may take the two factors unitary by inverse norm twists. Write $\lambda=\omega_{\sigma_1}\omega_{\sigma_2}$. The determinant of $\Omega$ gives $\lambda^2=1$, and \cite[Proposition 3.1]{AR} gives
+\[
+ A\boxplus\eta=(\Ad\sigma_1\boxplus\Ad\sigma_2)\otimes\lambda .
+\]
+Both adjoints are cuspidal by uniqueness of the constituents. Comparing their central characters gives $\lambda^3=1$, hence $\lambda=1$. By \cite{Ram} and reordering, $\sigma_1=\pi\otimes\alpha$ and $\sigma_2=\pi_2\otimes\beta$. Put $\pi'=\pi_2\otimes\alpha\beta\omega$. Then
+\[
+ \omega_{\pi'}=\omega,\qquad
+ \Omega=(\pi\boxtimes\pi')\otimes\omega^{-1}.
+\]
+
+At a prime power normalize the two traces by the same square root of the common determinant, giving real $x,x'$ with $x^2=t$, $(x')^2=y$. We now have the pointwise identity
+\[
+ xx'=B(t)-T(y).
+\]
+When $t\ne y$, \eqref{roots} gives $xx'=-1$ and $t+y=3$. When $t=y$, the right side is $t(t^2-5t+5)$. For $t>0$ the expression in parentheses must be $1$ or $-1$. Thus at equal magnitudes we have either $t\in\{0,1,4\}$ with $x=x'$, or $t\in\{2,3\}$ with $x=-x'$. In the latter cases the integrand in \eqref{err} is strictly positive and bounded below by an absolute constant. These cases have vanishing $\mathcal L_s$-mass.
+
+On every remaining prime power we have
+\[
+ x(t-2)=x'(y-2),\qquad x(y-1)=x'(t-1).
+\]
+The two discrepancies are bounded even on the exceptional cases just isolated. Hence their mean squares tend to zero. The first is a normalized difference of traces of the two cuspidal $C$ transfers. The second compares $M$ and $\pi'\boxtimes A$, also cuspidal by \cite{RW}. Rankin--Selberg orthogonality makes both pairs isomorphic. Thus both displayed equations hold at every unramified prime power under consideration. For $t=y$, subtracting the equations forces $x=x'$, so neither exceptional case occurs.
+
+It follows that $s_5=a_M$ pointwise, since $t=0$ or $y=(t-2)^2$. Applying this to every positive power of each good parameter identifies the multisets by Newton's identities. This proves \eqref{comp}. It also proves the full list of pairs
+\begin{equation}\label{pairs}
+ (t,y)\in\{(0,0),(1,1),(4,4),(r_+,r_-),(r_-,r_+)\},
+ \qquad r_\pm=(3\pm\sqrt5)/2 .
+\end{equation}
+The joint frequencies follow from \eqref{roots} and the first three restricted moments on its complement as in Corollary~\ref{law}. Now the values are exact, so interpolation gives the frequencies of the points themselves.
+
+\subsection{The converse, uniqueness and higher powers}
+Conversely suppose \eqref{comp} holds. Write $\pi_2=\pi'$. Taking exterior squares of the normalized cubes gives $\omega\otimes(1\boxplus U_2)\simeq\omega\otimes(1\boxplus U)$. Cancelling the common character gives $U_2\simeq U$ even without prior cuspidality of $U_2$. The fifth identity gives $t=0$ or $y=(t-2)^2$. For a direct local argument, the fourth and cube trace identities factor as
+\[
+ (t-y)(t+y-3)=0,\qquad (x-x')(t+xx'+y-2)=0 .
+\]
+When $t\ne y$ we get $t+y=3$ and $xx'=-1$, hence $ty=1$. When $t=y$ the fifth identity gives $t\in\{0,1,4\}$, so the cube identity gives $x=x'$. This recovers \eqref{pairs}. The file \texttt{Companion.lean} checks this classification and the converse trace identities. On these pairs one checks
+\[
+ B(t)=T(y)+xx',\qquad B(y)=T(t)+xx',\qquad
+ x'(y^2-4y+3)=x'(t-1).
+\]
+Again the identities hold for all powers, proving the asserted decomposition of $S_6$, its analogue for $\pi'$, and the reverse companion identity. The two forms are tempered outside a finite set by \eqref{pairs}. Hence Theorem~\ref{triple} excludes a third twist class. Within its twist class any other companion would be a quadratic twist of $\pi'$ preserving its symmetric cube, impossible by Lemma~\ref{self} unless the twist is trivial.
+
+For higher powers we adapt Booker's finite character argument \cite[Section 3.5]{Booker}. See also Wang \cite{Wang} for the Galois case. In the binary icosahedral group take the two faithful determinant-one representations $D,D'$ of dimension two interchanged by the outer automorphism. Their joint trace pairs are exactly the pairs $x,x'$ above. Indeed they coincide over projective orders $1,2,3$ with traces $\pm2,0,\pm1$ respectively. Over order five the two lifts with the same order in the binary group have traces with product $-1$ (use the sums of fifth roots for lifts of order five, then negate both). These nine pairs, counting simultaneous negatives and the zero pair once, give all classes. See also \cite[Section 4.3]{Walji}.
+
+The following list gives the irreducibles, their automorphic counterparts and their parities for the central element $-I$.
+\[
+\begin{array}{c|c|c}
+\text{binary group}&\text{automorphic representation}&\text{parity}\\\midrule
+ 1,\ \Sym^2D,\ \Sym^2D',\ \Sym^4D,\ D\otimes D'
+ &1,\ A,\ \eta,\ U,\ \Omega&0\\
+ D,\ D',\ \Sym^3D,\ \Sym^5D
+ &\pi,\ \pi',\ C,\ M&1
+\end{array}
+\]
+The class sizes are $1,1,30,20,20,12,12,12,12$ in the order just described. Character orthogonality gives irreducibility and completeness. The dimensions have squares summing to $120$. At a good place with determinant square root $b$, the parameters on the right equal those on the left multiplied by $b$ to their parity. This follows by the definitions and the trace identities on all powers. Decompose $\Sym^m D$ into irreducibles. All constituents have parity $m\bmod 2$. Take the corresponding isobaric sum with those multiplicities and twist by $\omega^{\lfloor m/2\rfloor}$. This realizes $\Sym^m\pi$ at almost all places. The construction for $D'$ is the same. This proves Theorem~\ref{sixth}.
+
+\begin{cor}\label{fifth}
+If $U$ is cuspidal and $S_5$ is automorphic, then for a distinct twist class $\pi_2$ with $U_2=U$ one has $S_5\simeq\pi\boxtimes A_2$, without any sixth-power hypothesis. In particular \eqref{pairs} holds for their squared magnitudes. If $S_6$ is also automorphic, noncuspidality of $S_6$ is equivalent to the existence of a second twist class in the fibre of $U$.
+\end{cor}
+\begin{proof}
+The product $\pi\boxtimes A_2$ is cuspidal by \cite[Theorem A]{RW}. As in Section~\ref{six}.1, the cuspidal constituents of $S_5$ are unitary. In the prime-power averages the two roots on $D$ still have mass $1/5$ each, since \eqref{roots} is valid on every power. Hence $\lim_{s\downarrow1}\mathcal L_s(t^3 y)=14-(47-7)/5=6$ by subtracting the contribution of $t^3(t-y)$ on $D$. It follows that
+\[
+ \langle S_5,\pi\boxtimes A_2\rangle
+ =\lim\mathcal L_s\big(t(t^2-4t+3)(y-1)\big)
+ =6-8+3-5+8-3=1 .
+\]
+This forces the rank-six product to occur in $S_5$, exhausting its rank. We obtain the isomorphism and \eqref{pairs} as above. If $S_6$ is automorphic, then $S_6\boxplus U$ has the local data of $S_5\otimes\pi^\vee$ and therefore of $(1\oplus A)\otimes A_2$. Taking traces and pairing with $A_2$ gives $1+\langle A,1\boxplus A_2\boxplus U_2\rangle=1$. Thus $A_2$ occurs in $S_6$ and the converse follows from Theorem~\ref{sixth}.
+\end{proof}
+
+\paragraph{Scope and attribution.}
+This preprint has not received independent human review. Claudio Mattioni proposed the original cubic comparison after reading John Baez and directed the project. OpenAI Codex developed the arguments, manuscript and verification programs. The three Python programs check polynomial identities, moment examples, projective counts and the binary character calculation. They do not verify the automorphic theorems, class field theory or their applications. The accompanying Lean files cover the signed-trace majorant, the $1{,}400$ coefficient checks, local trace identities and finite character calculations. The analytic and global arguments remain outside the formalization. No priority claim is made. The \href{https://github.com/ing-mattioni/four-prime-comparisons/tree/v1.3.0/agreement}{versioned repository} contains the source and checks.
+
+\begin{thebibliography}{99}\small
+\bibitem{AC} J. Arthur and L. Clozel, \emph{Simple Algebras, Base Change, and the Advanced Theory of the Trace Formula}, Annals of Mathematics Studies 120, Princeton, 1989.
+\bibitem{AR} M. Asgari and A. Raghuram, \emph{A cuspidality criterion for the exterior square transfer of cusp forms on $\GL(4)$}, Clay Math. Proc. \textbf{13} (2011), Theorem 1.1 and Section 3. \href{https://arxiv.org/abs/0712.4315}{arXiv:0712.4315}.
+\bibitem{BB} V. Blomer and F. Brumley, \emph{On the Ramanujan conjecture over number fields}, Ann. of Math. \textbf{174} (2011), 581--605. \href{https://arxiv.org/abs/1003.0559}{arXiv:1003.0559}.
+\bibitem{Booker} A. R. Booker, \emph{A note on Maass forms of icosahedral type}, Math. Z. \textbf{292} (2019), 1315--1324. \href{https://doi.org/10.1007/s00209-018-2157-3}{DOI}.
+\bibitem{Br} F. Brumley, \emph{Effective multiplicity one on $\GL_n$ and narrow zero-free regions for Rankin--Selberg $L$-functions}, \href{https://arxiv.org/abs/math/0306052}{arXiv:math/0306052}.
+\bibitem{BW} M. Bull-Weizel, \emph{On the matching density of tetrahedral and icosahedral Galois representations}, PUMP J. Undergraduate Research \textbf{9} (2026), 1--16. \href{https://doi.org/10.46787/PUMP.V9I.6140}{DOI}.
+\bibitem{DS} P. Deligne and J.-P. Serre, \emph{Formes modulaires de poids 1}, Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{7} (1974), 507--530.
+\bibitem{GJ} S. Gelbart and H. Jacquet, \emph{A relation between automorphic representations of $\GL(2)$ and $\GL(3)$}, Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{11} (1978), 471--542.
+\bibitem{JS} H. Jacquet and J. Shalika, \emph{On Euler products and the classification of automorphic forms. II}, Amer. J. Math. \textbf{103} (1981), 777--815.
+\bibitem{KW} C. Khare and J.-P. Wintenberger, \emph{Serre's modularity conjecture (I)}, Invent. Math. \textbf{178} (2009), 485--504, Corollary 10.2.
+\bibitem{Kim} H. H. Kim, \emph{Functoriality for the exterior square of $\GL_4$ and the symmetric fourth of $\GL_2$}, J. Amer. Math. Soc. \textbf{16} (2003), 139--183.
+\bibitem{KS3} H. H. Kim and F. Shahidi, \emph{Functorial products for $\GL_2\times\GL_3$ and the symmetric cube for $\GL_2$}, Ann. of Math. \textbf{155} (2002), 837--893.
+\bibitem{KS} H. H. Kim and F. Shahidi, \emph{Cuspidality of symmetric powers with applications}, Duke Math. J. \textbf{112} (2002), 177--197. \href{https://doi.org/10.1215/S0012-9074-02-11215-0}{DOI}.
+\bibitem{LN} L. Lomel\'i and J. Navarro, \emph{Cuspidality criterion for symmetric powers of automorphic representations of $\GL(2)$ over function fields}, \href{https://arxiv.org/abs/2310.02458}{arXiv:2310.02458}.
+\bibitem{MW} K. Martin and N. Walji, \emph{Distinguishing finite group characters and refined local-global phenomena}, Acta Arith. \textbf{179} (2017), 277--300. \href{https://arxiv.org/abs/1607.07586}{arXiv:1607.07586}.
+\bibitem{Project} C. Mattioni project, \emph{Sharp trace comparisons on $\GL_2$ with a dihedral member}, research draft v1.2.0, \href{https://github.com/ing-mattioni/four-prime-comparisons/tree/v1.2.0/thresholds}{Section 6}.
+\bibitem{CFT} J. S. Milne, \emph{Class Field Theory}, \href{https://www.jmilne.org/math/CourseNotes/CFT.pdf}{course notes}, global class field theory.
+\bibitem{Ram} D. Ramakrishnan, \emph{Modularity of the Rankin--Selberg $L$-series, and multiplicity one for $\mathrm{SL}(2)$}, Ann. of Math. \textbf{152} (2000), 45--111. \href{https://arxiv.org/abs/math/0007203}{arXiv:math/0007203}.
+\bibitem{RamC} D. Ramakrishnan, \emph{Recovering cusp forms on $\GL(2)$ from symmetric cubes}, Theorem A and Corollary B. \href{https://arxiv.org/abs/1503.08242}{arXiv:1503.08242}.
+\bibitem{Ram3} D. Ramakrishnan, \emph{An exercise concerning the selfdual cusp forms on $\GL(3)$}, \href{https://math.uchicago.edu/~fcale/papers/Ramakrishnan.pdf}{Theorem A}.
+\bibitem{RamP} D. Ramakrishnan, \emph{Remarks on the symmetric powers of cusp forms on $\GL(2)$}, \href{https://arxiv.org/abs/0710.0676}{arXiv:0710.0676}.
+\bibitem{RamI} D. Ramakrishnan, \emph{Icosahedral fibres of the symmetric cube and algebraicity}, Clay Math. Proc. \textbf{13} (2011), 483--499. \href{https://arxiv.org/abs/0812.4787}{arXiv:0812.4787}.
+\bibitem{RW} D. Ramakrishnan and S. Wang, \emph{A cuspidality criterion for the functorial product on $\GL(2)\times\GL(3)$ with a cohomological application}, Int. Math. Res. Not. \textbf{2004} (2004), 1355--1394. \href{https://doi.org/10.1155/S1073792804132856}{DOI}.
+\bibitem{Sh} F. Shahidi, \emph{On certain $L$-functions}, Amer. J. Math. \textbf{103} (1981), 297--355.
+\bibitem{Tsang} K. M. Tsang, \emph{Comparing Hecke eigenvalues for pairs of automorphic representations for $\GL(2)$}, J. Number Theory \textbf{281} (2026), 1--42. Numbering as in \href{https://arxiv.org/abs/2408.01643v3}{arXiv:2408.01643v3}.
+\bibitem{Walji} N. Walji, \emph{Further refinement of strong multiplicity one for $\GL(2)$}, Trans. Amer. Math. Soc. \textbf{366} (2014), 4987--5007. \href{https://arxiv.org/abs/1308.1469}{arXiv:1308.1469}.
+\bibitem{Wang} S. Wang, \emph{On the symmetric powers of cusp forms on $\GL(2)$ of icosahedral type}, Int. Math. Res. Not. \textbf{2003} (2003), 2373--2390. \href{https://arxiv.org/abs/math/0301074}{arXiv:math/0301074}.
+\bibitem{Wong} P.-J. Wong, \emph{Refinements of strong multiplicity one for $\GL(2)$}, \href{https://arxiv.org/abs/2203.10436}{arXiv:2203.10436}.
+\end{thebibliography}
+\end{document}

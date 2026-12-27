@@ -2,13 +2,23 @@
 
 **Research drafts · 27 December 2026 · [ing-mattioni](https://github.com/ing-mattioni)**
 
-How often can distinct automorphic forms have the same trace at a prime? How many coefficients determine a form, even when some entries are wrong? The six papers here study these questions and related comparisons at levels 23 and 25.
+How often can distinct automorphic forms have the same trace at a prime? How many coefficients determine a form, even when some entries are wrong? The seven papers here study these questions and related comparisons at levels 23 and 25.
 
 These are research drafts. Independent mathematical review is pending and priority is unconfirmed. Claudio Mattioni proposed the original cubic comparison and directed the project. OpenAI Codex developed the mathematical arguments, exposition, programs, checks and Lean companion.
 
+## Hecke Eigenvalue Agreement and an Icosahedral Companion Theorem on GL₂
+
+**New in v1.3.0** · [Paper](agreement/Hecke-agreement.pdf) · [LaTeX](agreement/Hecke-agreement.tex) · [Lean 4 proofs](agreement/lean/) · [Reproduction guide](agreement/) · [Standalone archive](agreement/Hecke-agreement-v1.3.0.zip)
+
+For two non-dihedral unitary cuspidal GL₂ representations over a number field, unrelated by twisting, Theorem 1.1 proposes that upper natural density of trace agreement at least one half forces a density of **3/5** or **17/32**. Otherwise it gives an upper bound of **4917/10000**. Walji gave examples attaining both exceptional values. The paper addresses the classification and the gap.
+
+Theorem 9.1 starts with a single form whose symmetric fourth power is cuspidal. It proposes a construction of a unique normalized icosahedral companion from an automorphic noncuspidal sixth power without assuming automorphy of the fifth. The result concerns automorphic representations and does not construct an Artin representation.
+
+Lean verifies the signed-trace inequality under stated moment assumptions, the coefficient checks for the absolute-value bound, local identities and a finite character calculation. The passage to prime densities and the construction of the global companion remain arguments in the paper.
+
 ## Sharp trace comparisons on GL₂ with a dihedral member
 
-**New in v1.2.0** · [Paper](thresholds/Trace-thresholds.pdf) · [LaTeX](thresholds/Trace-thresholds.tex) · [Lean 4 proofs](thresholds/lean/) · [Reproduction guide](thresholds/) · [Standalone archive](thresholds/Trace-comparisons-v1.2.0.zip)
+**v1.2.0** · [Paper](thresholds/Trace-thresholds.pdf) · [LaTeX](thresholds/Trace-thresholds.tex) · [Lean 4 proofs](thresholds/lean/) · [Reproduction guide](thresholds/) · [Standalone archive](thresholds/Trace-comparisons-v1.2.0.zip)
 
 For a pair with exactly one dihedral member, the paper proposes a sharp lower bound of **9/16** for the lower Dirichlet density of unequal traces. It classifies the values through **45/64**, including a gap between **403/576** and **45/64**. Sections 6 and 6.1 give concrete examples from the 3-torsion of the curve y² = x³ − x − 1 and an order-eight twist modulo 73. Theorem 1.2 extends the earlier classification below 1/4 to all pairs below 1/3 and to pairs unrelated by twisting below 2/5.
 
