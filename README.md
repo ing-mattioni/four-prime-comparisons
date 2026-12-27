@@ -2,9 +2,17 @@
 
 **Research drafts · 27 December 2026 · [ing-mattioni](https://github.com/ing-mattioni)**
 
-How often can two distinct automorphic forms have the same trace at a prime? How many coefficients determine a form, even when some entries are wrong? The two new papers study these questions. The three earlier papers treat specific arithmetic and geometric comparisons at levels 23 and 25.
+How often can distinct automorphic forms have the same trace at a prime? How many coefficients determine a form, even when some entries are wrong? The six papers here study these questions and related comparisons at levels 23 and 25.
 
-These five drafts are open for independent mathematical review. Priority and correctness remain to be established independently. The computations use standard Python. The proofs are written in prose and have not been formalized in Lean. Claudio Mattioni directed the research. OpenAI Codex developed the mathematical arguments, exposition, code and checks.
+These are research drafts. Independent mathematical review is pending and priority is unconfirmed. Claudio Mattioni proposed the original cubic comparison and directed the project. OpenAI Codex developed the mathematical arguments, exposition, programs, checks and Lean companion.
+
+## Sharp trace comparisons on GL₂ with a dihedral member
+
+**New in v1.2.0** · [Paper](thresholds/Trace-thresholds.pdf) · [LaTeX](thresholds/Trace-thresholds.tex) · [Lean 4 proofs](thresholds/lean/) · [Reproduction guide](thresholds/) · [Standalone archive](thresholds/Trace-comparisons-v1.2.0.zip)
+
+For a pair with exactly one dihedral member, the paper proposes a sharp lower bound of **9/16** for the lower Dirichlet density of unequal traces. It classifies the values through **45/64**, including a gap between **403/576** and **45/64**. Sections 6 and 6.1 give concrete examples from the 3-torsion of the curve y² = x³ − x − 1 and an order-eight twist modulo 73. Theorem 1.2 extends the earlier classification below 1/4 to all pairs below 1/3 and to pairs unrelated by twisting below 2/5.
+
+The Lean companion proves exact matrix counts and the classification under explicit model hypotheses. The analytic and arithmetic arguments connecting automorphic representations to these models are in the paper. The full automorphic theorems and the five earlier manuscripts remain outside the formalization.
 
 ## Trace disagreement and simultaneous prime tests
 
@@ -65,7 +73,7 @@ The quick mode uses reduced bounds for the secondary computations. The full comm
 
 On systems with GNU Coreutils, run `sha256sum -c SHA256SUMS` from the repository root to verify the published files.
 
-The programs verify the computations appearing in the arguments. They cannot certify mathematical inputs such as Eichler–Shimura, the cohomology comparison and specialization, residual-image theorems, class field theory, or the proofs of the infinite lifting and density statements. The new results have not been formalized in Lean.
+The programs verify the computations appearing in the arguments. They cannot certify mathematical inputs such as Eichler–Shimura, the cohomology comparison and specialization, residual-image theorems, class field theory, or the proofs of the infinite lifting and density statements. The three original papers have no accompanying Lean formalization.
 
 ### Rebuild the three original papers
 

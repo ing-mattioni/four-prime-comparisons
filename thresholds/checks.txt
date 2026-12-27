@@ -1,0 +1,74 @@
+=== check_mixed.py ===
+Fourth-degree identity checked. Linear majorant gives 7/10, m=2 gives 89/120.
+Cubic certificate checked. Split bound 7/30 at m=3, 25/96 - 1/288000 for m>=4 including infinity.
+Generic disagreement at least 45/64 + 1/576000.
+Split match upper bounds outside the sign field after rechoosing m=2
+A4 independent 17/72, S4 independent 19/96, S4 linked 29/144.
+Sign field, split q=A+B/n, with 1/infinity=0
+independent  m= 2  A=1/8    B=1/48    n=all
+independent  m= 3  A=0      B=17/72   n=1..2
+independent  m= 6  A=1/24   B=17/144  n=1..2
+linked       m= 3  A=0      B=3/8     n=1..4
+linked       m= 6  A=1/8    B=3/16    n=all
+linked       m=12  A=1/16   B=3/32    n=1..3
+Family 11/16 - 3/(32n), n positive or infinity
+Extra values 9/16, 91/144, 193/288, 199/288, 89/128, 403/576, 45/64
+First two densities 9/16 19/32
+Gap (403/576, 45/64). Upper endpoint only at linked (3,4) and (12,3).
+Local-isomorphism list and rotated comparison envelope checked.
+Order-eight twist by projective counts: 270/384 = 45/64.
+=== check_cubic.py ===
+Magnitude comparison: D larger on 6/48, O larger on 12/48.
+S4 cycles    lifts   agree   disagree
+1+1+1+1          2       1          1
+1+1+2           12      12          0
+2+2              6       0          6
+1+3             16       8          8
+4               12       0         12
+Total           48      21         27   (27/48 = 9/16)
+Twist modulo 73, chi(5)=zeta_8. Matches per phase: [21, 12, 12, 12, 21, 12, 12, 12]
+Exact trace disagreement on GL(2,3) x C8: 270/384 = 45/64.
+3-division quartic irreducible mod 5, mod 7 = 3(X+3)(X^3-3X^2+3)
+Checked point counts and quartic factor degrees for 300 good primes 5 <= p < 2000, covering all 8 classes.
+=== check_dihedral.py ===
+Finite tables in q=1-2d, with q>1/5
+Delta trivial, a>=6, k>1: 11/54, 5/24, 3/14, 7/32, 2/9, 7/30, 1/4, 5/18
+t=2, a>=3: 13/64, 5/24, 7/32, 11/48, 9/32
+t=3, a>=3: 2/9, 11/48
+t=4, a>=3: 13/64
+t=5, a>=3: empty
+t=6, a>=3: empty
+t=7, a>=3: empty
+t=8, a>=3: empty
+t=9, a>=3: empty
+One rotation order 2, the other larger: 5/24, 2/9, 1/4, 1/3
+Nontrivial Delta, a=2, bounded cases: 7/32, 1/4
+Constant q, a>=3: 1/4, 1/3
+Only non-independent q in the non-twist tables: 11/48 (d=37/96)
+Twists, odd or infinite m or infinite j (m>2): 1/4, 1/3, 1/2
+Linked twists, 4|m, min(m,j)>=6: 5/24, 7/32, 2/9, 1/4
+Linked twists, m=2 mod 4, j>=6: 17/84, 8/39, 5/24, 7/33, 13/60, 2/9, 9/40, 11/48, 5/21, 1/4, 4/15, 7/24, 1/3
+Linked twists, j=4, m=2 mod 4, independent overlaps m: 6, 10, 18
+d<1/3, finite additions before removing repeats: 9/32, 7/24, 3/10, 5/16, 8/25, 9/28, 13/40, 21/64
+1/4 < d < 1/3: (b-1)/(3b) for b>=5, and 9/32
+=== check_models.py ===
+N= 2  models=    8  twists=    1  non-twists=    1
+N= 3  models=   12  twists=    2  non-twists=    2
+N= 4  models=   41  twists=   11  non-twists=   15
+N= 5  models=   16  twists=    2  non-twists=    6
+N= 6  models=   96  twists=   20  non-twists=   50
+N= 7  models=   20  twists=    2  non-twists=   10
+N= 8  models=  170  twists=   29  non-twists=  109
+N= 9  models=   69  twists=    8  non-twists=   42
+N=10  models=  128  twists=   20  non-twists=   82
+N=11  models=   28  twists=    2  non-twists=   18
+N=12  models=  492  twists=   72  non-twists=  360
+N=13  models=   32  twists=    2  non-twists=   22
+N=14  models=  160  twists=   20  non-twists=  114
+N=15  models=  192  twists=   18  non-twists=  140
+N=16  models=  555  twists=   55  non-twists=  443
+N=18  models=  552  twists=   59  non-twists=  435
+N=20  models=  656  twists=   72  non-twists=  524
+N=24  models= 2040  twists=  156  non-twists= 1758
+N=30  models= 1536  twists=  118  non-twists= 1316
+Totals {'models': 6803, 'twists': 669, 'non-twists': 5447, 'exception': 6, 'gap endpoint': 4}

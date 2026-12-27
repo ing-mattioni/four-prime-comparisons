@@ -1,0 +1,29 @@
+\ProvidesPackage{research}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=25mm,right=25mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,xcolor,fancyhdr}
+\usepackage[breaklinks=true,colorlinks=true]{hyperref}
+\definecolor{pine}{HTML}{075D60}\definecolor{ink}{HTML}{18314D}\definecolor{muted}{HTML}{52677B}
+\hypersetup{linkcolor=pine,citecolor=pine,urlcolor=pine}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\textsc{\running}}
+\fancyhead[R]{\small\color{muted}v1.2.0 \enspace / \enspace 27 December 2026}
+\fancyfoot[L]{\footnotesize\color{muted}Arithmetic and automorphic forms}
+\fancyfoot[R]{\small\color{pine}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\front}[3]{\noindent{\color{pine}\small\bfseries\MakeUppercase{#1}}\par\vspace{7pt}
+{\raggedright\color{ink}\huge\bfseries #2\par}\vspace{9pt}
+{\noindent\small\color{muted}Prepared for Claudio Mattioni with OpenAI Codex\par}
+\vspace{9pt}\hrule height 0.6pt\vspace{9pt}
+{\noindent \textbf{\color{pine}Abstract.} #3\par}\vspace{3pt}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbf Q}\newcommand{\Z}{\mathbf Z}\newcommand{\F}{\mathbf F}
+\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\GL}{\mathrm{GL}}\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\Fr}{\operatorname{Frob}}
+\newcommand{\OO}{\mathcal O}\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\setlength{\parindent}{1.2em}\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\disclosure}{\paragraph{Preparation.} Claudio Mattioni proposed the original cubic comparison and directed the project. OpenAI Codex developed the arguments, manuscript, programs and Lean proofs. The draft awaits independent mathematical review. Priority is unconfirmed.}
