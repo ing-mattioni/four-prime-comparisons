@@ -1,0 +1,106 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\definecolor{navy}{HTML}{133652}
+\definecolor{teal}{HTML}{086668}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Isolated symmetric power lifts in a fourth-power fibre},pdfauthor={Claudio Mattioni project with OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}Isolated symmetric power lifts on $\mathrm{GL}_2$}
+\fancyhead[R]{\small\sffamily\color{teal}Preprint v1.4.0}
+\fancyfoot[L]{\small\sffamily\color{navy}Mattioni project \quad / \quad December 2026}
+\fancyfoot[R]{\sffamily\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Ad}{\mathrm{Ad}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Fr}{\mathrm{Frob}}
+\newcommand{\ld}{\underline d}
+\newcommand{\wt}{\widetilde}
+\newcommand{\PP}{\mathbb P}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\color{teal}\bfseries AUTOMORPHIC FORMS\quad / \quad PREPRINT v1.4.0 \hfill 28 DECEMBER 2026\par}
+\vspace{6mm}
+\noindent{\sffamily\color{navy}\Huge\bfseries Isolated symmetric power lifts\\[3pt] in a fourth-power fibre\par}
+\vspace{4mm}
+\noindent{\large\itshape A trichotomy on $\GL_2$ and a sharp local test for lifts\par}
+\vspace{4mm}
+\noindent{\sffamily Claudio Mattioni project \enspace$\cdot$\enspace Mathematical work and text by OpenAI Codex\par}
+\noindent{\color{teal}\rule{\linewidth}{0.7pt}}
+\begin{abstract}
+Let two unitary cuspidal $\GL_2$ representations over a number field be unrelated by twisting and share a cuspidal normalized fourth symmetric power. We show that the degrees $m\ge5$ admitting isobaric symmetric power lifts outside finitely many places form the same set for both representations. This set is empty, $\{8,9,10,16\}$, or full. A positive interpolation identity forces the multiplicities of any lift to match those of the binary icosahedral group. Two initial Euler coefficients at almost all primes suffice to certify a proposed unitary isobaric lift of the correct rank. For the prescribed local candidate, the linear coefficient alone suffices exactly when $5\le m\le10$ or $m\equiv5\pmod{12}$. Lean verifies this local classification. The global arguments remain outside the formalization. The four-degree case, if it occurs, forces a common real zero in $(1/2,1)$ of seven partial Rankin--Selberg functions.
+\end{abstract}
+
+\section{What can one higher lift imply?}
+Fix a number field $F$. For a unitary cuspidal representation $\pi$ of $\GL_2(\A_F)$ with central character $\omega$ write
+\[
+ S_m(\pi)=\Sym^m\pi\otimes\omega^{-\lfloor m/2\rfloor},\qquad
+ A=S_2(\pi),\quad C=S_3(\pi),\quad U=S_4(\pi).
+\]
+This initially denotes local data. A \emph{lift} means an isobaric automorphic representation with those full unramified parameters outside a finite set of places. We compare semisimple conjugacy classes. All degrees and tensor indices are nonnegative integers. Write $\mathcal D(\pi)$ for the set of $m\ge5$ with such a lift. Twisting $\pi$ by $\chi$ twists $S_m$ by $\chi^{m\bmod2}$, so $\mathcal D$ is twist invariant.
+
+\begin{thm}\label{main}
+Let $\pi,\pi_2$ be unitary cuspidal representations of $\GL_2(\A_F)$ in different twist classes. Suppose $S_4(\pi_2)\simeq U$ is cuspidal. Put $E=\{8,9,10,16\}$. Then
+\[
+ \mathcal D(\pi)=\mathcal D(\pi_2)\ \in\
+ \big\{\ \varnothing,\quad E,\quad \{5,6,7,\ldots\}\ \big\}.
+\]
+In particular a single lift of any degree $m\ge5$ outside $E$ forces every symmetric power of both forms. In that case there is a twist $\pi'$ of $\pi_2$ with central character $\omega$ and
+\[
+ S_3(\pi')\simeq C,\qquad
+ S_5(\pi)\simeq \pi\boxtimes\Ad\pi',\qquad
+ S_6(\pi)\simeq\Ad\pi'\boxplus((\pi\boxtimes\pi')\otimes\omega^{-1}).
+\]
+\end{thm}
+
+The first equality in the last display can always be arranged (Lemma~\ref{alignment}). We use this choice of $\pi'$ henceforth. Write $a,a'$ for the two prime traces, and let $n_v$ denote the order, possibly infinite, of the ratio of the two eigenvalues of $\pi_v$. On the diagonal $a=a'$ this order is common. Off the diagonal both orders are five at good places.
+
+\newpage
+\begin{thm}\label{local}
+With this alignment the following criteria are necessary and sufficient.
+\begin{enumerate}
+\item The full set occurs precisely when all but finitely many diagonal places have $n_v\in\{1,2,3\}$.
+\item The set $E$ occurs precisely when almost all diagonal places have $n_v\in\{1,2,3,4\}$ and infinitely many have order four.
+\item The empty set occurs precisely when infinitely many diagonal places have order at least five, including infinite order.
+\end{enumerate}
+Here and throughout, \emph{almost all} excludes finitely many places. A lift of $\Sym^i\pi\otimes\Sym^j\pi'$ exists exactly when every member of
+\[
+ \{|i-j|,|i-j|+2,\ldots,i+j\}
+\]
+is at most four or belongs to $\mathcal D(\pi)$. Thus in the middle case the only mixed pairs $i,j>0$ with $i+j\ge5$ that lift are $(1,9)$ and $(9,1)$.
+\end{thm}
+
+Replacing $\pi'$ by $\pi_2$ just twists the tensor by a character. We prove a version for sums as well. Theorem~\ref{two} gives a uniform bound of two Euler coefficients per prime. Theorem~\ref{sharp-local} determines exactly when one suffices for the prescribed local comparison. In Section~\ref{sec:zeros} we give the analytic obstruction to the middle case. Its proof uses a separate theorem on meromorphic quotients, proved in Section~\ref{sec:boundary}.
+
+\paragraph{Relation to earlier results.}
+Ramakrishnan treated equal cubes and an additional fifth lift in \cite[Theorem A and Corollary B]{RamC}, and special icosahedral forms in \cite{RamI}. See also \cite{RamP} and the preceding project manuscript \cite[Section 9]{Project}. Wang \cite{Wang} works with Galois representations of icosahedral type. Booker \cite[Theorem 1.1 and Section 3.5]{Booker} used the binary icosahedral character table for Maass forms over $\Q$ under arithmetic hypotheses, allowing a sparse exceptional set in his weak lifts. Our question is what one can force from an isolated lift with only finitely many exceptions, without an integrality or Galois hypothesis. Our argument uses established transfers through degree four, descent, the classification for $\mathrm{Sp}_4$, and Rankin--Selberg theory. It constructs no Galois representation.
+
+\paragraph{Example of the implication.}
+Suppose a proposed lift in degree $17$ is a sum of unitary cuspidal representations of total rank $18$. If its linear Euler coefficient agrees with that of $S_{17}(\pi)$ outside a finite set, Corollary~\ref{sharp-global} gives all lifts for both forms. In degrees $16$ and $18$ there are tempered local examples where the first coefficients agree but the second differ. These examples establish local sharpness only. The global test still uses almost all primes.
+
+\input{alignment}
+\input{moments}
+\input{diagonal}
+\input{two}
+\input{sums}
+\input{boundary}
+\input{zeros}
+\input{references}
+\end{document}

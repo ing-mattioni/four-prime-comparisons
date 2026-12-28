@@ -1,0 +1,39 @@
+\begin{lem}\label{two-local}
+Fix $m=2k+\epsilon\ge5$. At a diagonal place suppose the traces of $S_m$ and its candidate agree at powers $r=1,2$. Then $t=x^2$ belongs to $\{0,1,4\}$, or $t=2$ and $m\in E$.
+\end{lem}
+\begin{proof}
+Write $I=I_m$ for the diagonal interpolant in Section~\ref{sec:diag}, $g(t)=(t-2)^2$, and $Q=Q_{k,\epsilon}$. We may take $t\notin\{0,1,4\}$. The first equality implies $F(t)=0$ for $F=Q-I$. This polynomial is monic integral. Indeed $I$ is the remainder of $Q$ modulo $(t-1)(t-4)t^{1-\epsilon}$ by the interpolation nodes, and $Q$ has larger degree.
+
+The identity
+\[
+ x^2p_m(x^2-2)^2=4p_m(x)^2-(4-x^2)p_m(x)^4
+\]
+follows by taking $x=2\cos\theta$ and using $p_m(x)=\sin((m+1)\theta)/\sin\theta$, hence holds polynomially. The two trace equalities substitute $x^\epsilon I(t)$ and $(t-2)^\epsilon I(g(t))$ for the two symmetric traces, so
+\[
+ G(t)=(4-t)t^{2\epsilon}I(t)^4-4t^\epsilon I(t)^2+
+ t\,g(t)^\epsilon I(g(t))^2=0.
+\]
+This second equation has degree at most nine, uniformly in $m$.
+
+\smallskip\noindent\emph{Large degrees.}
+Put $h=(m+1)/(12/2^\epsilon)$ and $L=t^{1-\epsilon}(t-1)$. Write $I=hL+I_0$, keeping $m\bmod 12$ fixed. Expanding in powers of $h$ gives
+\[
+ \frac{G(t)}{t(4-t)(t-1)^2}=\sum_{j=0}^4 h^j B_j(t),\qquad
+ B_4=t^{3-2\epsilon}(t-1)^2,\qquad B_3/B_4=4 I_0/L .
+\]
+Here $\deg B_j\le5-2\epsilon$ and the sums of absolute coefficients of $B_0,B_1,B_2$ are bounded respectively by $47,47,256$. To reproduce these bounds one substitutes $I_0=(4-t)p_m(1)/3$ in odd degree and
+$I_0=(t-1)(t-4)p_m(0)/4+t(4-t)p_m(1)/3$ in even degree, with $p_m(0),p_m(1)$ cycling through $(1,0,-1,0)$ and $(1,1,0,-1,-1,0)$ starting at $m=0$. The accompanying checker does these twelve polynomial divisions over the rationals.
+
+Since $t$ is an algebraic integer with $t(t-1)\ne0$, some conjugate $z$ satisfies $|z(z-1)|\ge1$ by the norm. Both $|z|$ and $|z-1|$ are at least $1/\varphi$ by the triangle inequality. Thus $|I_0(z)/L(z)|\le 1/4+1/3+2\varphi<4$. Also
+\[
+ \frac{|z|^i}{|B_4(z)|}\le \varphi^4<7\qquad(0\le i\le 5-2\epsilon).
+\]
+Indeed at $i=0$ the ratio is at most $\varphi$, and at the upper endpoint it is $|z/(z-1)|^2\le(1+\varphi)^2$. As $G(z)=0$, division by the leading term forces
+\[
+ 1\le 16/h+7(256/h^2+47/h^3+47/h^4),
+\]
+which fails for $h\ge64$, in particular for $m\ge768$.
+
+\smallskip\noindent\emph{Finite verification.}
+For each $5\le m<768$, remove all factors $t-a$ from $F$ for $a=0,1,4$, also removing $a=2$ when $m\in E$. The resulting monic polynomial and $G$ have gcd one modulo the prime $65521$ in all 763 cases. This suffices over $\Q$, since a monic common factor would be integral and retain its degree upon reduction. The complete computation is in \texttt{check\_two.py}. It starts with $Q_0=Q_1=1$ in single-index notation and iterates $Q_m=t^{1-(m\bmod 2)}Q_{m-1}-Q_{m-2}$, followed by the displayed formulas, exact linear divisions and the Euclidean algorithm. As a second certificate, \texttt{check\_direct.py} uses the original polynomial of the second trace $(t-2)^\epsilon F(g(t))$ in place of $G$, and performs the same coprimality test modulo $1000003$. This finishes the exclusion.
+\end{proof}

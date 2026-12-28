@@ -1,0 +1,116 @@
+\section{Nine cuspidal representations and four moments}\label{sec:law}
+Put $A'=\Ad\pi'$ and define
+\[
+ B=(\pi\boxtimes\pi')\otimes\omega^{-1},\qquad M=\pi\boxtimes A'.
+\]
+Here $\boxtimes$ indicates a functorial tensor product, available in these ranks by \cite{Ram,KS3}. Throughout, $S$ denotes a sufficiently large finite set including the archimedean places and all ramification under consideration. It may be enlarged. We average over prime powers using
+\[
+ \mathcal L_s(f)=\frac{1}{\log(1/(s-1))}
+ \sum_{v\notin S}\sum_{r\ge1}\frac{f(v,r)}{r q_v^{rs}},\qquad
+ q_v=Nv,\qquad s\downarrow1.
+\]
+We write $[f]$ for the limit when it exists. For an automorphic representation $P$, $a_P(v,r)$ denotes the trace of the $r$-th power of its parameter. If $P,Q$ are isobaric sums of unitary cuspidal representations, then
+\[
+ \langle P,Q\rangle=[a_P\overline{a_Q}]
+\]
+counts common constituents with multiplicity (the dot product of their multiplicity vectors). This follows by taking logarithms of partial Rankin--Selberg functions, using the pole criterion and nonvanishing at one \cite{JS,Sh,Br}. Removing finitely many local factors does not change the order at one by the strict local bounds for unitary generic representations. Absolute convergence for real $s>1$ follows on the diagonal from positivity and Landau's lemma, then in general by Cauchy--Schwarz. This argument retains \emph{all} powers.
+
+Choose $b$ with $b^2=\omega(v)^r$. Set
+\[
+ x=a_\pi(v,r)/b,\quad z=a_{\pi'}(v,r)/b,\quad t=x^2,\quad y=z^2.
+\]
+Both $x,z$ are real by unitarity, also for nontempered parameters. The traces of $A,C,U$ are $t-1,bx(t-2),t^2-3t+1$. The adjoints are distinct by \cite{Ram}. Orthonormality of $1,A,A',U$ and $t^2=2+3(t-1)+(t^2-3t+1)$ give
+\begin{equation}\label{low}
+ ([t^j])_{j=0}^4=(1,1,2,5,14),\qquad [ty]=1,\qquad [ty^2]=2,
+\end{equation}
+and the versions with $t,y$ interchanged.
+
+Every isobaric lift considered below, including $B,M$, has unitary cuspidal constituents. Indeed there are infinitely many primes with both $t,y$ bounded, by the first moments and divergence of the prime sum at one (the mass of higher powers for the constant function tends to zero). The underlying eigenvalues there lie in a fixed compact annulus by their quadratic equations. This remains true for every fixed tensor construction and every submultiset. The determinant of a cuspidal constituent with nonzero real norm exponent cannot have this property. Now $\langle B,B\rangle=[ty]=1$ and $\langle M,M\rangle=[t(y-1)^2]=1$. Thus both are cuspidal.
+
+\begin{lem}\label{sign}
+At every good prime power, either $x=z$ or
+\[
+ xz=-1,\qquad \{t,y\}=\{r_+,r_-\},\qquad r_\pm=(3\pm\sqrt5)/2.
+\]
+The two ordered off-diagonal possibilities for $(t,y)$ each have mass $1/5$. On $R=\{x=z\}$, for any polynomial $f$ of degree at most four,
+\begin{equation}\label{quad}
+ [\ind_R f(t)]=\mathcal Q(f):=\tfrac14 f(0)+\tfrac13 f(1)+\tfrac1{60} f(4).
+\end{equation}
+\end{lem}
+\begin{proof}
+For eigenvalue ratio $u$, the parameter of $U$ is $\{1,u^{\pm1},u^{\pm2}\}$. On $D=\{t\ne y\}$ the other ratio cannot be one or $u^{\pm1}$, so it must be $u^{\pm2}$. Cancelling the common entries gives $u^4=u^{\pm1}$, and $u^3=1$ would give $t=y$. Only order five remains. This gives the two roots since $t=2+u+u^{-1}$. The equality $x(t-2)=z(y-2)$ of normalized cubes gives $xz=-1$ there. Since $\ind_D=(t-y)^2/5$, \eqref{low} gives mass $2/5$, split equally by $[t-y]=0$.
+
+On $t=y$ the only possible sign discrepancy has $x=-z$ and $t=2$. Its mass tends to zero because $[(x-z)^2]=2$ and $D$ already contributes $5\cdot 2/5$. The difference $x(y-1)-z(t-1)=(z-x)(xz+1)$ vanishes elsewhere, including on $D$, and is bounded on this exceptional set. Thus the lifts $\pi\boxtimes A'$ and $\pi'\boxtimes A$ have difference of squared norm zero in the constituent pairing. They are isomorphic. Their trace equality rules out the discrepancy at every remaining good place and power. Subtracting $(r_+^j+r_-^j)/5$ from \eqref{low} gives $(3,2,3,7,23)/5$, exactly \eqref{quad}.
+\end{proof}
+
+\paragraph{The finite comparison.}
+Let $D_1,D_2$ be the two faithful irreducible two-dimensional representations of the binary icosahedral group $2.A_5\subset\mathrm{SU}(2)$, exchanged by an outer automorphism. The trace pairs are
+\[
+ (\pm2,\pm2),\quad (0,0),\quad(\pm1,\pm1),\quad
+ \pm(\varphi,1-\varphi),\quad\pm(1-\varphi,\varphi),
+ \qquad\varphi=(1+\sqrt5)/2
+\]
+with simultaneous signs. Class sizes are respectively $1$ per sign, $30$, $20$ per sign, and $12$ per sign in each of the last two pairs. These follow by lifting projective orders $1,2,3,5$ and interchanging the two classes of order five, preserving the orders of the lifts \cite{Wang,Booker}. The following matching uses parity $\epsilon$ for the action $(-1)^\epsilon$ of the central involution.
+\[
+\begin{array}{c|c|c}
+\epsilon&\text{irreducibles in order}&\text{cusps in order}\\\midrule
+0&1,\ \Sym^2D_1,\ \Sym^2D_2,\ \Sym^4D_1,\ D_1\otimes D_2&1,\ A,\ A',\ U,\ B\\
+1&D_1,\ D_2,\ \Sym^3D_1,\ D_1\otimes\Sym^2D_2&\pi,\ \pi',\ C,\ M
+\end{array}
+\]
+The table is checked by character orthogonality and the sum of squared dimensions $120$. The cusps within each row are distinct by rank or hypothesis. Write $\mathcal B_\epsilon$ for the corresponding list of cusps. Their traces divided by $b^\epsilon$ are the indicated character polynomials in $x,z$, even when the point is outside the finite table. Every product of two same-parity characters is unchanged by simultaneous sign reversal. For these products the finite group average uses exactly the two off-diagonal masses and the three weights in \eqref{quad}.
+
+\section{Forcing the multiplicities}\label{sec:force}
+Let $p_m$ denote the determinant-one symmetric power trace, so $p_0=1$, $p_1=x$, $p_{m+1}=xp_m-p_{m-1}$. Write $p_{2k+\epsilon}(x)=x^\epsilon Q_{k,\epsilon}(t)$. The following identity is the reason a rank bound suffices.
+\begin{lem}\label{remainder}
+Let $J_{k,\epsilon}$ be the degree-at-most-two interpolant to $Q_{k,\epsilon}$ at $1,4,4$, using the derivative at $4$. Write
+\[
+ Q_{k,\epsilon}=J_{k,\epsilon}+(t-1)(t-4)^2 H_{k,\epsilon}.
+\]
+Then $H_{k,\epsilon}=0$ for $k<3$. Otherwise it is monic of degree $k-3$ and $H_{k,\epsilon}(t)\ge1$ for every $t\ge0$.
+\end{lem}
+\begin{proof}
+Put $D(u,t)=1+(2-t)u+u^2$. The recurrence gives
+$\sum_{k\ge0}Q_{k,\epsilon}(t)u^k=(1+u)^{1-\epsilon}/D(u,t)$.
+Taking the interpolation remainder of this linear-fractional function of $t$ and dividing by $(t-1)(t-4)^2$ gives
+\[
+ \sum_k H_{k,\epsilon}(t)u^k
+ =\frac{u^3(1+u)^{1-\epsilon}}{D(u,1)D(u,4)^2D(u,t)}
+ =\frac{u^3(1+u)^{1-\epsilon}\sum_{j\ge0}p_j(x)^2u^j}
+ {(1-u)(1-u^2)(1-u^3)} .
+\]
+The first equality follows by successive divided differences, each adding a factor $u$ and one denominator. For the second, $p_j^2=\sum_{\ell=0}^j p_{2\ell}$ by Clebsch--Gordan. All contributions are nonnegative when $t=x^2$ and the $j=0$ term alone contributes at least one for every $k\ge3$. Monicity follows from the recurrence.
+\end{proof}
+
+We allow any finite nonempty direct sum $P$ of formal tensors
+\begin{equation}\label{joint}
+ (\Sym^i\pi\otimes\Sym^j\pi')\otimes\omega^{-\lfloor (i+j)/2\rfloor}
+\end{equation}
+of a common total parity $\epsilon$. Let $P_{\rm fin}$ be the corresponding direct sum of $\Sym^iD_1\otimes\Sym^jD_2$. On $R$ the normalized trace of $P$ is
+$\sum_m d_m p_m(x)$, where the $d_m$ are obtained by adding one for each $m=|i-j|,|i-j|+2,\ldots,i+j$ in each summand. Thus $d_m\ge0$. Let $2K+\epsilon$ be the largest occurring degree and $N=\sum d_m(m+1)$ the rank.
+
+\begin{prop}\label{forced}
+If $P$ lifts, the lift is the isobaric sum of members of $\mathcal B_\epsilon$ with exactly their corresponding multiplicities in $P_{\rm fin}$.
+\end{prop}
+\begin{proof}
+Let $\Pi$ be a lift. Pair it against the sum $T_\epsilon$ of the members of $\mathcal B_\epsilon$, each repeated according to its rank. Then
+\[
+ \langle\Pi,T_\epsilon\rangle\le N.
+\]
+The left side counts the rank supplied by these distinct cusps. By the table and Lemma~\ref{sign}, $b^{-\epsilon}a_{T_\epsilon}$ vanishes off $R$. On $R$ it is $5t(t-1)$ for $\epsilon=0$ and $10x(t-1)$ for $\epsilon=1$. Thus the contribution from a diagonal degree $m=2k+\epsilon$ to the product of traces is
+\[
+ 5\cdot2^\epsilon t(t-1)J_{k,\epsilon}(t)
+ +5\cdot2^\epsilon W(t)H_{k,\epsilon}(t),\qquad
+ W(t)=t(t-1)^2(t-4)^2 .
+\]
+By \eqref{quad} the first term restricted to $R$ has mean
+$2^\epsilon J_{k,\epsilon}(4)=m+1$. The second is nonnegative. Summing with weights $d_m$ forces equality in the rank bound and, if $K\ge3$,
+\begin{equation}\label{zeroerr}
+ \mathcal L_s(\ind_R W H_{K,\epsilon})\longrightarrow0.
+\end{equation}
+This only used the integrable product of traces and the low moments. No prior higher-moment hypothesis entered the inequality.
+
+In fact \eqref{quad} now holds through degree $K+2$. For $K\le2$ this is already known. Otherwise divide such a polynomial by $W$. The remainder has degree at most four. The quotient has degree at most $K-3$, hence is bounded in absolute value on $[0,\infty)$ by a constant times $H_{K,\epsilon}$, by monicity and strict positivity. Apply \eqref{zeroerr} and use that $W$ vanishes at all three quadrature points.
+
+For any cusp in the row, pairing with $\Pi$ uses on $R$ a polynomial of degree at most $K+2$. Indeed the even row has degree at most two in $t$, the odd row is $x$ times a polynomial of degree at most one, and phases cancel. Off $R$ the exact two masses suffice. Each pairing is therefore the corresponding character inner product for $2.A_5$. These are the asserted multiplicities, and the rank bound was saturated.
+\end{proof}

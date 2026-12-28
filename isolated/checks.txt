@@ -1,0 +1,25 @@
+Nine binary icosahedral character rows, all 81 inner products and power maps passed.
+Rank tests, four lift formulas, seven quotients and square identities passed.
+Hermite interpolation, positive square identities and quadrature checked for 0 <= m <= 120
+First-trace factorizations for degrees 5 through 11 passed.
+order 4, columns: degree, actual trace, interpolated trace (normalized)
+5 -1 1
+6 -1 3
+7 0 2
+8 1 1
+9 1 1
+10 1 1
+11 0 2
+12 -1 3
+13 -1 3
+14 -1 3
+15 0 2
+16 1 1
+17 1 3
+All-degree multiset check passed. Order 4 allowed exactly for [8, 9, 10, 16]
+Orders 1,2,3 always allowed. Orders >=5 excluded in every degree >=5.
+324 bidegrees passed: normalized tensors at diagonal orders 4 and 5, and paired order 5.
+Two-trace coefficient bounds checked in all 12 residue classes.
+Two-trace exclusion checked for 5 <= m < 768 via modular polynomial gcds.
+Direct trace equations passed for 5 <= m < 768 modulo 1000003
+All exact checks passed.

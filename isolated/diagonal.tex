@@ -1,0 +1,64 @@
+\section{The local obstruction}\label{sec:diag}
+For each tensor \eqref{joint} or sum as above, call the isobaric sum prescribed by Proposition~\ref{forced} its \emph{candidate}. It exists unconditionally. We must compare full parameters with this candidate. We use traces at every positive power, which determine the multiset of eigenvalues by Newton's identities. At a fixed place choose $b$ once for $r=1$, and use $b^r$ at power $r$.
+
+For a single symmetric power one can compute the multiplicities without character sums. Order the nine entries as $1,\pi,A,C,U,M,B,\pi',A'$, numbered from zero. Let $T$ be the adjacency matrix of the path from $0$ to $7$ with vertex $8$ attached to $5$. The table of Section~\ref{sec:law} gives this matrix for tensoring by $D_1$ on the finite side, as one checks by multiplying each character by $x$. Clebsch--Gordan therefore gives $v_0=e_0$, $v_1=e_1$ and $v_{m+2}=Tv_{m+1}-v_m$ for the candidate multiplicities. This is the affine $E_8$ recurrence used in the formalization.
+
+If the pair at $r=1$ comes from the binary table, all powers do as well. In fact the two normalized parameters are determined by their traces and determinant one, so one can take the powers of a single group element in $D_1,D_2$. The finite character identity then proves local equality. This covers all off-diagonal places and the diagonal orders $1,2,3$.
+
+Now take a diagonal place, with common normalized eigenvalues $a,a^{-1}$ and $n=\operatorname{ord}(a^2)$. Suppose the largest diagonal degree $m_*=2K+\epsilon$ is at least five. On the true side the degree $m_*$ alone supplies $\min(n,m_*+1)$ different eigenvalues, after removing $b^\epsilon$. On the candidate side all eigenvalues are powers of $a$ with exponents in
+\[
+ \{0,\pm2,\pm4\}\quad(\epsilon=0),\qquad \{\pm1,\pm3\}\quad(\epsilon=1).
+\]
+Thus $n\ge6$ (including infinite order) is impossible, as is $n=5$ in odd parity.
+
+\paragraph{Interpolation on the diagonal.}
+After stripping $b^\epsilon$, the candidate trace at $x=z$ has the form $x^\epsilon I(t)$, where $I$ has degree at most two for even parity and at most one for odd parity. It agrees with $\sum d_m p_m(x)$ at the binary diagonal points. Thus $I=\sum d_m I_m$ with
+\begin{align*}
+ I_m(t)&=\tfrac{(t-1)(t-4)}4p_m(0)
+       +\tfrac{t(4-t)}3p_m(1)+\tfrac{t(t-1)}{12}(m+1) &&(m\text{ even}),\\
+ I_m(t)&=\tfrac{4-t}3p_m(1)+\tfrac{t-1}6(m+1) &&(m\text{ odd}).
+\end{align*}
+Here we used $p_m(2)=m+1$. For $m\le4$ the interpolation is exact everywhere.
+
+\paragraph{Diagonal order five.}
+In even parity choose a power for which $x=\pm\varphi$. The sequence $p_m(\varphi)$ is periodic of period ten by the recurrence, with absolute value at most $\varphi$. But
+\[
+ I_m(\varphi^2)=
+ \tfrac{2\varphi+1}{12}(m+1)+\tfrac{\varphi+2}{3}p_m(1)
+ -\tfrac{2\varphi-1}{4}p_m(0).
+\]
+For $m\ge10$ this is at least $\varphi+1/2$, using $|p_m(1)|,|p_m(0)|\le1$. For $m=6,8$ it is respectively $2\varphi+1$ and $\varphi+1$. Thus every even term of degree at least six gives a strict discrepancy of the same sign. The candidate fails.
+
+\paragraph{Diagonal order four.}
+Here $t=2$. Even powers have order one or two and odd powers change at most the sign of the trace. Write $q_m=p_m(\sqrt2)/(\sqrt2)^\epsilon$. By the recurrence $q_m$ repeats $1,1,1,0,-1,-1,-1,0$ starting at zero. Meanwhile
+\[
+ I_m(2)=\frac{m+1}{6}+
+ \begin{cases}
+ 4p_m(1)/3-p_m(0)/2 & (m\text{ even}),\\
+ 2p_m(1)/3 & (m\text{ odd}).
+ \end{cases}
+\]
+This exceeds one for $m\ge18$. The remaining comparison is
+\[
+\begin{array}{c|rrrrrrrrrrrrr}
+m&5&6&7&8&9&10&11&12&13&14&15&16&17\\\midrule
+q_m&-1&-1&0&1&1&1&0&-1&-1&-1&0&1&1\\
+I_m(2)&1&3&2&1&1&1&2&3&3&3&2&1&3
+\end{array}
+\]
+Again there is no cancellation. Agreement holds for every power exactly when every $m$ with $d_m>0$ lies in $\{0,1,2,3,4\}\cup E$.
+
+\begin{proof}[Conclusion of Theorems~\ref{main} and \ref{local}]
+A lift must agree with the candidate almost everywhere. Conversely agreement almost everywhere makes the candidate a lift. Applied first to a single symmetric power, the local analysis gives exactly the three stated possibilities, symmetrically in the two forms. For positive sums of common parity it gives the criterion for every occurring diagonal degree simultaneously. In the middle case a mixed pair of total degree at least five needs at least two consecutive entries of step two in the allowed range ending above four. The only possible ending is $8,10$, and $6$ is forbidden. This gives precisely $(1,9)$ and $(9,1)$.
+
+For explicit formulas, the finite table gives $p_5(x)=x(y-1)$ and $p_6(x)=y-1+xz$, proving the last assertions of Theorem~\ref{main} in the full case. In either nonempty case the same table gives
+\[
+\begin{array}{ll}
+ S_8(\pi)=U\boxplus B,&S_9(\pi)=C\boxplus M,\\
+ S_{10}(\pi)=A\boxplus A'\boxplus U,&
+ S_{16}(\pi)=A'\boxplus U\boxplus U\boxplus B .
+\end{array}
+\]
+These equalities denote isomorphisms of lifts. The formulas for $\pi'$ follow by interchanging the two forms.
+\end{proof}
+

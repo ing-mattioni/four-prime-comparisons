@@ -1,0 +1,99 @@
+\subsection{The optimal initial segment}\label{sec:sharp-local}
+
+Call two determinant-one eigenvalue pairs \emph{aligned} if their real traces $x,z$ satisfy $x=z$ or both $xz=-1$ and $x^2+z^2=3$. At a good place this is the conclusion of Lemma~\ref{sign}. We now allow any such local data. For a multiset $L$ of eigenvalues write $P_L(X)=\prod_{\alpha\in L}(1-\alpha X)$. We compare the symmetric power of the first pair with the candidate of Section~\ref{sec:diag}, evaluated on both pairs.
+
+\begin{thm}\label{sharp-local}
+Fix $m\ge5$. Uniformly over aligned local pairs, the least $\ell$ for which agreement of the coefficients of $X,\ldots,X^\ell$ in the two Euler polynomials implies full equality is
+\[
+ \ell(m)=
+ \begin{cases}
+  1 & 5\le m\le10\ \text{or}\ m\equiv5\pmod{12},\\
+  2 & \text{otherwise}.
+ \end{cases}
+\]
+In every degree in the second line there is a tempered diagonal pair with algebraic integer trace $x$, $0<x^2<2$ and $x^2\ne1$, for which the linear coefficients agree and the quadratic coefficients differ.
+\end{thm}
+
+\begin{proof}
+A common nonzero scaling of the eigenvalues multiplies the coefficient of $X^j$ by the $j$th power of the scale. We work with normalized parameters. Off the diagonal equality is automatic. On the diagonal it holds precisely for $t=x^2\in\{0,1,4\}$ or for $t=2$ with $m\in E$. Thus $t=3$ (ratio of order six) rules out $\ell=0$. Newton's identities and Lemma~\ref{two-local} give $\ell\le2$. The factorizations in the proof of Theorem~\ref{two} settle $5\le m\le10$. We study the remaining linear test
+\[
+ p_m(x)=x^\epsilon I_m(t).
+\]
+
+\smallskip\noindent\emph{The progression $m=12j+5$.}
+A match implies $t\le4$ by the elementary polynomial positivity argument in the proof of Corollary~\ref{temp} below, which is independent of this theorem. Write $x=2\cos\theta$ and $L=2j+1$. The sine formula gives
+\[
+ p_m(x)=x(t-1)(t-3)p_{2j}(2\cos(6\theta)),\qquad
+ xI_m(t)=Lx(t-1).
+\]
+Indeed the first expression is $p_5(x)p_{2j}(2\cos(6\theta))$, with the identity extending across the zeros of $\sin(6\theta)$ by continuity.
+
+For $|u|\le2$ we have
+\[
+ -L/3\le p_{2j}(u)\le L.
+\]
+The upper bound follows by summing $L$ unit complex numbers. For $L=1,3,5$ the lower bound follows from $1,u^2-1,(u^2-3/2)^2-5/4$, respectively. For $L\ge7$ take $|u|=2\cos\phi$ with $0\le\phi\le\pi/2$ and use evenness. Up to $\phi=\pi/L$ the sine quotient is nonnegative. Beyond this point $\sin\phi\ge\sin(\pi/L)\ge3/L$ by concavity on $[0,\pi/6]$. This proves the bounds. For $0<t<4$ they give $(t-3)p_{2j}(u)<L$, using the lower bound for $t<3$ and the upper bound otherwise. Hence a match forces $t\in\{0,1,4\}$.
+
+\smallskip\noindent\emph{Other odd degrees $m=2k+1\ge11$.}
+Since $p_{2k+1}(x)=xp_k(t-2)$ by the sine formula, the difference of the traces is $xF_k(t)$, where
+\[
+ F_k(t)=p_k(t-2)-\frac{(4-t)p_k(-1)+(t-1)(k+1)}3.
+\]
+As $p_k(-2)=(-1)^k(k+1)$ and $p_k(-1)$ cycles through $1,-1,0$, the sign of $F_k(0)$ is $(-1)^k$. For odd $k$ we have $F_k(1/4)>0$. Indeed $|p_k(u)|\le2/\sqrt{4-u^2}$ for $|u|<2$, so $p_k(-7/4)>-9/4$, while the subtracted term is at most $(4-k)/4$ for $k\ge13$. For $k=5,7,9,11$ the recurrence gives $4^k F_k(1/4)$ equal to $1305,79785,837945,14463945$, respectively. This supplies a root in $(0,1/4)$.
+
+The remaining $k$ are $6j$ and $6j+4$ with $j\ge1$. In these classes $H_k(t)=F_k(t)/(t-1)^2$ is a polynomial and
+\[
+ H_{6j}(1)=-6j^2-3j,\qquad H_{6j+4}(1)=6j^2+9j+3.
+\]
+To see this, the recurrence for $p_k$ gives
+\[
+ F_{k+12}-2F_{k+6}+F_k
+ =(t-1)^2t(t-4)(t-3)^2p_{k+6}(t-2).
+\]
+For $k=0,6,4,10$ direct expansion gives zero constant and linear terms at $1$ and quadratic coefficients $0,-9,3,18$, respectively. Thus divisibility persists, and the second differences of the quadratic coefficients are $-12p_{k+6}(-1)$, giving the formulas. For $k=6j$ the signs of $H_k$ at $0,1$ are opposite. For $k=6j+4\ge10$ we have $F_k(7/4)<0$, since $p_k(-1/4)<2$ and the subtracted term is at least $(k-2)/4$. Thus $H_k$ changes sign between $1$ and $7/4$.
+
+\smallskip\noindent\emph{Even degrees $m\ge12$.}
+Set $N=m+1$, $\alpha=p_m(0)$, $\beta=p_m(1)$. Write
+\[
+ I_m(t)=\alpha+(\beta-\alpha)t+A t(t-1),\qquad
+ A=N/12+\alpha/4-\beta/3>0.
+\]
+Since $|\alpha|,|\beta|\le1$, we have $I_m(t)<1$ on $(0,1)$. We compare with $p_m(2\cos\theta)=\sin(N\theta)/\sin\theta$, using
+$|4\cos^2\theta-1|\le4|\theta-\pi/3|$ by the mean value theorem.
+
+First take $4\mid m$ or $m\equiv6\pmod{12}$. Use the two angles
+\[
+ \theta_0=\pi/2-\pi/N,\qquad \theta_1=\pi/3+\delta/N,
+\]
+both in $(\pi/3,\pi/2)$ for the choices below. At $\theta_0$ the sine numerator is $-\alpha$ and $x=2\sin(\pi/N)\le8/N$.
+If $4\mid m$, then $\alpha=1$ and at this point
+\[
+ I_m(t)\ge1-(2+A)t\ge1-\frac{64(N+31)}{12N^2}>-1.
+\]
+Take $\delta=\pi/6,3\pi/2,5\pi/6$ according as $m\equiv0,2,4\pmod6$. At $\theta_1$ the numerator is $1$, so the discrepancy $p_m-I_m$ changes sign.
+If $m\equiv6\pmod{12}$, then $(\alpha,\beta)=(-1,1)$ and the discrepancy is positive at $\theta_0$. Take $\delta=7\pi/6$. At $\theta_1$ the numerator is $-1$ and $N(1-t)\le4\delta<24$. Thus $I_m(t)=-1+t(2-A(1-t))>-1$, giving the other sign. In both cases there is a match with $0<t<1$.
+
+Finally take $m\equiv2,10\pmod{12}$, respectively. At $x=\sqrt2$ the discrepancy is strictly negative by the order-four computation in Section~\ref{sec:diag}. Put $\theta=\pi/3-\delta/N$ with $\delta=\pi/2,7\pi/6$, respectively. Since $N\ge15,23$ in the two cases, $\pi/4<\theta<\pi/3$ and $\sin(N\theta)=1$. Thus $1<t<2$ and $p_m(x)>2/\sqrt3>1.1$. Write $w=t-1$, so $Nw\le4\delta$. In the first case $(\alpha,\beta)=(-1,0)$, $Nw<6.3$ and $w<0.42$, giving
+\[
+ I_m(t)=w+(1+w)(N-3)w/12
+ \le0.525+1.275w<1.1.
+\]
+In the second case $(\alpha,\beta)=(-1,-1)$, $Nw<14.7$ and $w<0.64$, giving
+\[
+ I_m(t)=-1+(1+w)(N+1)w/12
+ \le-1+1.64(14.7+0.64)/12<1.1.
+\]
+Continuity now gives a match with $1<t<2$.
+
+In each construction take $x=\sqrt t$ at the resulting root and use the same determinant-one pair $e^{\pm i\theta}$ of trace $x$ on both sides of the diagonal. The polynomial $Q_{k,\epsilon}-I_m$ is monic integral by Lemma~\ref{two-local}, so $x$ is an algebraic integer. The root lies outside the full equality set, hence the quadratic coefficients differ by the two-coefficient bound.
+\end{proof}
+
+\begin{cor}\label{sharp-global}
+Assume the hypotheses of Theorem~\ref{main}. Let $m\ge5$ satisfy $m\equiv5\pmod{12}$ or $5\le m\le7$, and let $\Pi$ be an isobaric sum of unitary cuspidal representations of rank $m+1$ in total. If the linear Euler coefficient of $\Pi$ agrees with that of $S_m(\pi)$ at almost all primes, then $\Pi$ is a lift and both forms have lifts in every degree.
+\end{cor}
+\begin{proof}
+The prime-trace argument in Theorem~\ref{two} identifies $\Pi$ with the candidate. Theorem~\ref{sharp-local} gives full equality at almost all primes. As $m\notin E$, Theorem~\ref{main} applies. In fact, outside a single finite set all diagonal places have $t\in\{0,1,4\}$, so the local comparisons with the candidates work simultaneously in every degree for both aligned forms.
+\end{proof}
+
+For $m\le4$ the lists agree identically and the minimum is zero. The minimum in Theorem~\ref{sharp-local} concerns initial segments for the specified local candidate. It leaves open tests using a single coefficient of higher index. The local witnesses give no global counterexample.
+

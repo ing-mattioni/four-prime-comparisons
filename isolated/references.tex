@@ -1,0 +1,43 @@
+\section*{Scope, provenance and verification}
+Claudio Mattioni proposed the original cubic Euler-factor question following John Baez's article and directed the project. OpenAI Codex developed the arguments in this draft, wrote the text and code, and carried out the checks. The present work concerns a separate higher-rank comparison arising along that research route. No human verification of this draft is claimed. Independent expert review and a fuller priority check are pending.
+
+The proof of Lemma~\ref{two-local} includes a finite computation. The accompanying source package contains a standalone verifier for it, an independent modular check, and exact tests of the character table, interpolation and local eigenvalues. The \href{https://github.com/ing-mattioni/four-prime-comparisons/tree/v1.4.0/isolated/lean}{Lean 4.24.0 companion} proves the two-coefficient bound by a different argument, using conjugate estimates and 145 generated integer identities alongside low-degree factorizations. It verifies the local minimum in Theorem~\ref{sharp-local} (\texttt{Parameter.optimal\_prefix}). Its witness theorem records $0<x^2<4$. The proof here locates the witnesses more precisely.
+
+Lean also proves the spectral trichotomy, the finite support bound and conditional implications for proposed lifts. The interfaces \texttt{Bridge.Inputs} and \texttt{Certificate.extraction} specify the moment, pairing and automorphic inputs. The global twist, transfers, analytic justification of these inputs and the arguments of Sections~\ref{sec:boundary} and~\ref{sec:zeros} remain outside the formalization.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{Arthur} J. Arthur, \emph{The Endoscopic Classification of Representations. Orthogonal and Symplectic Groups}, AMS Colloquium Publications \textbf{61}, 2013.
+\bibitem{Atobe} H. Atobe, \emph{On the uniqueness of generic representations in an $L$-packet}, \href{https://arxiv.org/abs/1511.08897}{arXiv:1511.08897}.
+\bibitem{BB} V. Blomer and F. Brumley, \emph{On the Ramanujan conjecture over number fields}, Ann. of Math. \textbf{174} (2011), 581--605. \href{https://arxiv.org/abs/1003.0559}{arXiv:1003.0559}.
+\bibitem{BookerL} A. R. Booker, \emph{$L$-functions as distributions}, \href{https://arxiv.org/abs/1308.3067}{arXiv:1308.3067}.
+\bibitem{Booker} A. R. Booker, \emph{A note on Maass forms of icosahedral type}, Math. Z. \textbf{292} (2019), 1315--1324. \href{https://doi.org/10.1007/s00209-018-2157-3}{DOI}.
+\bibitem{Br} F. Brumley, \emph{Effective multiplicity one on $\GL_n$ and narrow zero-free regions for Rankin--Selberg $L$-functions}, \href{https://arxiv.org/abs/math/0306052}{arXiv:math/0306052}.
+\bibitem{Cohen} P. J. Cohen, \emph{On a conjecture of Littlewood and idempotent measures}, Amer. J. Math. \textbf{82} (1960), 191--212.
+\bibitem{FPRS} D. W. Farmer, A. Pitale, N. C. Ryan and R. Schmidt, \emph{Multiplicity one for analytic $L$-functions and applications}, Math. Proc. Cambridge Philos. Soc. \textbf{181} (2026), \href{https://doi.org/10.1017/S0305004126102011}{DOI}. Numbering here follows \href{https://arxiv.org/abs/1305.3972}{arXiv:1305.3972}.
+\bibitem{MF} M. Farmer, \emph{Strong multiplicity one for the Selberg class}, \href{https://arxiv.org/abs/2101.02771}{arXiv:2101.02771}.
+\bibitem{Fav} S. Yu. Favorov, \emph{Some properties of measures with discrete support}, \href{https://matstud.org.ua/texts/2016/46_2/189-195.pdf}{Mat. Stud. \textbf{46} (2016), 189--195}.
+\bibitem{FavD} S. Favorov, \emph{Application of Meyer's theorem on quasicrystals to exponential polynomials and Dirichlet series}, \href{https://arxiv.org/abs/2411.07190}{arXiv:2411.07190}. See also \href{https://arxiv.org/abs/2504.03365}{arXiv:2504.03365}.
+\bibitem{GT} T. Gee and O. Ta\"ibi, \emph{Arthur's multiplicity formula for $\mathrm{GSp}_4$ and restriction to $\mathrm{Sp}_4$}, J. \'Ec. polytech. Math. \textbf{6} (2019), 469--535. \href{https://doi.org/10.5802/jep.99}{DOI}.
+\bibitem{GJ} S. Gelbart and H. Jacquet, \emph{A relation between automorphic representations of $\GL(2)$ and $\GL(3)$}, Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{11} (1978), 471--542.
+\bibitem{GS} B. Green and T. Sanders, \emph{A quantitative version of the idempotent theorem}, Ann. of Math. \textbf{168} (2008), 1025--1054.
+\bibitem{HS} J. Hundley and E. Sayag, \emph{Descent construction for GSpin groups}, \href{https://arxiv.org/abs/1110.6788}{arXiv:1110.6788}, main theorem for odd groups.
+\bibitem{JS} H. Jacquet and J. Shalika, \emph{On Euler products and the classification of automorphic forms. II}, Amer. J. Math. \textbf{103} (1981), 777--815.
+\bibitem{KP} J. Kaczorowski and A. Perelli, \emph{Strong multiplicity one for the Selberg class}, C. R. Acad. Sci. Paris S\'er. I Math. \textbf{332} (2001), \href{https://doi.org/10.1016/S0764-4442(01)01984-X}{DOI}.
+\bibitem{Kim} H. H. Kim, \emph{Functoriality for the exterior square of $\GL_4$ and the symmetric fourth of $\GL_2$}, J. Amer. Math. Soc. \textbf{16} (2003), 139--183.
+\bibitem{KS3} H. H. Kim and F. Shahidi, \emph{Functorial products for $\GL_2\times\GL_3$ and the symmetric cube for $\GL_2$}, Ann. of Math. \textbf{155} (2002), 837--893.
+\bibitem{KS} H. H. Kim and F. Shahidi, \emph{Cuspidality of symmetric powers with applications}, Duke Math. J. \textbf{112} (2002), 177--197. \href{https://doi.org/10.1215/S0012-9074-02-11215-0}{DOI}.
+\bibitem{Ram} D. Ramakrishnan, \emph{Modularity of the Rankin--Selberg $L$-series, and multiplicity one for $\mathrm{SL}(2)$}, Ann. of Math. \textbf{152} (2000), 45--111. \href{https://arxiv.org/abs/math/0007203}{arXiv:math/0007203}.
+\bibitem{RamC} D. Ramakrishnan, \emph{Recovering cusp forms on $\GL(2)$ from symmetric cubes}, Theorem A and Corollary B. \href{https://arxiv.org/abs/1503.08242}{arXiv:1503.08242}.
+\bibitem{RamP} D. Ramakrishnan, \emph{Remarks on the symmetric powers of cusp forms on $\GL(2)$}, \href{https://arxiv.org/abs/0710.0676}{arXiv:0710.0676}.
+\bibitem{RamI} D. Ramakrishnan, \emph{Icosahedral fibres of the symmetric cube and algebraicity}, Clay Math. Proc. \textbf{13} (2011), 483--499. \href{https://arxiv.org/abs/0812.4787}{arXiv:0812.4787}.
+\bibitem{Sh} F. Shahidi, \emph{On certain $L$-functions}, Amer. J. Math. \textbf{103} (1981), 297--355.
+\bibitem{Shaibat} B. Shaibat, \emph{First-prime uniqueness in the Selberg class}, preprint, 17 December 2026, \href{https://hexagonmath.org/pdf/2612.03047v1}{Hexagon 2612.03047v1}.
+\bibitem{Shelstad} D. Shelstad, \emph{Tempered endoscopy for real groups III. Inversion of transfer and $L$-packet structure}, Represent. Theory \textbf{12} (2008).
+\bibitem{Sound} K. Soundararajan, \emph{Strong multiplicity one for the Selberg class}, \href{https://arxiv.org/abs/math/0210299}{arXiv:math/0210299}.
+\bibitem{Wallach} N. R. Wallach, \emph{Real Reductive Groups II}, Academic Press, 1992, Theorem 15.4.1.
+\bibitem{Wang} S. Wang, \emph{On the symmetric powers of cusp forms on $\GL(2)$ of icosahedral type}, Int. Math. Res. Not. \textbf{2003} (2003), 2373--2390. \href{https://arxiv.org/abs/math/0301074}{arXiv:math/0301074}.
+\bibitem{Project} C. Mattioni project, \emph{Hecke Eigenvalue Agreement and an Icosahedral Companion Theorem on $\GL_2$} Research manuscript, \href{https://github.com/ing-mattioni/four-prime-comparisons/releases/tag/v1.3.0}{v1.3.0}, 2026.
+\end{thebibliography}
+\endgroup

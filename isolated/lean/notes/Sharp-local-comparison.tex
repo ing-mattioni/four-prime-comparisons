@@ -1,0 +1,177 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\definecolor{navy}{HTML}{133652}
+\definecolor{teal}{HTML}{086668}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={The exact local coefficient threshold for a symmetric power},pdfauthor={Claudio Mattioni project with OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}Symmetric powers \quad / \quad Local comparison}
+\fancyhead[R]{\small\sffamily\color{teal}Research draft}
+\fancyfoot[L]{\small\sffamily\color{navy}Mattioni project \quad / \quad December 2026}
+\fancyfoot[R]{\sffamily\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Ad}{\mathrm{Ad}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Fr}{\mathrm{Frob}}
+\newcommand{\ld}{\underline d}
+\newcommand{\wt}{\widetilde}
+\newcommand{\PP}{\mathbb P}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\color{teal}\bfseries AUTOMORPHIC FORMS\quad / \quad LEAN COMPANION \hfill 28 DECEMBER 2026\par}
+\vspace{6mm}
+\noindent{\sffamily\color{navy}\Huge\bfseries The exact local coefficient threshold\\[3pt] for a symmetric power\par}
+\vspace{4mm}
+\noindent{\sffamily Claudio Mattioni project \enspace$\cdot$\enspace Mathematical work and text by OpenAI Codex\par}
+\noindent{\color{teal}\rule{\linewidth}{0.7pt}}
+\paragraph{Question.}
+How many initial coefficients of the Euler polynomial decide whether a symmetric power agrees with its prescribed affine $E_8$ candidate? The first two always suffice. We classify the degrees for which the linear coefficient alone suffices. For example, degree $17$ requires only one, even though degrees $16$ and $18$ both require two.
+
+\paragraph{The local data.}
+Let $D,D'$ be two unordered pairs of complex numbers, each with product one and with real traces $x,z$. Assume $x=z$ or $xz=-1$ and $x^2+z^2=3$. We call such data aligned. Use $S_j(D)$ for the multiset of the $j+1$ monomials of degree $j$ in the two entries. A tensor product takes all pairwise products with multiplicities. In order, the nine lists are
+\[
+ 1,\ D,\ S_2(D),\ S_3(D),\ S_4(D),\
+ D\otimes S_2(D'),\ D\otimes D',\ D',\ S_2(D').
+\]
+Here $1$ denotes a single copy of the unit. Number the lists from 0 to 8. The adjacency matrix $M$ joins consecutive vertices from 0 through 7, and joins 5 to 8. For $v_0=e_0$, $v_1=e_1$ and $v_{m+2}=Mv_{m+1}-v_m$, take $(v_m)_i$ copies of list $i$. This is the candidate. The multiplicities are nonnegative and the total size is $m+1$, as verified in \texttt{Fusion.lean} and \texttt{Realization.lean}. A list $L$ has Euler polynomial $P_L(X)=\prod_{\alpha\in L}(1-\alpha X)$.
+
+\paragraph{Reduction on the diagonal.}
+Put $p_0(x)=1$, $p_1(x)=x$, $p_{j+2}(x)=xp_{j+1}(x)-p_j(x)$. Write $m=2k+\epsilon$ with $\epsilon\in\{0,1\}$, and $t=x^2$. The symmetric trace is $p_m(x)=x^\epsilon Q_{k,\epsilon}(t)$. The diagonal candidate trace is $x^\epsilon I_m(t)$, where $I_m$ interpolates $Q_{k,\epsilon}$ at $1,4$ in odd degree and at $0,1,4$ in even degree, with least possible degree. Write $E=\{8,9,10,16\}$.
+
+\paragraph{Inputs from the checked local theory.}
+The accompanying Lean proofs give three ingredients. First, \texttt{Fusion.diagonal} and \texttt{candidate\_local} identify the candidate and classify full equality. Second, \texttt{one\_trace\_tempered} gives $t\le4$ under a first-trace match for $m\ge5$. Third, \texttt{two\_trace\_all} proves sufficiency of two traces. A key identity for this last result is
+\[
+ t\,p_m(t-2)^2=4p_m(x)^2-(4-t)p_m(x)^4.
+\]
+Substituting the two predicted traces gives an auxiliary polynomial of degree at most nine in $t$. A conjugate estimate treats odd degrees from 67 and even degrees from 258. Lower degrees use explicit factorizations and polynomial certificates, all checked by the Lean kernel.
+
+Our sharpness statement concerns the specified candidate and consecutive coefficients starting at $X$. It leaves open a test using only a selected higher coefficient.
+\newpage
+\begin{thm}\label{sharp-local}
+Fix $m\ge5$. Compare $S_m(D)$ with its prescribed candidate over all aligned local pairs with real normalized traces as above. The least $\ell$ for which agreement of the coefficients of $X,\ldots,X^\ell$ in the two Euler polynomials implies full equality is
+\[
+ \ell(m)=
+ \begin{cases}
+  1 & 5\le m\le10\ \text{or}\ m\equiv5\pmod{12},\\
+  2 & \text{otherwise}.
+ \end{cases}
+\]
+In every degree in the second line there is a tempered diagonal pair with algebraic integer trace $x$, $0<x^2<2$ and $x^2\ne1$, for which the linear coefficients agree and the quadratic coefficients differ.
+\end{thm}
+
+\begin{proof}
+A common nonzero scaling of the eigenvalues multiplies the coefficient of $X^j$ by the $j$th power of the scale. We work with normalized parameters. Off the diagonal equality is automatic. On the diagonal it holds precisely for $t=x^2\in\{0,1,4\}$ or for $t=2$ with $m\in E$. Thus $t=3$ rules out $\ell=0$. Newton's identities and \texttt{two\_trace\_all} give $\ell\le2$. For $m=5,\ldots,10$, removing $(t-1)(t-4)t^{1-\epsilon}$ from $Q_{k,\epsilon}-I_m$ leaves $1,1,t-1,t-2,(t-1)(t-2),(t-2)^2$, respectively. These give exactly the allowed cases. We study the remaining linear test
+\[
+ p_m(x)=x^\epsilon I_m(t).
+\]
+
+\smallskip\noindent\emph{The progression $m=12j+5$.}
+A match implies $t\le4$ by \texttt{one\_trace\_tempered}. Write $x=2\cos\theta$ and $L=2j+1$. The sine formula gives
+\[
+ p_m(x)=x(t-1)(t-3)p_{2j}(2\cos(6\theta)),\qquad
+ xI_m(t)=Lx(t-1).
+\]
+Indeed the first expression is $p_5(x)p_{2j}(2\cos(6\theta))$, with the identity extending across the zeros of $\sin(6\theta)$ by continuity.
+
+For $|u|\le2$ we have
+\[
+ -L/3\le p_{2j}(u)\le L.
+\]
+The upper bound follows by summing $L$ unit complex numbers. For $L=1,3,5$ the lower bound follows from $1,u^2-1,(u^2-3/2)^2-5/4$, respectively. For $L\ge7$ take $|u|=2\cos\phi$ with $0\le\phi\le\pi/2$ and use evenness. Up to $\phi=\pi/L$ the sine quotient is nonnegative. Beyond this point $\sin\phi\ge\sin(\pi/L)\ge3/L$ by concavity on $[0,\pi/6]$. This proves the bounds. For $0<t<4$ they give $(t-3)p_{2j}(u)<L$, using the lower bound for $t<3$ and the upper bound otherwise. Hence a match forces $t\in\{0,1,4\}$.
+
+\smallskip\noindent\emph{Other odd degrees $m=2k+1\ge11$.}
+Since $p_{2k+1}(x)=xp_k(t-2)$ by the sine formula, the difference of the traces is $xF_k(t)$, where
+\[
+ F_k(t)=p_k(t-2)-\frac{(4-t)p_k(-1)+(t-1)(k+1)}3.
+\]
+As $p_k(-2)=(-1)^k(k+1)$ and $p_k(-1)$ cycles through $1,-1,0$, the sign of $F_k(0)$ is $(-1)^k$. For odd $k$ we have $F_k(1/4)>0$. Indeed $|p_k(u)|\le2/\sqrt{4-u^2}$ for $|u|<2$, so $p_k(-7/4)>-9/4$, while the subtracted term is at most $(4-k)/4$ for $k\ge13$. For $k=5,7,9,11$ the recurrence gives $4^k F_k(1/4)$ equal to $1305,79785,837945,14463945$, respectively. This supplies a root in $(0,1/4)$.
+
+The remaining $k$ are $6j$ and $6j+4$ with $j\ge1$. In these classes $H_k(t)=F_k(t)/(t-1)^2$ is a polynomial and
+\[
+ H_{6j}(1)=-6j^2-3j,\qquad H_{6j+4}(1)=6j^2+9j+3.
+\]
+To see this, the recurrence for $p_k$ gives
+\[
+ F_{k+12}-2F_{k+6}+F_k
+ =(t-1)^2t(t-4)(t-3)^2p_{k+6}(t-2).
+\]
+For $k=0,6,4,10$ direct expansion gives zero constant and linear terms at $1$ and quadratic coefficients $0,-9,3,18$, respectively. Thus divisibility persists, and the second differences of the quadratic coefficients are $-12p_{k+6}(-1)$, giving the formulas. For $k=6j$ the signs of $H_k$ at $0,1$ are opposite. For $k=6j+4\ge10$ we have $F_k(7/4)<0$, since $p_k(-1/4)<2$ and the subtracted term is at least $(k-2)/4$. Thus $H_k$ changes sign between $1$ and $7/4$.
+
+\smallskip\noindent\emph{Even degrees $m\ge12$.}
+Set $N=m+1$, $\alpha=p_m(0)$, $\beta=p_m(1)$. Write
+\[
+ I_m(t)=\alpha+(\beta-\alpha)t+A t(t-1),\qquad
+ A=N/12+\alpha/4-\beta/3>0.
+\]
+Since $|\alpha|,|\beta|\le1$, we have $I_m(t)<1$ on $(0,1)$. We compare with $p_m(2\cos\theta)=\sin(N\theta)/\sin\theta$, using
+$|4\cos^2\theta-1|\le4|\theta-\pi/3|$ by the mean value theorem.
+
+First take $4\mid m$ or $m\equiv6\pmod{12}$. Use the two angles
+\[
+ \theta_0=\pi/2-\pi/N,\qquad \theta_1=\pi/3+\delta/N,
+\]
+both in $(\pi/3,\pi/2)$ for the choices below. At $\theta_0$ the sine numerator is $-\alpha$ and $x=2\sin(\pi/N)\le8/N$.
+If $4\mid m$, then $\alpha=1$ and at this point
+\[
+ I_m(t)\ge1-(2+A)t\ge1-\frac{64(N+31)}{12N^2}>-1.
+\]
+Take $\delta=\pi/6,3\pi/2,5\pi/6$ according as $m\equiv0,2,4\pmod6$. At $\theta_1$ the numerator is $1$, so the discrepancy $p_m-I_m$ changes sign.
+If $m\equiv6\pmod{12}$, then $(\alpha,\beta)=(-1,1)$ and the discrepancy is positive at $\theta_0$. Take $\delta=7\pi/6$. At $\theta_1$ the numerator is $-1$ and $N(1-t)\le4\delta<24$. Thus $I_m(t)=-1+t(2-A(1-t))>-1$, giving the other sign. In both cases there is a match with $0<t<1$.
+
+Finally take $m\equiv2,10\pmod{12}$, respectively. At $x=\sqrt2$ the discrepancy is strictly negative by \texttt{four\_le} and \texttt{four}, since $m\notin E$. Put $\theta=\pi/3-\delta/N$ with $\delta=\pi/2,7\pi/6$, respectively. Since $N\ge15,23$ in the two cases, $\pi/4<\theta<\pi/3$ and $\sin(N\theta)=1$. Thus $1<t<2$ and $p_m(x)>2/\sqrt3>1.1$. Write $w=t-1$, so $Nw\le4\delta$. In the first case $(\alpha,\beta)=(-1,0)$, $Nw<6.3$ and $w<0.42$, giving
+\[
+ I_m(t)=w+(1+w)(N-3)w/12
+ \le0.525+1.275w<1.1.
+\]
+In the second case $(\alpha,\beta)=(-1,-1)$, $Nw<14.7$ and $w<0.64$, giving
+\[
+ I_m(t)=-1+(1+w)(N+1)w/12
+ \le-1+1.64(14.7+0.64)/12<1.1.
+\]
+Continuity now gives a match with $1<t<2$.
+
+In each construction take $x=\sqrt t$ at the resulting root and use the same determinant-one pair $e^{\pm i\theta}$ of trace $x$ on both sides of the diagonal. The candidate has integral trace polynomial in $x$ of degree at most four, so subtracting it from $p_m$ exhibits $x$ as an algebraic integer. The root lies outside the full equality set, hence the quadratic coefficients differ by the two-coefficient bound.
+\end{proof}
+
+\newpage
+\section*{Consequences for a family of places}
+Here \emph{almost all} means all but finitely many places of an arbitrary index set. At each place assume real normalized traces, and suppose the two traces are aligned at almost all places. The orientation determines whether $D$ or $D'$ is the first parameter. We fix one orientation in the hypotheses.
+
+\begin{cor}
+Suppose the first coefficients for the candidate and the symmetric power agree at almost all places in one degree $m\ge5$. Outside one finite set the two squared traces belong to a common set of at most $\lceil m/2\rceil+2$ algebraic integers in $[0,4]$.
+
+If $5\le m\le7$ or $m\equiv5\pmod{12}$, then outside a single finite set the candidates in both orientations agree with the symmetric powers in every degree.
+\end{cor}
+\begin{proof}
+On the diagonal, the possible traces are roots of a fixed monic integral polynomial of degree $m$, the difference of the two trace polynomials. Roots come in opposite pairs except possibly for zero, so their squares contribute at most $\lceil m/2\rceil$ values. These belong to $[0,4]$ by the temperedness bound. Off the diagonal each squared trace satisfies $t^2-3t+1=0$. Both roots are in $[0,4]$.
+
+For the indicated degrees the linear comparison implies equality of the spectra by Theorem~\ref{sharp-local}. None belongs to $E$, so the diagonal squared trace lies in $\{0,1,4\}$. Every degree passes at such traces, and the paired off-diagonal case always passes. The same exceptional set therefore works simultaneously for the two orientations and all degrees.
+\end{proof}
+
+\paragraph{What is conditional.}
+Applying this to an arbitrary proposed isobaric lift requires the analytic argument identifying its row with the candidate from first-trace data. The Lean interface \texttt{Certificate.extraction} specifies the pairing limits and saturation implication used in this step. With these inputs and the availability of matching candidates as lifts, \texttt{Certificate.linear\_lifts} proves the all-degree implication for both forms. Determining these analytic inputs for automorphic representations remains outside the formalization. Local false positives do not establish global counterexamples.
+
+\paragraph{Verification.}
+In the Lean 4.24.0 companion (version 0.2.0), see \texttt{Parameter.optimal\_prefix} and \texttt{Parameter.tempered\_witness} for Theorem~\ref{sharp-local}. The corollary follows from \texttt{finite\_support} and \texttt{linear\_all}. The Lean witness statement records $0<x^2<4$. The intervals in the proof above locate the chosen roots more precisely.
+
+\paragraph{Provenance.}
+This note supplements the research draft \emph{Isolated symmetric power lifts in a fourth-power fibre}. Claudio Mattioni proposed the original cubic comparison and directed the project. OpenAI Codex developed the mathematical arguments, exposition, formal proofs and computational checks. Independent expert review and a priority assessment are pending.
+\end{document}

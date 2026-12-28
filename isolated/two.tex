@@ -1,0 +1,48 @@
+\section{How many local coefficients suffice?}\label{sec:two}
+
+The definition of a lift used all eigenvalues at a prime. We can replace that requirement by a fixed number of coefficients, independent of the degree.
+
+\begin{thm}\label{two}
+Assume the hypotheses of Theorem~\ref{main}. Fix $m\ge5$ and an isobaric sum $\Pi$ of unitary cuspidal representations of total rank $m+1$. Suppose that at almost all primes its traces at powers $r=1,2$ agree with those of $S_m(\pi)$. Then $\Pi$ is a lift of $S_m(\pi)$. Equivalently, one can compare just the coefficients of $X,X^2$ in the unramified Euler polynomials. For $5\le m\le10$ the trace at $r=1$ suffices. Corollary~\ref{sharp-global} extends this conclusion to every $m\equiv5\pmod{12}$.
+\end{thm}
+
+\begin{proof}[Reduction to one local question]
+First assume agreement only at primes. We show that Proposition~\ref{forced} still identifies $\Pi$ with the candidate. At $v\notin S$ let $R_v$ be the larger modulus of the normalized eigenvalues of $\pi_v$. It is at least one, and the same for $\pi'_v$, since the off-diagonal parameters are tempered. We have
+\[
+ R_v^8\ll 1+|a_U(v,1)|^2,\qquad R_v^8\le q_v^{1-\delta}
+\]
+for a fixed $\delta>0$. The first bound follows from the highest power in the trace when $R_v$ is large. The second holds with $\delta=1/8$ by the Blomer--Brumley bound $R_v\le q_v^{7/64}$ for $\pi$ \cite[Theorem 1]{BB}. For each $P\in\mathcal B_\epsilon$ we have $|a_P(v,r)|\ll R_v^{4r}$. Hence
+\[
+ \sum_{v\notin S}\sum_{r\ge2}\frac{|a_P(v,r)|^2}{q_v^r}
+ \ll\sum_{v\notin S}\frac{R_v^{16}}{q_v^2}
+ \ll\sum_{v\notin S}\frac{1+|a_U(v,1)|^2}{q_v^{1+\delta}}<\infty .
+\]
+Thus every pairing with a row member is unchanged if restricted to primes, by Cauchy--Schwarz and the bounded normalized self-pairing of $\Pi$. The low moments through $t^4$ are unchanged as well by the same estimate, since $|x|\le2R_v^r$. The off-diagonal masses are unchanged by boundedness there. Repeating the rank bound and interpolation argument with $\mathcal L_s$ restricted to $r=1$ now proves the assertion. This step uses no bound for the higher powers of the proposed symmetric power.
+
+The remaining comparison is local. Off the diagonal the candidate always works. On the diagonal the first trace tests $x^\epsilon(Q_{k,\epsilon}(t)-I_m(t))=0$. After dividing $Q_{k,\epsilon}-I_m$ by $(t-1)(t-4)t^{1-\epsilon}$ the polynomials for degrees five through ten are, respectively,
+\[
+ 1,\quad 1,\quad t-1,\quad t-2,\quad (t-2)(t-1),\quad (t-2)^2.
+\]
+These give only the allowed orders. For arbitrary $m$, Lemma~\ref{two-local} with the two traces gives the same conclusion. By Section~\ref{sec:diag} all local parameters then agree.
+\end{proof}
+
+\input{two_local}
+
+\input{sharp_local}
+
+\paragraph{Example in degree eleven.}
+The quotient in the low-degree calculation of Theorem~\ref{two} becomes $t^3-5t^2+7t-1$. It has a real root in $(0,1)$, which gives a tempered diagonal parameter matching the first trace but failing the full parameter comparison. This is a local example. It does not show that a global pair can realize infinitely many such places.
+
+\begin{cor}\label{temp}
+Fix $m\ge5$ and take the forms and proposed sum $\Pi$ of Theorem~\ref{two}. Assume agreement only at $r=1$ outside finitely many places. Both forms are tempered at almost all places. Outside a common finite exceptional set, their normalized squared traces lie in one set of at most $\lceil m/2\rceil+2$ algebraic integers in $[0,4]$.
+\end{cor}
+\begin{proof}
+The prime-trace part of Theorem~\ref{two} identifies the candidate. Off the diagonal each squared trace satisfies $t^2-3t+1=0$ by Lemma~\ref{sign}. On the diagonal, $t$ is a root of the monic integral polynomial $Q_{k,\epsilon}-I_m$ of degree $k=\lfloor m/2\rfloor$, with the additional possibility $t=0$ in odd degree. These give at most $\lceil m/2\rceil$ diagonal values. No real root of this polynomial exceeds four. Indeed, by taking divided differences as in Lemma~\ref{remainder} at the interpolation nodes defining $I_m$,
+\[
+ \sum_{k\ge0}\frac{Q_{k,\epsilon}(t)-I_{2k+\epsilon}(t)}
+ {(t-1)(t-4)t^{1-\epsilon}}u^k
+ =\frac{u^{3-\epsilon}}{(1-u^3)(1-u)(1+u)^{1-\epsilon}D(u,t)} .
+\]
+For $t\ge4$, $1/D(u,t)=1/((1-u)^2-(t-4)u)$ has strictly positive coefficients. The other denominator factors together have reciprocal with nonnegative coefficients. This proves positivity from $k=3-\epsilon$ onwards. Real normalized traces with $t\le4$ give eigenvalues of modulus one.
+\end{proof}
+

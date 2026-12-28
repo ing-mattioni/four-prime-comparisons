@@ -1,14 +1,24 @@
 # Frobenius comparisons and prime tests
 
-**Research drafts · 27 December 2026 · [ing-mattioni](https://github.com/ing-mattioni)**
+**Research drafts · 28 December 2026 · [ing-mattioni](https://github.com/ing-mattioni)**
 
-How often can distinct automorphic forms have the same trace at a prime? How many coefficients determine a form, even when some entries are wrong? The seven papers here study these questions and related comparisons at levels 23 and 25.
+How often can distinct automorphic forms have the same trace at a prime? How many coefficients determine a form, even when some entries are wrong? The eight papers here study these questions and related comparisons at levels 23 and 25.
 
-These are research drafts. Independent mathematical review is pending and priority is unconfirmed. Claudio Mattioni proposed the original cubic comparison and directed the project. OpenAI Codex developed the mathematical arguments, exposition, programs, checks and Lean companion.
+These are research drafts. Independent mathematical review is pending and priority is unconfirmed. Claudio Mattioni proposed the original cubic comparison and directed the project. OpenAI Codex developed the mathematical arguments, exposition, programs, checks and Lean companions.
+
+## Isolated symmetric power lifts in a fourth-power fibre
+
+**New in v1.4.0** · [Paper](isolated/Isolated-symmetric-powers.pdf) · [Local theorem](isolated/lean/notes/Sharp-local-comparison.pdf) · [Lean guide](isolated/lean/Isolated-powers-guide-v0.2.0.pdf) · [Lean 4 proofs](isolated/lean/) · [LaTeX](isolated/isolated.tex) · [Reproduction guide](isolated/) · [Standalone archive](isolated/Isolated-symmetric-powers-v1.4.0.zip)
+
+How much local information determines a symmetric power? Theorem 6.3 gives the **exact number of initial nonconstant Euler coefficients** needed for comparison with the prescribed candidate over all aligned local pairs. For degrees m ≥ 5, one coefficient suffices exactly in degrees 5–10 and in the progression m ≡ 5 modulo 12. Every other degree requires two. For instance, degrees 16, 17 and 18 require two, one and two, respectively. Lean verifies the local result, including tempered examples showing why the second coefficient can be necessary.
+
+The paper studies two unitary cuspidal GL₂ representations over a number field in different twist classes with the same cuspidal normalized fourth symmetric power. It proposes that their sets of higher lift degrees coincide and are either empty, **{8, 9, 10, 16}**, or all degrees from five onwards. Whether the four-degree case actually occurs remains open. The proposed lift test uses almost all primes.
+
+The [formalization](isolated/lean/Isolated/Optimal.lean) treats the local comparison for every degree. The global twist, automorphic transfers, analytic inputs to the lift criterion and the arguments about zeros remain outside Lean. The local note and proof guide accompany the paper.
 
 ## Hecke Eigenvalue Agreement and an Icosahedral Companion Theorem on GL₂
 
-**New in v1.3.0** · [Paper](agreement/Hecke-agreement.pdf) · [LaTeX](agreement/Hecke-agreement.tex) · [Lean 4 proofs](agreement/lean/) · [Reproduction guide](agreement/) · [Standalone archive](agreement/Hecke-agreement-v1.3.0.zip)
+**v1.3.0** · [Paper](agreement/Hecke-agreement.pdf) · [LaTeX](agreement/Hecke-agreement.tex) · [Lean 4 proofs](agreement/lean/) · [Reproduction guide](agreement/) · [Standalone archive](agreement/Hecke-agreement-v1.3.0.zip)
 
 For two non-dihedral unitary cuspidal GL₂ representations over a number field, unrelated by twisting, Theorem 1.1 proposes that upper natural density of trace agreement at least one half forces a density of **3/5** or **17/32**. Otherwise it gives an upper bound of **4917/10000**. Walji gave examples attaining both exceptional values. The paper addresses the classification and the gap.
 

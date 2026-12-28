@@ -1,0 +1,84 @@
+\section{Seven simultaneous zeros in the four-degree case}\label{sec:zeros}
+
+Suppose first that the middle case of Theorem~\ref{local} holds. Enlarge $S$ so that every remaining pair is in the finite table or has diagonal order four, and so that the omitted finite places consist of all places over a finite set $S_0$ of rational primes. Denote by $\mathcal T$ the remaining places of diagonal order four.
+
+\begin{thm}\label{zeros}
+There is a real $\beta\in(1/2,1)$ at which the seven partial Rankin--Selberg functions in the left column below all vanish. Moreover
+\[
+ \#\{v\in\mathcal T:q_v\le X\}\asymp X^\beta/\log X.
+\]
+We write $P\times Q$ for $L^S(s,P\times Q)$ and use addition in the right column for isobaric sum, so its standard $L^S$ is a product.
+\[
+\begin{array}{c|l}
+ \text{Rankin--Selberg function}&\text{standard factors}\\ \midrule
+ A\times U & A+A'+U+B\\
+ A'\times U & A+A'+U+B\\
+ U\times B & A+A'+2U+B\\
+ U\times U & 1+A+A'+2U+2B\\
+ C\times C^\vee & 1+A+A'+U+B\\
+ C\times M^\vee & A+A'+2U+2B\\
+ M\times M^\vee & 1+2A+2A'+3U+2B
+\end{array}
+\]
+\end{thm}
+\begin{proof}
+Divide each left entry by the product on its right. The seven quotients are one and the same meromorphic function $H$. Indeed, at every power in the binary table the two traces coincide by direct substitution. At an odd power of a place in $\mathcal T$, the traces of $A,A',U,B$ are $1,1,-1,2$ and those of $C,M$ after phase removal are $0,\pm\sqrt2$. In every row the difference is $-4$. Even powers return to the binary table. Hence for $\Re s>1$,
+\begin{align}
+ \log H(s)&=-4\sum_{v\in\mathcal T}\sum_{j\ge1\ {\rm odd}}\frac{q_v^{-js}}{j},\nonumber\\
+ D(s):=\frac{H'}H(s)&=4\sum_{v\in\mathcal T}\sum_{j\ge1\ {\rm odd}}(\log q_v)\,q_v^{-js}. \label{Dpos}
+\end{align}
+Here the branch is fixed by the limit at $+\infty$. At one, $H$ is regular and nonzero by the first row and Rankin--Selberg theory, since $A$ and $U$ are cuspidal of different ranks and none of the four standard factors is trivial.
+
+The Dirichlet series \eqref{Dpos} has nonnegative coefficients and finite abscissa of convergence $\beta\in[0,1]$ since $\mathcal T$ is infinite. By Landau's lemma $D$ is singular at $\beta$, so $\beta<1$. A meromorphic logarithmic derivative has only simple poles with integral residues, and $D(s)>0$ for real $s>\beta$. Thus the residue is an integer $\ell>0$ and $H$ has a zero there.
+
+Suppose $\beta\le1/2$. Meromorphicity gives $D(1/2+\delta)=O(1/\delta)$ as $\delta\downarrow0$. Grouping by rational norm $n=q_v^j$, write $D(s)=\sum c_n n^{1/2-s}$. Then $0\le c_n\ll_F(\log n)/\sqrt n$ since a rational prime has at most $[F:\Q]$ places above it. For large $Y$,
+\[
+ \sum_{n\le e^Y}|c_n|\le e D(1/2+1/Y)\ll Y .
+\]
+The completed quotient for the first row has the form of Theorem~\ref{boundary}, by the standard and Rankin--Selberg functional equations for unitary cuspidal representations. The omitted factors are rational in $p^{-s}$ for $p\in S_0$. But the series is supported entirely away from those primes. The theorem forces every $c_n$ to vanish, a contradiction. This proves $\beta>1/2$. All right-hand products are holomorphic at $\beta$ (the zeta factor has its only pole at one), so all seven numerator functions vanish there.
+
+For the counting assertion put
+\[
+ d\nu=4\sum_{v\in\mathcal T}\sum_{j\ge1\ {\rm odd}}
+  (\log q_v)q_v^{-j\beta}\,\delta_{j\log q_v}.
+\]
+Choose $0<h<1$ so $D(\beta+z)=\ell/z+R(z)$ with $R$ holomorphic on $|z|\le2h$. Multiply this identity at $z=\delta+it$ by $e^{ity}(1-|t|/h)_+$ and integrate in $dt/h$, for $0<\delta<h$. The transform of the triangle is $K(w)=(\sin(hw/2)/(hw/2))^2$. The left side becomes $\int e^{-\delta u}K(y-u)\,d\nu(u)$ and the pole contributes $\ell\int_0^\infty e^{-\delta u}K(y-u)\,du$. Let $\delta\downarrow0$ by monotone convergence in both expressions and ordinary convergence for $R$. Now let $y\to+\infty$. The remainder tends to zero by the Riemann--Lebesgue lemma. Thus
+\[
+ \int K(y-u)\,d\nu(u)\longrightarrow \ell\int_{\R}K(w)\,dw>0 .
+\]
+
+Since $K$ is bounded below by a positive constant on $[-1,1]$, the measure of every unit interval is uniformly bounded. Hence $K(w)\ll(1+w^2)^{-1}$ bounds the tails $|y-u|>L$ by $O(1/L)$ uniformly for $L>1$. For some fixed $L$ we get $\nu([y-L,y+L])\gg1$ for large $y$. The terms with $j\ge3$ have finite total mass since $3\beta>1$. Taking $y=\log X-L$ now gives the lower bound from $j=1$ alone. For the upper bound there are $O_F(\sqrt X)$ primes of norm at most $\sqrt X$. From $\sqrt X$ to $X$, sum over unit intervals in $\log q_v$ going down from $\log X$. The $k$-th interval contributes $O(X^\beta e^{-k\beta}/\log X)$ primes by the uniform mass bound. This proves the assertion.
+\end{proof}
+
+\paragraph{Consequences.}
+For a pair with at least one higher lift, nonvanishing throughout $(1/2,1)$ for any one of the seven partial functions would force all lifts. The same holds for the partial exterior square of $U$, since
+\[
+ L^S(s,\wedge^2 U)
+ =L^S(s,\Sym^2 C\otimes\omega^{-1})
+ =H(s)L^S(s,A)L^S(s,A')L^S(s,B).
+\]
+Indeed $\wedge^2 U$ and the indicated twisted symmetric square both have local data $S_6(\pi)\oplus A$. The first row of the table gives the identity since $A\otimes U$ has local data $S_6(\pi)\oplus U\oplus A$. This also supplies meromorphic continuation of the displayed partial products. The argument gives a necessary condition for the four-degree case. Excluding such a real zero or constructing a pair realizing the case remains open here.
+
+\subsection{An obstruction without a higher lift}
+
+The fourth row has a positivity property over the whole tempered interval. This removes the lift assumption from one consequence of Theorem~\ref{zeros}.
+
+\begin{thm}\label{general-zero}
+Under the hypotheses of Theorem~\ref{main}, suppose $\pi$ is tempered at almost all places. Choose $S$ as above to include the exceptions. If the full set of lifts fails, the partial self-product $L^S(s,U\times U)$ has a real zero $\beta\in(1/2,1)$. For $t_v=a_\pi(v,1)^2/\omega(v)$,
+\[
+ \sum_{\substack{v\notin S,\ q_v\le X\\a_\pi(v,1)=a_{\pi'}(v,1)}}
+ t_v(t_v-1)^2(4-t_v)\asymp X^\beta/\log X.
+\]
+If the hypothesis of Corollary~\ref{temp} holds, the count of diagonal primes with $t_v\notin\{0,1,4\}$ has this same order of growth.
+\end{thm}
+\begin{proof}
+Use just the quotient in the fourth row, denoting it by $H_0$. It is regular and nonzero at one because $U$ is self-dual cuspidal and the zeta pole cancels its simple Rankin--Selberg pole. At any good power the discrepancy is zero off the diagonal. On the diagonal it is
+\[
+ (t^2-3t+1)^2-\big(1+2(t-1)+2(t^2-3t+1)+2t\big)
+ =-t(t-1)^2(4-t).
+\]
+Thus $H_0'/H_0$ has nonnegative coefficients, with $4\ind_{\mathcal T}(v)\ind_{j\ {\rm odd}}$ in \eqref{Dpos} replaced by the corresponding nonnegative bounded weight at $(v,j)$. By Theorem~\ref{local} infinitely many first powers have positive weight. Even if the weights tend to zero, convergence anywhere at or to the left of $1/2$ would give the mass bound of Theorem~\ref{boundary}, an impossibility. More explicitly, absolute convergence for every real $s>1/2$ suffices for the $O(Y)$ argument above, so the abscissa exceeds $1/2$. Landau's lemma gives the zero as before. In the counting proof, all $j\ge2$ contribute finite total mass since $2\beta>1$. The argument therefore applies to the weighted prime sum. Finally a finite set of trace values gives a positive minimum among nonzero weights.
+\end{proof}
+
+In particular, nonvanishing of this one partial self-product on $(1/2,1)$ would upgrade a single prime-trace comparison in any degree $m\ge5$ to all symmetric power lifts. We have used no conjecture on zeros to obtain the alternatives above.
+

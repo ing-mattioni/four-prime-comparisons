@@ -1,0 +1,26 @@
+\subsection{Uniform bounds for sums}
+The exact minimum above concerns one symmetric power. For a sum the trace discrepancies might cancel. We give bounds that do not depend on the number of summands, their multiplicities or their degrees.
+
+\begin{prop}\label{sum-test}
+For aligned local data, form a nonempty finite direct sum of symmetric powers of common parity and the corresponding sum of candidates. Equality of the initial nonconstant Euler coefficients through index five in even parity or four in odd parity forces full equality for each summand separately.
+\end{prop}
+\begin{proof}
+Off the diagonal every comparison holds. On the diagonal remove the common scale. Write $c_j(x)=a^j+a^{-j}$ for $x=a+a^{-1}$. Represent a reciprocal pair by a unit mass at its sum, and a single central eigenvalue $1$ by half a mass at $2$. Testing against $c_r$ recovers the trace at power $r$. The degree-$m$ list therefore contributes atoms at $c_j(x)$ for positive $j=m,m-2,\ldots$, together with the half mass in even degree. By Section~\ref{sec:diag}, candidate atoms are supported on $\{2,c_2(x),c_4(x)\}$ or $\{x,c_3(x)\}$ according to parity.
+
+By Newton's identities the assumed equalities give matching integrals of $c_r$ up to the stated bound. The ranks give equality for $c_0=2$. As $c_r$ is monic of degree $r$ for $r>0$, all polynomial tests up to that degree agree. Put $t=x^2$ and use respectively
+\[
+ (t-4)(y-2)(y-c_2(x))^2(y-c_4(x))^2,\qquad
+ (y-x)^2(y-c_3(x))^2.
+\]
+Both tests vanish on the corresponding candidate. They are nonnegative on the actual atoms, since $c_{2j}(x)-2=(t-4)p_{j-1}(x)^2$ for $j\ge1$. Thus each actual atom gives zero.
+
+If all degrees are at most four we are done. Otherwise the even sum contains $c_6(x)$ or the odd sum contains $c_5(x)$. The identities
+\begin{align*}
+ c_6-2&=(t-4)(t-1)^2,& c_5-x&=x(t-4)(t-1),\\
+ c_6-c_2&=t(t-4)(t-2),& c_5-c_3&=x(t-4)(t-2),\\
+ c_6-c_4&=(t-4)(t^2-3t+1)
+\end{align*}
+leave only $t\in\{0,1,2,4\}$ and, in even parity, the two roots of $t^2-3t+1$. In the latter case either $|x|=\varphi$ or $|c_2(x)|=\varphi$. Section~\ref{sec:diag} gives a strict discrepancy of the same sign for every higher even degree at that power, contradicting the comparison. At $t=2$ the first discrepancies likewise have one weak sign by common parity, hence must vanish separately. The order-four table gives full equality for every surviving summand. The other three values of $t$ always give equality.
+\end{proof}
+
+After diagonal Clebsch--Gordan decomposition the same test applies to the tensors in \eqref{joint} and sums of them of common parity, compared with their prescribed candidates. We make no minimality claim for these bounds.

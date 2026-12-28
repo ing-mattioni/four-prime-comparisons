@@ -1,0 +1,66 @@
+\section{A criterion on the critical line}\label{sec:boundary}
+
+We give an independent analytic result for use in the last section.
+The square-root scale in this criterion is inclusive. In particular we need no saving beyond it.
+The argument uses the idempotent theorem to control the ordinates of boundary zeros and poles at once. The use of the Bohr compactification and the reduction to progressions follow a method of Meyer and Rosenthal, surveyed in \cite[Theorems 1--3]{Fav}. For related uses in the study of zeros of Dirichlet series and the distributional theory of $L$-functions, see \cite{FavD,BookerL}. Here the bound is on the coefficients of a logarithmic derivative. The function itself may be meromorphic.
+
+\begin{thm}\label{boundary}
+Let $H$ be nonzero meromorphic on $\C$. Suppose that
+\[
+ \Phi(s)=H(s)G(s)P(s),\qquad \Phi(s)=w\overline{\Phi(1-\bar s)},\quad |w|=1,
+\]
+where $G$ is $Q^s$ ($Q>0$) times a finite product and quotient of
+$\Gamma(\lambda s+\mu)$ with $\lambda>0$, $\mu\in\C$.
+The factor $P$ is a product of nonzero rational functions of $p^{-s}$ for primes in a finite set $S_0$ of rational primes. Suppose that far to the right
+\[
+ \frac{H'}H(s)=\sum_{n\ge2} c_n n^{1/2-s},\qquad
+ \sum_{2\le n\le e^Y}|c_n|=O(1+Y),\qquad c_n\longrightarrow0.
+\]
+Then $c_n=0$ unless $n$ is a power of a prime in $S_0$. In particular, with $P=1$, $H$ is constant.
+\end{thm}
+
+\begin{proof}
+Write $d(t)=\operatorname{ord}_{s=1/2+it}H(s)$, positive for zeros.
+The series converges absolutely for $\Re s>1/2$. Meromorphic continuation gives, for every real $t$,
+\[
+ d(t)=\lim_{\delta\downarrow0}\delta\sum_{n\ge2} c_n e^{-\delta\log n}e^{-it\log n}.
+\]
+The complex measures with atoms $\delta c_n n^{-\delta}$ at $\log n$ have uniformly bounded total variation for $0<\delta<1$ by partial summation.
+Push them into the Bohr compactification of $\R$, whose dual is $\R$ with the discrete topology. A weak-star cluster point as $\delta\downarrow0$ has Fourier transform $d$. In particular this integer-valued function is bounded. For each nonzero value in its finite range, polynomial interpolation in the convolution algebra gives a measure whose transform is the indicator of the corresponding level set. By Cohen's idempotent theorem \cite{Cohen,GS}, every such set belongs to the coset ring of the abstract group $\R$.
+
+Here is the elementary reduction to arithmetic progressions in this setting. Decompose a level set into finitely many Boolean cells, each a coset of a subgroup $J$ with finitely many subcosets removed. Fix a point $a$ of a nonempty cell. If $J$ is nondiscrete, take nonzero $h_j\in J$ tending to zero. For each removed coset the forbidden integers $k$ for which $a+kh_j$ lies in it form an empty set, a singleton, or a residue class modulo $m_j\ge2$, always missing zero. Pass to a common subsequence so that each condition is either a fixed residue class, a singleton or empty, or has modulus tending to infinity. Take the positive multiples $L,2L,\ldots,(r+1)L$ of the least common multiple of the fixed moduli (default $1$), where $r$ is the number of exclusions. Eventually each remaining condition excludes at most one candidate. This contradicts local finiteness of the divisor at $a$. Hence $J$ is discrete. Inclusion-exclusion within each cell now writes $d$ as a finite integral combination of point indicators and indicators of $a_j+h_j\mathbb Z$ with $h_j>0$.
+
+For clarity we extract the individual coefficients. On the critical line away from singularities, $\Re(\Phi'/\Phi)=0$ by reflection. Thus as distributions on compact real intervals,
+\begin{equation}\label{boundaryvalue}
+ \lim_{\delta\downarrow0}\Re\frac{H'}H(1/2+\delta+it)
+ =\pi\sum_{d(u)\ne0}d(u)\delta_u
+ -\Re\left(\frac{G'}G+\frac{P'}P\right)(1/2+it).
+\end{equation}
+The last functions are evaluated \emph{on} the line, with removable real-part singularities filled in. Indeed a pole term of a logarithmic derivative is $m/(\delta+i(t-u))$ with real integer $m$ and contributes $\pi m\delta_u$ from the right, but zero real part on the punctured line. Subtract the finitely many pole terms on a compact interval to obtain \eqref{boundaryvalue}. No growth estimate for the meromorphic continuation is needed.
+
+Fix $x>0$ and test \eqref{boundaryvalue} against $T^{-1}\psi(t/T)e^{itx}$, where $\psi\in C_c^\infty((1,2))$ has integral one. First let $\delta\downarrow0$ as indicated, then let $T\to\infty$. The series on the left gives $c_n/2$ if $x=\log n$, and zero otherwise. Indeed its two frequency sums use the rapidly decreasing transform of $\psi$ at $T(\pm\log n-x)$, so the assumed linear mass bound permits dominated convergence for $T\ge1$. The gamma term tends to zero by Stirling's formula and integration by parts. The real part for each rational factor is smooth periodic after filling in the removable points, with frequencies in $(\log p)\mathbb Z$. Away from those frequencies it too contributes zero. Singletons disappear. A progression contributes
+$\pi h_j^{-1}e^{ia_jx}\ind_{h_jx\in 2\pi\mathbb Z}$ times its coefficient, by a Riemann sum in the resonant case and summation by parts otherwise.
+
+Take $x=\log n$ with $n$ not a power of a prime in $S_0$. For every integer $k\ge1$ the same assertion holds for $kx$. Thus
+\[
+ c_{n^k}/2=\sum_j b_j e^{ika_jx}\ind_{kh_jx/(2\pi)\in\mathbb Z}
+\]
+for fixed constants $b_j$. Each indicator is either identically zero for $k\ge1$ or periodic. The right side is a finite sum of unit-modulus exponentials in $k$. It tends to zero and therefore vanishes identically, by taking the Ces\`aro mean square after collecting equal frequencies. Take $k=1$. When $P=1$ the series vanishes identically, hence $H$ is constant by continuation.
+\end{proof}
+
+\begin{cor}\label{analytic}
+Suppose two Euler products over $\Q$, normalized to tend to one at $+\infty$, have meromorphic continuation and completed functional equations of the above form with $P=1$. Suppose their local factors are reciprocal polynomials in $p^{-s}$ of bounded degree with reciprocal roots of modulus at most one. Let $a_j(p)$ be the prime coefficients. The condition
+\[
+ \sum_{p\le X}\frac{\log p}{\sqrt p}\,|a_1(p)-a_2(p)|\ll \log X
+\]
+implies equality. In particular it suffices that the number of discrepancies up to $X$ be $O(\sqrt X/\log X)$.
+\end{cor}
+\begin{proof}
+Apply the theorem to the quotient. Prime squares cost $O(\sum_{p\le\sqrt X}(\log p)/p)=O(\log X)$ and all higher powers cost $O(1)$. The coefficients $c_n$ tend to zero. The normalization at $+\infty$ fixes the constant. The counting assertion follows by partial summation.
+\end{proof}
+
+The multiplicity-one literature includes Kaczorowski--Perelli, Soundararajan, M.~Farmer and D.~Farmer--Pitale--Ryan--Schmidt \cite{KP,Sound,MF,FPRS}. For example the weighted square condition
+$\sum_{p\le X}p\log p\,|a_1(p)-a_2(p)|^2\ll X$
+in \cite[(2.18)]{FPRS} implies our displayed first-moment condition by dyadic Cauchy--Schwarz. Their main criterion uses the weaker limit inferior in (2.20). To distinguish these tests for bounded sequences, take unit discrepancies at $\lfloor 2^{j/2}/j\rfloor$ primes in $(2^j,2^{j+1}]$ for all large $j$. The displayed first moment is then $O(\log X)$, whereas the series $\sum_p |a_1(p)-a_2(p)|^2(\log p)p^{-\delta}$ in (2.20) diverges for $0<\delta<1/2$. This comparison concerns hypotheses only. Corollary~\ref{analytic} assumes bounded local roots and does not settle strong multiplicity one for the entire Selberg class.
+
+For members of the Selberg class, Shaibat \cite[Corollary 2]{Shaibat} proposes a related sufficient condition $\sum_{p\le X}|a_1(p)-a_2(p)|=o(\sqrt{X/\log X})$. With bounded prime coefficients this also covers the counting example above. Theorem~\ref{boundary} works directly with meromorphic quotients and allows finitely many omitted Euler factors. Its proof is independent of that proposal.

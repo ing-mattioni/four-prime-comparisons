@@ -1,0 +1,24 @@
+\section{Aligning the two representations}\label{packet}
+We give the reduction in detail to distinguish a global twist from unrelated local choices. Readers starting with equal central characters and equal cubes can proceed directly to Section~\ref{sec:law}.
+
+\begin{lem}\label{alignment}
+Under the hypotheses of Theorem~\ref{main} there exists a unitary Hecke character $\chi$ such that $\pi'=\pi_2\otimes\chi$ has central character $\omega$ and $S_3(\pi')\simeq C$.
+\end{lem}
+\begin{proof}
+Put $\pi_1=\pi$, write $\omega_i$ for the central character of $\pi_i$ and put $C_i=S_3(\pi_i)$. Cuspidality of the fourth powers implies that the adjoints and cubes are cuspidal by \cite{GJ,KS3,Kim,KS}. All are unitary in these normalizations. At unramified places,
+\[
+  \wedge^2 C_i\otimes\omega_i^{-1}=1\oplus U.
+\]
+Thus the partial twisted exterior-square function has a pole at one, by nonvanishing for $U$. The odd case of Hundley--Sayag descent \cite{HS} gives globally generic cuspidal $\Sigma_i$ on $\mathrm{GSpin}_5\simeq\mathrm{GSp}_4$ with spin lift $C_i$ and central character $\omega_i$.
+
+Fix a single rational Whittaker datum on $\mathrm{Sp}_4$. The same unipotent group is used on the similitude group, and its rational diagonal torus acts transitively on the nondegenerate characters defined over $F$. Each automorphic restriction to $\mathrm{Sp}_4$ therefore contains a cuspidal constituent generic for this datum. Indeed, restrict a cusp form with nonzero Whittaker coefficient at the identity. The unipotent radicals for corresponding parabolics coincide, and the restriction is in the discrete spectrum \cite[Section 5]{GT}. On $K$-finite vectors the restriction map has image a quotient of a direct sum of irreducibles \cite[Section 5.1, just before Lemma 5.1.1]{GT}. A nonzero coefficient is therefore nonzero on one summand. Its standard parameter at almost all places is $U$ by the exterior-square diagram \cite[Lemma 5.1.1 and (5.1.3)]{GT}.
+
+We use here the generic-parameter case of Arthur's classification \cite[Theorems 1.4.1 and 1.5.2]{Arthur}, as in \cite[Sections 2.5--2.6]{GT}. Both constituents have the same simple global parameter $U[1]$, by uniqueness of the general linear isobaric data. In particular at every place they lie in the same local Langlands packet. For the fixed datum its generic member is unique \cite{Atobe,Shelstad}. At a real place in the nontempered case a Whittaker functional pulls back to the standard module. Heredity \cite[Theorem 15.4.1]{Wallach} reduces uniqueness of the inducing member to the tempered Levi. Complex packets are singletons. In this application the local parameters come from a unitary generic $\GL_5$ representation, with real exponents strictly between $-1/2$ and $1/2$. The generic global packet contributes with multiplicity at most one for $\mathrm{Sp}_4$. Consequently the two automorphic restriction spaces have the same embedded generic constituent, and there are vectors $f_i$ of $\Sigma_i$ whose restrictions have nonzero Petersson pairing.
+
+Here is the last global step. First twist the $\Sigma_i$ separately by imaginary powers of the norm of the similitude to make them trivial on the positive split center. This leaves restrictions unchanged. Write $G=\mathrm{GSp}_4$, $H=\mathrm{Sp}_4$, let $\lambda$ be the similitude and $A_G$ the positive split center. For $g\in G(\A_F)$ consider
+\[
+ I(g)=\int_{H(F)\backslash H(\A_F)} f_1(hg)\overline{f_2(hg)}\,dh.
+\]
+This continuous function descends to the compact group
+$G(F)A_G H(\A_F)\backslash G(\A_F)\simeq F^\times\mathbb R_{>0}\backslash\A_F^\times$ via $\lambda$. Indeed rational conjugation preserves the measure and $\lambda$ has a rational section. Continuity follows from rapid decay of cusp forms on Siegel sets, locally uniformly in right translates (a Siegel set of $H$ embeds in one of $G$ modulo the split center). Since $I(1)\ne0$, some Fourier coefficient is nonzero. Disintegration over the similitude quotient identifies that coefficient, up to measure normalization, with the Petersson pairing of $f_1$ against a character twist of $f_2$ on $G(F)A_G\backslash G(\A_F)$. This uses the split exact sequence with kernel $H$ and invariance of Haar measure under similitude conjugation. Thus $\Sigma_1\simeq \Sigma_2\otimes(\chi\circ\lambda)$ for a unitary Hecke character, absorbing the initial norm twists. Restricting to the center gives $\omega_1=\chi^2\omega_2$. The spin transfer twists by $\chi$, so strong multiplicity one gives $C_1\simeq C_2\otimes\chi$, as required.
+\end{proof}
