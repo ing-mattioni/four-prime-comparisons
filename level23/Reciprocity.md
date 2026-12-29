@@ -1,6 +1,6 @@
 # From the two binary forms to cubic reciprocity
 
-**Proof draft, 29 December 2026.** Lean checks the reduction in Section 1, the change of variables in Section 2, the modulo-nine correction in Section 4 and the final cube test at 2 in Section 5. The remaining Eisenstein-integer argument is a handwritten proof using the classical law of cubic reciprocity. Independent review is pending. The correspondence itself is classical.
+**Proof draft, 29 December 2026.** Lean checks the argument from the general cubic Jacobi laws listed in [Jacobi](Level23/Jacobi.lean). Those laws remain hypotheses. Independent review is pending. The correspondence itself is classical.
 
 ## 1. The checked interface
 
@@ -62,7 +62,7 @@ Here $NB=kp+4Y^2$, and $NA\equiv (4Y^2)^3\bmod p$. Thus $A$ is a cube modulo $p$
 
 ## 4. Reciprocity and the correction at 3
 
-Put $e=0$ in the opposite-parity case and $e=1$ in the odd-odd case. Let $d$ be the exponent of $s$ in $B$. As $3\nmid Y$ and $s^2=-3$, the valuations of $X$ and $3sY$ are respectively even and 3. Therefore $d=0,2,3$ according as $3\nmid X$, $3\parallel X$, or $9\mid X$. Write
+Put $e=0$ in the opposite-parity case and $e=1$ in the odd-odd case. Let $d$ be the exponent of $s$ in $B$. As $3\nmid Y$ and $s^2=-3$, the valuations of $X$ and $3sY$ are respectively even and 3. In general $d=0,2,3$ according as $3\nmid X$, $3\parallel X$, or $9\mid X$. In the normalized case $3\mid X$, because $X^2-Y^2$ is nonzero modulo 3 while $Y^2=1$ there. Thus only depths 2 and 3 occur. Write
 
 $$
  \delta=\frac{B}{2^e s^d}=\omega^u\gamma,\qquad
@@ -97,7 +97,9 @@ Thus $(B/p)_3=(\delta/2)_3^2$ gives exactly the two required answers. This concl
 
 [Normalize](Level23/Normalize.lean) and [ReductionLaw](Level23/ReductionLaw.lean) check the reduction through Section 2. In Lean the multiplier is recorded separately as $m=1$ or $101$, so the norm equation reads $X^2+23Y^2=km^3p$ with $k=1$ or $8$. The theorem `via_reduced_law` has the remaining normalized statement as an explicit hypothesis. [Correction](Level23/Correction.lean) verifies the divisibility by 9 in Section 4 when 3 divides $X$.
 
-[AtTwo](Level23/AtTwo.lean) checks the last residue calculation by expanding cubes in the basis $(1,\omega)$ modulo 2. The remaining proposition is `Level23.Transfer`. It states that after normalization, cubeness of $-4Y^2(X-3sY)$ modulo $p$ agrees with cubeness of $(X-3sY)/2^e$ modulo 2, with the division performed in the integral ring first. The proof of `via_transfer` takes this as a hypothesis. The missing step is the cubic-symbol comparison between these two tests in Sections 3–5. One potential source for the classical law is [Tau Ceti's prime-against-integer theorem](https://github.com/TauCetiProject/TauCeti/blob/cd41bffcb343151b3e58c89392e206b11fe78c1c/TauCeti/NumberTheory/NumberField/Cyclotomic/Three/CubicReciprocity.lean). It is not imported here. Connecting that proof requires compatible toolchains, a bridge between the two descriptions of the quadratic algebra, extension to primary composite arguments, and the local calculations above.
+[AtTwo](Level23/AtTwo.lean) checks the last residue calculation by expanding cubes in the basis $(1,\omega)$ modulo 2. The proposition `Level23.Transfer` compares the two cube tests. [Primary](Level23/Primary.lean) constructs the integral coordinates after removing the 2-part and the exact power of $s$, and rotates them to a primary associate. [Primitive](Level23/Primitive.lean) verifies the coprimalities and the congruence modulo its norm. [Jacobi](Level23/Jacobi.lean) derives `Transfer` and hence the all-prime identity **conditional on** `Level23.Eisenstein.Laws`. This interface still needs an implementation, including the reciprocity consequence called `period` and the local cube criteria. See [the field-by-field account](Jacobi.md).
+
+One potential source for the classical law is [Tau Ceti's prime-against-integer theorem](https://github.com/TauCetiProject/TauCeti/blob/cd41bffcb343151b3e58c89392e206b11fe78c1c/TauCeti/NumberTheory/NumberField/Cyclotomic/Three/CubicReciprocity.lean). It is not imported here. Connecting that proof requires compatible toolchains, a bridge between the two descriptions of the quadratic algebra, extension to primary composite arguments, and the local calculations above.
 
 ## Independent finite check
 

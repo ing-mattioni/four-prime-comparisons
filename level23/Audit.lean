@@ -37,3 +37,14 @@ import Level23
 #print axioms Level23.cubeAtTwo_iff
 #print axioms Level23.residueTwo_iff
 #print axioms Level23.via_transfer
+#print axioms Level23.Eisenstein.data_exists
+#print axioms Level23.Eisenstein.coprime_p
+#print axioms Level23.Eisenstein.Data.at_two_y
+#print axioms Level23.Eisenstein.Data.congruence
+#print axioms Level23.Eisenstein.Data.coprime_denoms
+#print axioms Level23.Eisenstein.three_dvd_X
+#print axioms Level23.Eisenstein.Data.cancel_phase
+#print axioms Level23.Eisenstein.Data.transport
+#print axioms Level23.Eisenstein.Data.test
+#print axioms Level23.Eisenstein.transfer_of_laws
+#print axioms Level23.Eisenstein.comparison_of_laws
