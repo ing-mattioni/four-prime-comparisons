@@ -1,6 +1,8 @@
 # The cubic and the eta product at level 23
 
-**Lean 4.33.1 · 29 December 2026** · [Proof entry point](Level23.lean) · [Axiom checks](Audit.lean) · [Related paper](../J0-23-image.pdf)
+**Lean 4.33.1 · 29 December 2026** · [Proof entry point](Level23.lean) · [Axiom checks](Audit.lean) · [Related image paper](https://github.com/ing-mattioni/four-prime-comparisons/blob/77a5920a4b5be12e6ccb83ab0bcd9d2f43a5bcd8/J0-23-image.pdf)
+
+[Read the dedicated preprint](paper/Cubic-level-23.pdf) · [Paper source and reproduction guide](paper/) · [Finite check through one million](paper/checks.txt)
 
 Let $r_1(n)$ and $r_2(n)$ count all integral representations of $n$ by
 $x^2+xy+6y^2$ and $2x^2+xy+3y^2$, respectively. Let $a_n$ be the coefficient

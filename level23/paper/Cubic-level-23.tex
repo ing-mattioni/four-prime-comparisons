@@ -1,0 +1,354 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=25mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[breaklinks,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{16344A}
+\definecolor{sea}{HTML}{006964}
+\definecolor{note}{HTML}{475F6E}
+\definecolor{wash}{HTML}{ECF5F3}
+\hypersetup{linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdftitle={Counting roots of x cubed minus x minus 1 with a weight-one eta product in Lean},
+ pdfauthor={Claudio Mattioni project with OpenAI Codex},
+ pdfsubject={Formal verification of the level-23 cubic example},
+ pdfkeywords={Lean 4, modular forms, cubic reciprocity, Jacobi sums, Dedekind eta}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{note}Number theory \enspace / \enspace Formal verification}
+\fancyhead[R]{\small\sffamily\color{sea}The level-23 cubic}
+\fancyfoot[L]{\small\sffamily\color{note}Mattioni project \enspace / \enspace 29 December 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\repo}{https://github.com/ing-mattioni/four-prime-comparisons}
+\newcommand{\rev}{77a5920a4b5be12e6ccb83ab0bcd9d2f43a5bcd8}
+\newcommand{\src}[2]{\href{\repo/blob/\rev/level23/Level23/#1.lean}{\texttt{#2}}}
+\newcommand{\srcfile}[1]{\src{#1}{#1}}
+\newcommand{\heading}[2]{\clearpage\pdfbookmark[1]{#2}{s#1}%
+\noindent{\Large\bfseries\sffamily\color{sea}#1\quad\color{ink}#2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\addvspace{7pt}\noindent{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\point}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{8pt}%
+\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par\medskip}
+\newcommand{\files}[1]{\par\vfill\noindent{\color{sea}\rule{\linewidth}{0.35pt}}\par
+\noindent{\small\sffamily\color{note}Lean sources\quad #1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\HH}{\mathfrak H}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\oo}{\omega}
+\newcommand{\barJ}{\overline{J}}
+\newcommand{\eis}{\mathcal E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\crit}{\mathcal C}
+\setlength{\parskip}{3.5pt plus 1pt}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\renewcommand{\arraystretch}{1.14}
+\linespread{1.09}
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[1]{1 The prime comparison}{s1}
+\noindent{\sffamily\small\bfseries\color{sea}FORMAL NUMBER THEORY\hfill PREPRINT\quad 29 DECEMBER 2026\par}
+\vspace{6mm}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{25}{29}\selectfont
+Counting roots of $\boldsymbol{x^3-x-1}$ with a\\[2pt]
+weight-one eta product in Lean\par}
+\vspace{3mm}
+\noindent{\sffamily Claudio Mattioni, project direction\quad$\cdot$\quad OpenAI Codex, proofs and text\par}
+\noindent{\color{sea}\rule{\linewidth}{0.8pt}}
+\par\noindent\textbf{Abstract.}
+We give a Lean 4 proof of a classical identity relating a cubic over finite fields to a modular form of level 23. The proof compares squares of modular forms, recovers the sign in a formal power series ring, and distinguishes two binary quadratic forms by a cube test. A periodicity theorem for an explicit cubic symbol reduces the test to a calculation in the field of four elements. We prove that periodicity by descent and a quotient of Gauss sums. The same development compares the local denominator polynomials, with a separate linear factor at 23.
+
+\sub{1\quad The prime comparison}
+For $z\in\HH$, put $q=e^{2\pi i z}$ and write
+\[
+ F(z)=\eta(z)\eta(23z)=q\prod_{j\ge1}(1-q^j)(1-q^{23j})
+       =\sum_{n\ge0}a_nq^n .
+\]
+Let $N_p$ count the \emph{distinct} roots of $f(t)=t^3-t-1$ in $\F_p$, and let $\chi_{23}$ be the quadratic character modulo 23, extended by zero.
+
+\point{\textbf{Theorem 1.} For every rational prime $p$, we have
+\[
+ \boxed{a_p=N_p-1}\qquad\text{and}\qquad
+ 1-a_pT+\chi_{23}(p)T^2=P_p(T).
+\]
+Here $P_p$ is the polynomial defined by the splitting cases below.}
+\begin{center}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Factor degrees of $f\bmod p$ & Example $p$ & $N_p$ & $a_p$ & $\chi_{23}(p)$ & $P_p(T)$\\
+\midrule
+$1+1+1$ & 59 & 3 & 2 & 1 & $(1-T)^2$\\
+$1+2$ & 5 & 1 & 0 & $-1$ & $1-T^2$\\
+$3$ & 13 & 0 & $-1$ & 1 & $1+T+T^2$\\
+Two linear factors, one repeated & 23 & 2 & 1 & 0 & $1-T$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Serre gives this identity and a class field explanation \cite[\S5.3 and Note 5.3]{Serre}. Our contribution is a machine-checked proof using explicit coordinates. The arithmetic polynomial is defined from root counts with a separate branch at 23. Section 8 specifies exactly what the formalization establishes.
+\files{\src{AllPrimes}{Level23.all\_primes}\quad
+\src{Euler}{Level23.eta\_series}\quad \src{Euler}{Level23.euler\_eq}}
+
+\heading{2}{Identifying the analytic coefficients}
+Consider the two positive definite forms
+\[
+ Q_1(x,y)=x^2+xy+6y^2,\qquad Q_2(x,y)=2x^2+xy+3y^2.
+\]
+Write $r_i(n)$ for the number of ordered integral pairs of value $n$ and $\Theta_i(z)=\sum_{x,y\in\Z}q^{Q_i(x,y)}$. We count both signs. The van der Blij identity, discussed by Zagier \cite[\S4.3]{Zagier}, gives our first target.
+\point{\textbf{Proposition 2.} The function $B=(\Theta_1-\Theta_2)/2$ satisfies $B=F$ on $\HH$. For every $n\ge0$ we have $2a_n=r_1(n)-r_2(n)$.}
+\sub{Why the difference is cuspidal}
+The two Gram matrices have determinant 23. Use the translates by $r(1,-2)/23$ and $r(14,-10)/23$, respectively, for $r\in\Z/23\Z$. The values of the two generating vectors under their forms are $1/23$ and $24/23$. Thus the finite quadratic forms agree. With $\ee_{23}(u)=\exp(2\pi i u/23)$, the weight-one transformations of both vectors of theta series have matrices
+\[
+ \rho(T)_{rt}=\mathbf1_{r=t}\,\ee_{23}(r^2),\qquad
+ \rho(S)_{rt}=\frac{\ee_{23}(-2rt)}{i\sqrt{23}} .
+\]
+The implementation obtains these transformations from one-dimensional theta functions. The constant term vectors both equal the unit vector at $0$. After any modular substitution their difference still has zero constant term. On $\Gamma_0(23)$ the zeroth row acts by $\chi_{23}(a)$ for upper-left entry $a$, equivalently by $\chi_{23}(d)$ since $ad\equiv1\bmod23$. In particular $B^2$ is a weight-two cusp form with trivial character.
+
+\sub{Two coefficients determine the square}
+Set $H=F^2\in S_2(\Gamma_0(23))$. The eta transformation gives $H|_2 S(z)=-H(z/23)/23$, so $H$ has order two in the local parameter at each cusp. It has no zero on $\HH$. Let $G$ belong to the same space with first two positive Fourier coefficients zero. Then $G^2/H$ is holomorphic at both cusps and vanishes at infinity. Its trace to level one vanishes because $M_2(\SL_2(\Z))=0$. The 23 translates through the other cusp have the same constant term. Their sum forces that term to vanish, whence $G$ has order at least two at zero. Now $G/H$ is a holomorphic weight-zero function on the compact modular curve, zero at infinity. Thus $G=0$. Apply this to $B^2-H$, since both squares start with $q^2$.
+
+\sub{Recovering the sign}
+Let $P_m=q\prod_{j=1}^m(1-q^j)(1-q^{23j})$. The coefficient $e_n=[q^n]P_n$ stabilizes in $P_m$ for $m\ge n$. Convolution gives equality of the two squares in $\C[[q]]$. Both series have linear coefficient $1$, so they coincide. Local uniform convergence on $|q|<1$ gives the limiting $n$th derivative at zero as $n!e_n$. Taylor expansion now identifies the series with $F$ and $e_n$ with $a_n$.
+\files{\srcfile{Theta}\enspace \srcfile{Products}\enspace \srcfile{Series}\enspace \srcfile{Eta}\enspace \srcfile{Comparison}\enspace \srcfile{Identity}\enspace \srcfile{Trace}}
+
+\heading{3}{Where the ambiguity occurs}
+The discriminant of $f$ is $-23$. For odd $p\ne23$, the discriminant separates the case of one root from the two cases of zero and three roots. Only the latter pair requires cubic reciprocity.
+
+\sub{The cubic}
+If $p$ is odd and $x$ is a root, then
+\[
+ f(t)=(t-x)(t^2+xt+x^2-1),\qquad (4-3x^2)(3x^2-1)^2=-23 .
+\]
+Thus a nonzero square discriminant gives two additional roots, and a nonsquare gives none in addition to $x$. To see why a root must exist in the nonsquare case, suppose $f$ is irreducible. Over the degree-three extension all roots exist, and their Vandermonde product $v$ satisfies $v^2=-23$. Taking norms gives $(\Nm(v)/(-23))^2=-23$ in the ground field, a contradiction.
+
+\sub{Finding a form that represents the prime}
+For an odd prime, writing $Q_a(x,y)=p$ for $a=1,2$ gives
+\begin{equation}
+ (2ax+y)^2+23y^2=4ap. \label{eq:forms}
+\end{equation}
+Here $p\nmid y$, since otherwise $p$ divides $x$ too. Consequently $-23$ is a square modulo $p$. Conversely, given such a square, lift a root of $t^2+t+6$ to an integer $t$ and form
+\[
+ [A,B,C]=[p,\,2t+1,\,(t^2+t+6)/p].
+\]
+This form represents $p$. Shear the first variable to put $|B|\le A$, then swap variables if $C<A$. Each swap decreases the positive leading coefficient. At termination $3A^2\le4AC-B^2=23$, leaving $[1,\pm1,6]$ and $[2,\pm1,3]$. A reflection absorbs the sign.
+
+\sub{Counting representations}
+Since $Q_1(2u,v)=2Q_2(u,v)$, consider $Q_1(x,y)=ap$ and $Q_1(u,v)=bp$ with $a,b\in\{1,2\}$. Then
+\[
+ \begin{aligned}
+ (xv-yu)(xv+yu+yv)&=p(av^2-by^2),\\
+ (2xu+xv+yu+12yv)^2+23(xv-yu)^2&=4abp^2 .
+ \end{aligned}
+\]
+Reflect $(u,v)$ to $(-u-v,v)$ if needed so that $p\mid xv-yu$. As $4ab\le16<23$, the determinant vanishes. On a rational line the ratio of two nonzero values is a rational square, excluding $a\ne b$. Equal values allow only the two signs on that line.
+
+For $Q_1=p$ the reflected line is distinct unless $y=0$ or $2x+y=0$, impossible for a prime other than 23. For $Q_2=p$ odd, the two second coordinates are odd. After doubling the first coordinates the reflected determinant is odd, so it cannot vanish. Thus the representation counts $(r_1,r_2)$ are $(4,0)$ or $(0,2)$, giving $a_p=2$ or $-1$. Neither form represents a nonsquare-discriminant prime, so there $a_p=0$.
+
+\sub{Small and ramified primes}
+At 2 and 3 there are no roots and the counts are $(0,2)$. At 23 the roots are 3 and 10, with 10 double. The two representations $\pm(-1,2)$ by $Q_1$ give $a_{23}=1$.
+\files{\srcfile{Inert}\enspace \srcfile{SplitRoots}\enspace \srcfile{Reduction}\enspace \srcfile{Rays}\enspace \srcfile{Counts}\enspace \srcfile{Trace}\enspace \srcfile{Examples}}
+
+\heading{4}{A cube test in a quadratic algebra}
+Suppose $p>3$, $p\ne23$ and $Q_a(x,y)=p$. By \eqref{eq:forms}, write $X=2ax+y$, $Y=y$ and $d=X/Y$ in $\F_p$, so $d^2=-23$. In the algebra $R_p=\F_p[s]/(s^2+3)$ put
+\[
+ B_0=X-3sY,\qquad A_0=-4Y^2 B_0 .
+\]
+\point{\textbf{Lemma 3.} The cubic $f$ has a root in $\F_p$ if and only if $A_0$ is a cube in $R_p$. The assertion includes the case $R_p\simeq\F_p\times\F_p$.}
+\noindent\emph{Proof.}
+Multiplying $A_0$ by $(s/Y)^3$ gives $108+12ds$. If $x_0$ is a root, let $w=d/(3x_0^2-1)$. The identity in Section 3 gives $w^2=4-3x_0^2$. Expanding now yields $(3x_0+sw)^3=108+12ds$.
+
+Conversely, suppose $(u+vs)^3=108+12ds$. Its norm satisfies $n^3=12^3$ for $n=u^2+3v^2$. If $n=12$, the scalar equation $u^3-9uv^2=108$ gives $f(u/3)=0$. Otherwise $n^2+12n+144=0$. Then $r=(n+6)/6$ satisfies $r^2=-3$. Evaluating at $s=r$ gives $z_0=u+rv$ with
+\[
+ z_0^3=108+12rd,\qquad z_0^6-216z_0^3+1728=0.
+\]
+In particular $z_0\ne0$. The left side of the second equation is $(6z_0)^3f((z_0^2+12)/(6z_0))$, giving the required root.\hfill$\square$
+
+\sub{Choosing integral coordinates}
+For $Q_1$, $y$ is even by parity, so divide both $X,Y$ by two. For $Q_2$, keep the two odd coordinates. Put $h=1$ in the first case and $h=2$ in the second. We now have $X^2+23Y^2=h^3p$, and common scaling changes $A_0$ by a cube. The coordinates are coprime since $p$ occurs just once and, when $h=2$, both coordinates are odd.
+
+We also need $3\nmid Y$. When $3\mid Y$, multiply $X+Y\sqrt{-23}$ by
+$(3+2\sqrt{-23})^3=-801-130\sqrt{-23}$. This gives
+\[
+ X'=-801X+2990Y,\qquad Y'=-130X-801Y.
+\]
+The parities persist and $3\nmid Y'$ since $3\nmid X$. For $p\ne101$, the identity
+$Y'(-130X+801Y)=130^2h^3p-101^3Y^2$ gives $101\nmid Y'$. The new norm is $(101h)^3p$, so the coordinates remain coprime. Modulo $p$, the ratio is unchanged since $X'Y-XY'=130h^3p$. The new $Y'$ is nonzero modulo $p$ since the new coordinates are coprime. Thus the new $A_0$ differs from the original by the cube of the scaling factor $Y'/Y$.
+
+Write $m=101$ if we made this change and $m=1$ otherwise. Denote the resulting coordinates again by $X,Y$. For $p\ne101$ we obtain
+\begin{equation}
+ X^2+23Y^2=(hm)^3p,\qquad (X,Y)=1,\qquad 3\nmid Y . \label{eq:norm}
+\end{equation}
+For the exceptional prime $101$, one checks $Q_1(1,4)=101$ and $f(20)=79\cdot101$, which settles that prime.
+\files{\srcfile{Cardano}\enspace \srcfile{CubeTest}\enspace \srcfile{Reciprocity}\enspace \srcfile{Normalize}\enspace \srcfile{ReductionLaw}}
+
+\heading{5}{A cubic symbol with rational denominator}
+Use the integral basis of the Eisenstein integers
+\[
+ \eis=\Z[\oo],\quad \oo^2+\oo+1=0,\quad s=1+2\oo,\quad
+ \Nm(a+b\oo)=a^2-ab+b^2 .
+\]
+Then $s^2=-3$. For odd $p$, reduction identifies $\eis/(p)$ with $R_p$. At 2 we retain the basis $(1,\oo)$, since $s$ reduces to 1.
+
+\sub{Definition}
+Let $\ell\ne3$ be prime, let $\alpha=a+b\oo$ be a unit modulo $\ell$, and choose a primitive cube root $w$ in $\overline{\F}_\ell$. Put $x=a+bw$, $y=a+bw^2$. If $\ell\equiv1\bmod3$, Frobenius fixes both entries. Otherwise it exchanges them. Set $\epsilon_\ell=1$ in the first case and $-1$ in the second, and $D_\ell=\ell-\epsilon_\ell$. Then $(x/y)^{D_\ell}=1$. Define $j_\ell(\alpha)\in\Z/3\Z$ by
+\begin{equation}
+ (w^\ell)^{j_\ell(\alpha)}=(x/y)^{D_\ell/3}. \label{eq:symbol}
+\end{equation}
+Replacing $w$ by $w^2$ inverts both sides. The choice of $w^\ell$ fixes the sign at inert primes. For a nonzero integer $n$ coprime to $3\Nm(\alpha)$, add the exponents with multiplicity over the prime factors of $|n|$. We write the result as $j_n(\alpha)$. In Lean each bad prime factor contributes zero to the total definition. The arguments below stay within the indicated coprimality conditions.
+
+\point{\textbf{Lemma 4.} Let $p>3$ and $\alpha$ be a unit in $R_p$ whose norm is a cube in $\F_p$. Then $\alpha$ is a cube in $R_p$ if and only if $j_p(\alpha)=0$.}
+
+\noindent\emph{Proof.}
+If $\alpha$ is a cube, the ratio of the two evaluations of its cube root has $D_p$th power 1, giving the assertion. Conversely, let $c^3=xy$ with $c\in\F_p$ and choose $r^3=x/y$ in the algebraic closure. Triviality of the symbol gives $r^{D_p}=1$. The pair
+\[
+ \left(\frac{x}{cr},\frac{yr}{c}\right)
+\]
+cubes coordinatewise to $(x,y)$. Since $r^p=r^{\epsilon_p}$, it has the same Frobenius symmetry. If its entries are $u,v$ and $s_0=1+2w$, the two coordinates $(u+v)/2$ and $(u-v)/(2s_0)$ are fixed by Frobenius. They give a cube root in $R_p$.\hfill$\square$
+
+\sub{Elementary laws}
+Multiplication in either argument adds exponents. A rational factor coprime to the denominator contributes zero, as does $s$, whose evaluation ratio is $-1$. Substituting $\oo$ in \eqref{eq:symbol} gives
+\[
+ j_n(\oo)=\phi(n):=\frac{n^2-1}{3}\pmod3.
+\]
+Indeed the prime formula extends to products since $(u^2-1)(v^2-1)$ is divisible by 9 for $3\nmid uv$. Finally, the nonzero cubes of $\F_4$ consist of 1 alone. Thus for odd norm, $j_2(a+b\oo)=0$ exactly when $b$ is even.
+\files{\srcfile{Local}\enspace \srcfile{PrimeSymbol}\enspace \srcfile{PrimeLaws}\enspace \srcfile{RationalSymbol}\enspace \srcfile{AtTwo}}
+
+\heading{6}{Periodicity from a quotient of Gauss sums}
+Call $\alpha=a+b\oo$ \emph{primary} here if $3\mid b$ and $3\nmid a$. The choice permits both signs. The next assertion is the only reciprocity law required by the proof.
+\point{\textbf{Proposition 5.} Suppose $\alpha$ is primary, $(nm,3\Nm(\alpha))=1$ and $n\equiv m\bmod\Nm(\alpha)$. Then $j_n(\alpha)=j_m(\alpha)$.}
+
+\sub{Descent to prime norm}
+Choose a prime $q_0\mid\Nm(\alpha)$, necessarily different from 3. If $q_0\mid b$, it divides $a$ too. Removing this rational factor leaves the exponent unchanged. Otherwise $-a/b$ satisfies $t^2+t+1=0\bmod q_0$. An integral lift gives the form $[q_0,2t+1,(t^2+t+1)/q_0]$ of discriminant $-3$. The reduction of Section 3 now gives $[1,\pm1,1]$, hence an element $\pi=u+v\oo$ of norm $q_0$. Rotating by a power of $\oo$ makes it primary. Indeed, the six units of $\eis$ map bijectively to the six units modulo 3. Multiplication by a suitable power of $\oo$ thus leaves residue $\pm1$.
+
+The identity
+\[
+ (bu-av)(b(u-v)+av)=b^2\Nm(\pi)-v^2\Nm(\alpha)
+\]
+allows us to conjugate $\pi$ if necessary so that $q_0\mid bu-av$. This is the second coordinate of $\alpha\bar\pi$. Its norm is divisible by $q_0$, so its first coordinate also vanishes modulo $q_0$. Thus $\alpha/\pi$ is integral and primary. Its norm is strictly smaller. Each factor norm divides $\Nm(\alpha)$, allowing induction by multiplicativity. A primary element of norm one is $\pm1$. The same division shows that primary elements of the same prime norm agree up to sign and conjugation, which respectively preserve and negate $j_n$.
+
+\sub{A distinguished numerator}
+For prime norm $q_0$ we have $q_0\equiv1\bmod3$. Take a character $\chi$ of order three on $\F_{q_0}^{\times}$, valued in $\eis$ and extended by zero. Its Jacobi sum $J=\sum_t\chi(t)\chi(1-t)$ has $J\barJ=q_0$ by the Jacobi sum norm identity. It is primary. Indeed, modulo 3 we have $(\oo-1)^2=0$. Expanding each nonzero summand $\oo^k$ as $1+k(\oo-1)$ gives $J\equiv q_0-2\equiv-1$, since $\prod_{t\ne0,1}t(1-t)=1$ makes the sum of exponents zero modulo 3.
+
+\sub{Reading the exponent}
+Reduce $\oo$ to $w$ in characteristic $\ell\ne3,q_0$. Write $G,H$ for the Gauss sums of $\chi,\chi^2$ with the same primitive additive character, and $R=G/H$. The Gauss sum product identity gives $J=G^2/H$, $\barJ=H^2/G$, so $R^3=J/\barJ$ \cite{Adhikari}. Frobenius followed by the substitution $t\mapsto\ell t$ gives
+\[
+ \chi(\ell)^\ell G^\ell=G(\chi^\ell),\qquad
+ R^\ell=\chi(\ell)^\ell R^{\epsilon_\ell},\qquad
+ (J/\barJ)^{D_\ell/3}=\chi(\ell)^\ell .
+\]
+By \eqref{eq:symbol}, $\oo^{j_\ell(J)}=\chi(\ell)$ already in $\eis$, since reduction distinguishes the three roots of unity. Multiplicativity and $\chi(-1)=1$ give $\oo^{j_n(J)}=\chi(n)$, which depends only on $n\bmod q_0$. Descent proves the proposition.\hfill$\square$
+\files{\srcfile{PrimeReduction}\enspace \srcfile{Composite}\enspace \srcfile{Gauss}\enspace \srcfile{JacobiSum}\enspace \srcfile{PrimeReciprocity}\enspace \srcfile{AllPrimes}}
+
+\heading{7}{The last comparison takes place modulo two}
+Return to \eqref{eq:norm}, with $h=1$ for $Q_1$ and $h=2$ for $Q_2$. Write $B_0=X-3sY$ and $A_0=-4Y^2B_0$ using the normalized coordinates. The two norms satisfy
+\[
+ \Nm(B_0)=(hm)^3p+4Y^2,\qquad
+ \Nm(A_0)\equiv(4Y^2)^3\pmod p.
+\]
+Since $p\nmid 2Y$, Lemmas 3 and 4 say that a root exists precisely when $j_p(A_0)=0$. The rational scaling law gives $j_p(A_0)=j_p(B_0)$. It is important to apply the norm-cube test to $A_0$ before removing the rational factor.
+
+\sub{Removing the exceptional factors}
+Since $3\nmid Y$ and the right side of \eqref{eq:norm} is nonzero modulo 3, we have $3\mid X$. In the $s$-adic valuation, the two terms $X$ and $3sY$ have distinct valuations, respectively even and 3. Thus $s$ occurs in $B_0$ to exponent $d_0=2$ if $3\parallel X$ and 3 if $9\mid X$. Also $B_0=(X-3Y)-6Y\oo$ has exact factor $h$ at 2 by parity. Write
+\[
+ \delta=B_0/(h s^{d_0})=\oo^u\gamma,\qquad
+ u\in\{0,1,2\},\qquad \gamma\equiv\pm1\bmod3 .
+\]
+The rotation works as in Section 6 because $\delta$ is prime to $s$. The norm of $\gamma$ is odd. It is coprime to $Y$ by primitivity, to $p$ by the norm formula, and to $m$ because the transformation in Section 4 ensures $101\nmid Y$ when $m=101$.
+
+\sub{Transferring the symbol}
+The difference of $(2Y)^2$ and $(-hm)^3p$ is $\Nm(B_0)$, divisible by $\Nm(\gamma)$. Applying Proposition 5 and dropping the cube gives
+\[
+ 2j_{2Y}(\gamma)=j_p(\gamma).
+\]
+We have $j_Y(\delta)=0$ because the $\oo$-coordinate of $B_0/h$ is a multiple of $Y$, and removing powers of $s$ preserves the exponent. The rotation therefore gives
+\begin{equation}
+ j_p(B_0)=2j_2(\delta)+u\bigl(\phi(p)-2\phi(2Y)\bigr). \label{eq:transfer}
+\end{equation}
+Squaring \eqref{eq:norm} modulo 9 gives $p^2\equiv7Y^4$ since $3\mid X$ and $(hm)^6\equiv1$. For $Y^2\equiv1,4,7\bmod9$ we have $7Y^4+1-8Y^2\equiv0\bmod9$. This cancels the last term of \eqref{eq:transfer}.
+
+\point{\textbf{Conclusion.} Modulo 2, $s=1$, so $\delta\equiv B_0/h$. For $h=1$ this is 1. For $h=2$ its $\oo$-coordinate $-3Y$ is odd. Consequently $j_2(\delta)=0$ exactly for $Q_1$.}
+By Section 3, $Q_1$ gives three roots and $Q_2$ gives none. This proves $a_p=N_p-1$. Quadratic reciprocity gives $\chi_{23}(p)=\left(\frac{-23}{p}\right)$ for odd $p\ne23$. At 2 the character is 1 and at 23 it is 0. Substitution proves the polynomial identity of Theorem 1.\hfill$\square$
+\files{\srcfile{Primary}\enspace \srcfile{Primitive}\enspace \srcfile{Correction}\enspace \srcfile{Jacobi}\enspace \srcfile{AllPrimes}\enspace \srcfile{Euler}}
+
+\heading{8}{What a reader can verify}
+\sub{Two examples}
+The primes 13 and 59 both have square discriminant. For $13=Q_2(2,1)$, the normalized pair is $(9,1)$, with $h=2$ and $d_0=3$. Thus $\delta=(9-3s)/(2s^3)=-\oo^2$. Its residue in $\F_4$ is $\oo^2$, which is a noncube, so $f$ has no root modulo 13. For $59=Q_1(5,2)$ the pair is $(6,1)$, with $h=1$ and $d_0=2$. This gives $\delta=(6-3s)/s^2=-1+2\oo$, of residue 1. The roots are $4,13,42$ modulo 59. The corresponding coefficients are $-1$ and $2$.
+
+\sub{Reading the Lean statements}
+The links below point to the exact proof revision. In the namespace \texttt{Level23}, \texttt{e n} is the integer coefficient of a finite product and \texttt{rootCount p} is the cardinality of a filtered finite set in \texttt{ZMod p}. The cast to the integers precedes subtraction, so the no-root case gives $-1$.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Declaration & Content\\
+\midrule
+\src{Identity}{theta\_eta} & Equality as functions evaluated on the upper half-plane\\
+\src{Euler}{eta\_series} & Convergent series with coefficients \texttt{e n}\\
+\src{Trace}{integral\_coeff} & $2a_n=r_1(n)-r_2(n)$\\
+\src{AllPrimes}{Eisenstein.periodicity} & Proposition 5, including composite norms\\
+\src{AllPrimes}{all\_primes} & The prime coefficient equality assuming only primality\\
+\src{Euler}{splitting} & The principal-form criterion at split primes\\
+\src{Euler}{euler\_eq} & The polynomial equality in $\Z[T]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Scope}
+For $p\ne23$, the cycle lengths of a permutation of the three roots suggest the denominator $\prod_i(1-T^{d_i})/(1-T)$, with $d_i$ the lengths. The Lean definition uses the resulting three polynomials directly. Its branch at 23 specifies $1-T$. The proof compares these definitions to the eta coefficient and character. Constructing Frobenius or inertia actions, proving the weight-one Hecke eigenrelations, and identifying global Artin and automorphic $L$-series are outside the formalized statements. The additional Hecke calculations in the repository concern weight two.
+
+\sub{Reproduction}
+At the \href{\repo/tree/\rev/level23}{pinned revision}, use Lean 4.33.1 with the committed Lake manifest. Run the following in \texttt{level23} after installing the indicated toolchain.
+\begin{quote}\ttfamily\small
+lake exe cache get\\
+lake build\\
+lake env lean Audit.lean
+\end{quote}
+All 76 declarations in the \href{\repo/blob/\rev/level23/Audit.lean}{audit} reported only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The \href{\repo/blob/\rev/level23/audit.txt}{recorded output} checks dependencies of the formal statements. Evaluating whether those statements capture the intended mathematics remains a separate task for the reader.
+\files{\href{\repo/tree/\rev/level23}{Proof revision 77a5920}\enspace
+\href{\repo/blob/\rev/level23/Level23.lean}{Root module}\enspace
+\href{\repo/blob/\rev/level23/lake-manifest.json}{Dependency manifest}}
+
+\heading{9}{Checks, prior work and credits}
+\sub{Finite cross-check}
+The accompanying \texttt{check\_primes.py} obtains the coefficients by convolving the two sparse series given by Euler's pentagonal number theorem. It counts roots by computing
+\[
+ N_p=\deg\gcd(t^3-t-1,\,t^p-t)\quad\text{in }\F_p[t].
+\]
+The roots of $t^p-t$ are precisely the field elements and each has multiplicity one. Repeated squaring modulo $f$ keeps the degrees small. For $p\le1000$ the script also enumerates the roots directly. This checks both sides without using the forms or the cubic symbol. The results through $10^6$ were as follows.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Distinct roots & 0 & 1 & 2 & 3 & Total\\
+\midrule
+Primes & 26,155 & 39,310 & 1 & 13,032 & 78,498\\
+\bottomrule
+\end{tabular}
+\end{center}
+The coefficient and the polynomial matched in every case. The finite computation plays no role in the Lean proof.
+
+\sub{Context}
+The identity is classical \cite{Serre,Zagier}. For a broader approach using cubic Jacobi symbols and binary forms, see Sun \cite{Sun}. The Gauss sum method in Section 6 belongs to the classical theory of reciprocity \cite{Adhikari}. The \href{https://github.com/TauCetiProject/TauCeti/blob/cd41bffcb343151b3e58c89392e206b11fe78c1c/TauCeti/NumberTheory/NumberField/Cyclotomic/Three/CubicReciprocity.lean}{Tau Ceti project} also develops cubic reciprocity in Lean, including a primary prime against an integer. Our development proves the periodicity used here directly and has no Tau Ceti dependency. We make no priority claim for the formalization.
+
+\sub{Provenance}
+The project adapts three Apache-2.0 contributions from \href{https://github.com/lefttosolve2/open-math-agents/tree/a74eded11052131fba9681aeb9f07fbc0541e908}{Left to Solve}. For \srcfile{Theta}, the statement, reduction and proof are credited respectively to \texttt{@romechenko}, \texttt{@Pirat91} and \texttt{@chenyangsu}. The \srcfile{Eta} source is due to \texttt{@evnsnclr}. The separate \srcfile{Cubic} module credits \texttt{@Kay0k1} and \texttt{@xor2k}. The source headers and \href{\repo/blob/\rev/level23/NOTICE}{notices} record the adaptations.
+
+\sub{Contributions and review}
+After reading Baez \cite{Baez}, Claudio Mattioni proposed formalizing the Euler factors of this cubic and pursuing the full prime comparison in Lean. He directed the project. OpenAI Codex adapted the credited sources and developed the additional arguments, proofs, software, checks and manuscript. Independent human review is pending.
+
+\begingroup\small
+\renewcommand{\refname}{\normalsize\sffamily\color{ink}References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{Adhikari} S.~D. Adhikari, \href{https://www.bprim.org/sites/default/files/recipro1.pdf}{The early reciprocity laws: from Gauss to Eisenstein}, in \emph{Cyclotomic Fields and Related Topics}, Bhaskaracharya Pratishthana, 2000, 55--74, \S3.
+\bibitem{Baez} J.~C. Baez, \href{https://johncarlosbaez.wordpress.com/2026/12/25/post-millennium-problem-1/}{Post-Millennium Problem 1}, \emph{Azimuth}, 25 December 2026.
+\bibitem{Serre} J.-P. Serre, \href{https://doi.org/10.1090/S0273-0979-03-00992-3}{On a theorem of Jordan}, \emph{Bull. Amer. Math. Soc.} \textbf{40} (2003), 429--440. See pp.~434 and 437--438.
+\bibitem{Sun} Z.-H. Sun, \href{https://doi.org/10.4064/aa250326-1-10}{Cubic congruences and binary quadratic forms}, \emph{Acta Arith.} \textbf{222} (2026), 157--190. See also \href{https://arxiv.org/abs/2503.12861}{arXiv:2503.12861}, \S\S2--4.
+\bibitem{Zagier} D. Zagier, \href{https://doi.org/10.1007/978-3-540-74119-0_1}{Elliptic modular forms and their applications}, in \emph{The 1-2-3 of Modular Forms}, Springer, 2008, 1--103, Proposition 14 and equations (47)--(48).
+\end{thebibliography}
+\endgroup
+\end{document}

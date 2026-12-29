@@ -6,11 +6,13 @@ How often can distinct automorphic forms have the same trace at a prime? How man
 
 These are research drafts. Independent mathematical review is pending and priority is unconfirmed. Claudio Mattioni proposed the original cubic comparison and directed the project. OpenAI Codex developed the mathematical arguments, exposition, programs, checks and Lean companions.
 
-## Level 23 in Lean
+## Counting roots of x³ − x − 1 with a weight-one eta product in Lean
+
+**v1.5.0** · [Dedicated preprint](level23/paper/Cubic-level-23.pdf) · [LaTeX](level23/paper/Cubic-level-23.tex) · [Reproduction guide and checks](level23/paper/) · [Standalone archive](level23/Cubic-level-23-v1.5.0.zip)
 
 [All-prime proof](level23/Level23/AllPrimes.lean) · [Euler polynomials](level23/Level23/Euler.lean) · [Proof guide and audit](level23/) · [Standalone Left to Solve Wiki contributions](left-to-solve/)
 
-For every prime $p$, Lean proves that the coefficient of $q^p$ in $\eta(z)\eta(23z)$ equals the number of distinct roots of $X^3-X-1$ modulo $p$ minus one. The local Euler polynomials agree by splitting type, including the linear factor at 23. The proof includes the required cubic reciprocity argument. The development also verifies the theta–eta identity, the Hecke action and five coefficient rows in the image paper.
+For every prime $p$, Lean proves that the coefficient of $q^p$ in $\eta(z)\eta(23z)$ equals the number of distinct roots of $X^3-X-1$ modulo $p$ minus one. The local Euler polynomials agree by splitting type, including the linear factor at 23. The paper follows the proof of this classical identity through the cubic reciprocity argument and works out the contrasting cases of 13 and 59. A separate [finite check](level23/paper/checks.txt) covers all 78,498 primes through one million. The development also verifies the theta–eta identity, the Hecke action and five coefficient rows in the image paper.
 
 ## Testing a symmetric power with a single Euler coefficient
 
@@ -20,7 +22,7 @@ We classify the degrees where the quadratic Euler coefficient alone forces equal
 
 ## Isolated symmetric power lifts in a fourth-power fibre
 
-**New in v1.4.0** · [Paper](isolated/Isolated-symmetric-powers.pdf) · [Local theorem](isolated/lean/notes/Sharp-local-comparison.pdf) · [Lean guide](isolated/lean/Isolated-powers-guide-v0.2.0.pdf) · [Lean 4 proofs](isolated/lean/) · [LaTeX](isolated/isolated.tex) · [Reproduction guide](isolated/) · [Standalone archive](isolated/Isolated-symmetric-powers-v1.4.0.zip)
+**v1.4.0** · [Paper](isolated/Isolated-symmetric-powers.pdf) · [Local theorem](isolated/lean/notes/Sharp-local-comparison.pdf) · [Lean guide](isolated/lean/Isolated-powers-guide-v0.2.0.pdf) · [Lean 4 proofs](isolated/lean/) · [LaTeX](isolated/isolated.tex) · [Reproduction guide](isolated/) · [Standalone archive](isolated/Isolated-symmetric-powers-v1.4.0.zip)
 
 How much local information determines a symmetric power? Theorem 6.3 gives the **exact number of initial nonconstant Euler coefficients** needed for comparison with the prescribed candidate over all aligned local pairs. For degrees m ≥ 5, one coefficient suffices exactly in degrees 5–10 and in the progression m ≡ 5 modulo 12. Every other degree requires two. For instance, degrees 16, 17 and 18 require two, one and two, respectively. Lean verifies the local result, including tempered examples showing why the second coefficient can be necessary.
 
