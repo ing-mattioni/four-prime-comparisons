@@ -48,3 +48,14 @@ import Level23
 #print axioms Level23.Eisenstein.Data.test
 #print axioms Level23.Eisenstein.transfer_of_laws
 #print axioms Level23.Eisenstein.comparison_of_laws
+#print axioms Level23.Eisenstein.Local.descend_ratio
+#print axioms Level23.Eisenstein.Local.criterion
+#print axioms Level23.Eisenstein.Local.euler
+#print axioms Level23.Eisenstein.Local.exponent_exists
+#print axioms Level23.Eisenstein.Local.local_test
+#print axioms Level23.Eisenstein.Local.symbol_two
+#print axioms Level23.Eisenstein.Local.symbol_omega
+#print axioms Level23.Eisenstein.jacobi_product
+#print axioms Level23.Eisenstein.jacobi_omega
+#print axioms Level23.Eisenstein.lawsOfPeriodicity
+#print axioms Level23.Eisenstein.comparison_of_periodicity
