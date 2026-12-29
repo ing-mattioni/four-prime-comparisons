@@ -10,16 +10,16 @@
 \hypersetup{linkcolor=sea,citecolor=sea,urlcolor=sea,
  pdftitle={Counting roots of x cubed minus x minus 1 with a weight-one eta product in Lean},
  pdfauthor={Claudio Mattioni project with OpenAI Codex},
- pdfsubject={Formal verification of the level-23 cubic example},
- pdfkeywords={Lean 4, modular forms, cubic reciprocity, Jacobi sums, Dedekind eta}}
+ pdfsubject={Formal verification of all eta coefficients and the Artin representation at level 23},
+ pdfkeywords={Lean 4, modular forms, cubic reciprocity, Jacobi sums, Dedekind eta, Artin representation, Hecke operators}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{note}Number theory \enspace / \enspace Formal verification}
 \fancyhead[R]{\small\sffamily\color{sea}The level-23 cubic}
-\fancyfoot[L]{\small\sffamily\color{note}Mattioni project \enspace / \enspace 29 December 2026}
+\fancyfoot[L]{\small\sffamily\color{note}Mattioni project \enspace / \enspace v1.6.0 \enspace / \enspace 29 December 2026}
 \fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \newcommand{\repo}{https://github.com/ing-mattioni/four-prime-comparisons}
-\newcommand{\rev}{77a5920a4b5be12e6ccb83ab0bcd9d2f43a5bcd8}
+\newcommand{\rev}{v1.6.0}
 \newcommand{\src}[2]{\href{\repo/blob/\rev/level23/Level23/#1.lean}{\texttt{#2}}}
 \newcommand{\srcfile}[1]{\src{#1}{#1}}
 \newcommand{\heading}[2]{\clearpage\pdfbookmark[1]{#2}{s#1}%
@@ -52,16 +52,18 @@
 \begin{document}
 \thispagestyle{empty}
 \pdfbookmark[1]{1 The prime comparison}{s1}
-\noindent{\sffamily\small\bfseries\color{sea}FORMAL NUMBER THEORY\hfill PREPRINT\quad 29 DECEMBER 2026\par}
+\noindent{\sffamily\small\bfseries\color{sea}FORMAL NUMBER THEORY\hfill PREPRINT\enspace v1.6.0\quad 29 DECEMBER 2026\par}
 \vspace{6mm}
 \noindent{\sffamily\bfseries\color{ink}\fontsize{25}{29}\selectfont
 Counting roots of $\boldsymbol{x^3-x-1}$ with a\\[2pt]
 weight-one eta product in Lean\par}
+\vspace{2mm}
+\noindent{\sffamily\large\color{sea}All Fourier coefficients and the Artin representation at level 23\par}
 \vspace{3mm}
 \noindent{\sffamily Claudio Mattioni, project direction\quad$\cdot$\quad OpenAI Codex, proofs and text\par}
 \noindent{\color{sea}\rule{\linewidth}{0.8pt}}
 \par\noindent\textbf{Abstract.}
-We give a Lean 4 proof of a classical identity relating a cubic over finite fields to a modular form of level 23. The proof compares squares of modular forms, recovers the sign in a formal power series ring, and distinguishes two binary quadratic forms by a cube test. A periodicity theorem for an explicit cubic symbol reduces the test to a calculation in the field of four elements. We prove that periodicity by descent and a quotient of Gauss sums. The same development compares the local denominator polynomials, with a separate linear factor at 23.
+We formalize in Lean 4 the relation between the roots of $x^3-x-1$ modulo primes and every Fourier coefficient of $\eta(z)\eta(23z)$. A cubic reciprocity argument identifies the prime coefficients. A weight-one Hecke relation then gives a product formula for every positive index. We construct the continuous irreducible two-dimensional Artin representation of the cubic and compute its local determinants at every finite prime. At 23 the inertia invariants form a line fixed pointwise by Frobenius, giving the factor $1-T$.
 
 \sub{1\quad The prime comparison}
 For $z\in\HH$, put $q=e^{2\pi i z}$ and write
@@ -89,7 +91,7 @@ Two linear factors, one repeated & 23 & 2 & 1 & 0 & $1-T$\\
 \bottomrule
 \end{tabular}
 \end{center}
-\noindent Serre gives this identity and a class field explanation \cite[\S5.3 and Note 5.3]{Serre}. Our contribution is a machine-checked proof using explicit coordinates. The arithmetic polynomial is defined from root counts with a separate branch at 23. Section 8 specifies exactly what the formalization establishes.
+\noindent Serre gives this identity and a class field explanation \cite[\S5.3 and Note 5.3]{Serre}. Sections 2--7 prove the prime comparison. Sections 8--9 recover all $a_n$ from the table. Sections 10--11 derive the same polynomials from the Galois action on the three roots.
 \files{\src{AllPrimes}{Level23.all\_primes}\quad
 \src{Euler}{Level23.eta\_series}\quad \src{Euler}{Level23.euler\_eq}}
 
@@ -274,12 +276,242 @@ Squaring \eqref{eq:norm} modulo 9 gives $p^2\equiv7Y^4$ since $3\mid X$ and $(hm
 By Section 3, $Q_1$ gives three roots and $Q_2$ gives none. This proves $a_p=N_p-1$. Quadratic reciprocity gives $\chi_{23}(p)=\left(\frac{-23}{p}\right)$ for odd $p\ne23$. At 2 the character is 1 and at 23 it is 0. Substitution proves the polynomial identity of Theorem 1.\hfill$\square$
 \files{\srcfile{Primary}\enspace \srcfile{Primitive}\enspace \srcfile{Correction}\enspace \srcfile{Jacobi}\enspace \srcfile{AllPrimes}\enspace \srcfile{Euler}}
 
-\heading{8}{What a reader can verify}
+\heading{8}{The weight-one Hecke relation}
+The prime comparison alone does not determine $a_{p^2}$. To see what
+links the coefficients at different indices, return to the weight-one
+form $B=F$ of Section 2. Use the convention $a_{n/p}=0$ if $p\nmid n$.
+
+\point{\textbf{Theorem 6.} For every prime $p$ and every $n\ge1$,
+\[
+ a_{pn}+\chi_{23}(p)a_{n/p}=a_pa_n .
+\]
+In particular $a_{23n}=a_n$, even if $23\mid n$.}
+
+\sub{The operator and its character}
+Put
+\[
+ (T_p B)(z)=\frac1p\sum_{b=0}^{p-1}B\!\left(\frac{z+b}{p}\right)
+                    +\chi_{23}(p)B(pz).
+\]
+At $p=23$ this is the usual $U_{23}$ operator. The representatives are
+$A_b=\left(\begin{smallmatrix}1&b\\0&p\end{smallmatrix}\right)$ and,
+only for $p\ne23$, $A_\infty=\left(\begin{smallmatrix}p&0\\0&1\end{smallmatrix}\right)$.
+For a matrix $A$ write $u(A)$ for its upper-left entry. In the slash
+convention used in Lean each term is $\chi_{23}(u(A))\,(B|_1 A)$.
+
+For $\gamma\in\Gamma_0(23)$ the decomposition
+$A\gamma=\delta A'$ with $\delta\in\Gamma_0(23)$ permutes the
+representatives. The upper-left entries multiply modulo 23 because
+the lower-left entries vanish there. Applying the quadratic character
+and using $\chi_{23}(u(\gamma))^2=\chi_{23}(u(\delta))^2=1$ gives
+\[
+ \chi_{23}(u(A))\chi_{23}(u(\delta))
+ =\chi_{23}(u(\gamma))\chi_{23}(u(A')) .
+\]
+Thus $T_p B$ transforms like $B$. Each rational translate is holomorphic
+and vanishes at every cusp. The finite sum has the same properties.
+
+\sub{Why just two coefficients suffice}
+In the average, the sum of the $p$th roots of unity raised to the $m$th
+power is zero unless $p\mid m$, in which case it is $p$. Reindexing
+the convergent series therefore gives
+\[
+ [q^n]T_p B=a_{pn}+\chi_{23}(p)a_{n/p}.
+\]
+In particular $T_pB$ has constant term zero and linear coefficient $a_p$.
+The characters cancel in $B\,(T_pB)$, a weight-two cusp form on
+$\Gamma_0(23)$. Since $B=q+O(q^2)$, its product with $T_pB$ starts
+with $a_pq^2+O(q^3)$. The same holds for $a_pB^2$. The uniqueness
+argument of Section 2 gives $B\,(T_pB)=a_pB^2$.
+
+In terms of the two coefficients used for the comparison, this argument reads
+\[
+  \bigl([q]B(T_pB),[q^2]B(T_pB)\bigr)=(0,a_p)
+  =\bigl([q](a_pB^2),[q^2](a_pB^2)\bigr).
+\]
+The proof cancels $B$ in the integral domain $\C[[q]]$, where its
+linear coefficient is $1$. This gives
+$T_pB=a_pB$ coefficient by coefficient, proving the theorem.\hfill$\square$
+\files{\srcfile{HeckeOne}\enspace \srcfile{HeckeSeries}\enspace
+\src{HeckeIdentity}{heckeProduct\_eq}\enspace \src{HeckeIdentity}{hecke\_integer}}
+
+\heading{9}{All coefficients from prime-field root counts}
+Let $v_p(n)$ be the exponent of $p$ in $n$. Define $L(r,k)$ by the
+following table, with $k$ starting at zero. The sequence in the last
+column shows the first six terms.
+
+\begin{center}
+\begin{tabular}{@{}clll@{}}
+\toprule
+$r=N_p$ & $P_p(T)$ & $L(r,k)$ & $k=0,\ldots,5$\\
+\midrule
+3 & $(1-T)^2$ & $k+1$ & $1,2,3,4,5,6$\\
+2 & $1-T$ & $1$ & $1,1,1,1,1,1$\\
+1 & $1-T^2$ & $\mathbf1_{2\mid k}$ & $1,0,1,0,1,0$\\
+0 & $1+T+T^2$ & $\mathbf1_{3\mid k}-\mathbf1_{3\mid(k-1)}$ & $1,-1,0,1,-1,0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\point{\textbf{Theorem 7.} For every integer $n\ge1$,
+\[
+ \boxed{\displaystyle a_n=\prod_{p\mid n} L(N_p,v_p(n))}.
+\]
+The product is over the distinct prime divisors. The empty product is
+$a_1=1$. At every prime $p$ we have
+$P_p(T)\sum_{k\ge0}a_{p^k}T^k=1$ in $\Z[[T]]$.}
+
+\sub{Prime powers}
+Set $u_k=a_{p^k}$. Theorem 6 gives $u_0=1$, $u_1=a_p$ and
+\[
+ u_{k+2}=a_pu_{k+1}-\chi_{23}(p)u_k \qquad(k\ge0).
+\]
+Equating coefficients proves the formal inverse identity by Theorem 1.
+For $N_p=0$ the inverse is $(1-T)/(1-T^3)$, which explains the signs
+and the zero in each block. In the other three cases geometric series
+or their square give the entries of the table. The Lean proof also
+checks the four closed formulas by induction on the recurrence.
+
+\sub{Coprime factors}
+If $p\nmid m$, Theorem 6 gives $a_{pm}=a_pa_m$.
+The sequence $a_{p^km}$ satisfies the same recurrence as $u_k$ with
+initial terms $a_m,a_pa_m$. Hence $a_{p^km}=u_ka_m$. Removing one
+prime power at a time proves coprime multiplicativity and the displayed
+product. For uniqueness, let $b_n$ be any normalized multiplicative
+sequence with the same formal inverses. Then
+\[
+ \sum_{k\ge0}b_{p^k}T^k=P_p(T)^{-1}=\sum_{k\ge0}a_{p^k}T^k .
+\]
+Thus $b_n=a_n$ first at all prime powers and then at every positive index.\hfill$\square$
+
+\sub{A composite index}
+There are no roots modulo 2, two modulo 23 and three modulo 59.
+Consequently $a_4=0$, $a_8=1$ and
+$a_{8\cdot23\cdot59^2}=1\cdot1\cdot3=3$.
+Counting roots modulo 4 and subtracting one would instead give $-1$.
+With constant term zero, the product formula gives a convergent
+Fourier expansion of $F$ throughout $\HH$ by Proposition 2.
+\files{\srcfile{CoefficientCore}\enspace \srcfile{Multiplicativity}\enspace
+\src{AllPositive}{all\_positive}\enspace \src{AllPositive}{eta\_series\_from\_roots}}
+
+\heading{10}{The Artin representation of the cubic}
+Let $K$ be the splitting field of $f$ over $\Q$ and
+$G=\operatorname{Gal}(K/\Q)$. Label the three roots $\alpha_0,\alpha_1,\alpha_2$.
+The cubic has no rational root and exactly one real root. The action
+of $G$ is transitive and contains a transposition from complex conjugation.
+Hence the labelling identifies $G$ with $S_3$.
+
+\sub{An integral model}
+Permute the coordinates of $\C^3$ by sending $e_i$ to $e_{s(i)}$.
+The plane $V$ of coordinate sum zero has basis $e_0-e_2,e_1-e_2$.
+Write $R$ for the representation of $G$ on this plane. Its columns
+are the first two coordinates of $e_{s(j)}-e_{s(2)}$, for $j=0,1$.
+For example,
+\[
+ R((01))=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+ \qquad R((12))=\begin{pmatrix}1&0\\-1&-1\end{pmatrix}.
+\]
+Neither eigenline of the first matrix is stable under the second.
+This proves irreducibility over $\C$. The six matrices are distinct.
+Removing the constant line from the permutation representation gives
+\[
+ \operatorname{tr}R(s)=\#\operatorname{Fix}(s)-1,\qquad
+ \det R(s)=\operatorname{sgn}(s).
+\]
+Lean verifies these identities directly on the six permutations.
+
+\point{\textbf{Theorem 8.} Choose an embedding $K\hookrightarrow\overline{\Q}$.
+The pullback of $R$ by restriction,
+\[
+ R_{\rm abs}\colon \operatorname{Gal}(\overline{\Q}/\Q)
+ \longrightarrow \operatorname{GL}(V),
+\]
+is continuous and irreducible, with image isomorphic to $S_3$ of order six.}
+
+Indeed, restriction is surjective by normality and extension of embeddings.
+Its kernel contains the open subgroup fixing the embedded finite extension
+pointwise. Thus restriction to the discrete group $G$ is continuous.
+Pullback preserves the image, hence also the invariant subspaces.\hfill$\square$
+
+\sub{From complex roots to residue fields}
+Lean transports the labels on the complex roots back to $K$. Since $f$
+is monic over $\Z$, the roots lie in $\mathcal O_K$ and
+$g\alpha_i=\alpha_{g(i)}$ there. Put
+\[
+ \Delta=(\alpha_0-\alpha_1)(\alpha_1-\alpha_2)(\alpha_2-\alpha_0).
+\]
+Subtracting two cubic equations gives
+$\alpha_i^2+\alpha_i\alpha_j+\alpha_j^2=1$ for $i\ne j$.
+Write $a=\alpha_0$, $b=\alpha_1$ and $\alpha_2=-a-b$. Since
+$a^3-a=1$, multiplying $a^2+ab+b^2=1$ by $a$ gives $ab(a+b)=-1$.
+The discriminant calculation is then the polynomial identity
+\[
+ \Delta^2=4(a^2+ab+b^2)^3-27\bigl(ab(a+b)\bigr)^2=4-27=-23 .
+\]
+This equality in $\mathcal O_K$ controls both the distinctness of the
+reductions away from 23 and the nontrivial inertia at 23.
+\files{\srcfile{Cubic}\enspace \srcfile{IntegralRoots}\enspace
+\srcfile{Standard}\enspace \srcfile{Absolute}\enspace \src{ArtinPlaces}{image\_order}}
+
+\heading{11}{Frobenius on the inertia invariants}
+Fix a prime ideal $Q$ of $\mathcal O_K$ above $p$ and let $I_Q$ be
+its inertia group. Choose an arithmetic Frobenius lift $g\in G$, so that
+$gx\equiv x^p\bmod Q$ for every $x\in\mathcal O_K$.
+Such a prime and lift exist for every $p$, including 23.
+
+\point{\textbf{Theorem 9.} For every $Q$ and $g$ as above,
+\[
+ \boxed{\det(1-T R(g)\mid V^{I_Q})=1-a_pT+\chi_{23}(p)T^2=P_p(T)} .
+\]
+The invariant space has dimension two for $p\ne23$ and one for $p=23$.
+The reciprocal of this determinant is $\sum_{k\ge0}a_{p^k}T^k$.}
+
+\sub{Unramified primes}
+If $p\ne23$, the discriminant calculation shows that
+$\bar\alpha_0,\bar\alpha_1,\bar\alpha_2$ are pairwise distinct in
+$\mathcal O_K/Q$. Inertia fixes all three reductions, hence fixes the
+labels and is trivial. As $\bar\alpha_{g(i)}=\bar\alpha_i^p$, the labels
+fixed by $g$ correspond precisely to the roots in the prime field.
+The trace is therefore $N_p-1=a_p$. The determinant is $-1$ precisely
+when one label is fixed, so the table in Section 1 identifies it with
+$\chi_{23}(p)$. This argument includes 2 and 3.
+
+\sub{The repeated root at 23}
+We have
+\[
+ f(t)\equiv(t-3)(t-10)^2\pmod{23}.
+\]
+Of the three labels, exactly one reduces to 3. Indeed, if $m$ labels
+reduce to 3, the sum of all three reductions is $30-7m\equiv0\bmod23$, forcing $m=1$.
+Inertia and every Frobenius lift fix that label, so they lie in its
+two-element stabilizer.
+
+Since $\Delta^2=-23$, we have $\Delta\in Q$ and
+$23\mathcal O_K\subseteq Q^2$. The ramification index is at least two
+and equals the order of inertia in this Galois extension. Thus inertia
+is the full stabilizer. Order the roots so the first two reduce to 10.
+The transposition interchanges the first two coordinates. Hence
+\[
+ V^{I_Q}=\{(u,u,-2u):u\in\C\},\qquad
+ R(g)|_{V^{I_Q}}=1,\qquad \det(1-TR(g)\mid V^{I_Q})=1-T .
+\]
+The missing quadratic term reflects the loss of one dimension. Theorem 7 gives the reciprocal
+at every prime.\hfill$\square$
+
+\sub{What the determinant records}
+At 13 Frobenius is a three-cycle. It has trace $-1$, as does its square. Yet $a_{13^2}=0$,
+since the coefficient of $T^2$ in $(1+T+T^2)^{-1}$ vanishes.
+The inverse determinant gives the prime-power coefficients.
+\files{\srcfile{Inertia}\enspace \srcfile{FrobCount}\enspace
+\src{ArtinPlaces}{ramified\_line}\enspace \src{Artin}{local\_factor}\enspace
+\src{Artin}{correspondence}}
+
+\heading{12}{Reading the formal statements}
 \sub{Two examples}
 The primes 13 and 59 both have square discriminant. For $13=Q_2(2,1)$, the normalized pair is $(9,1)$, with $h=2$ and $d_0=3$. Thus $\delta=(9-3s)/(2s^3)=-\oo^2$. Its residue in $\F_4$ is $\oo^2$, which is a noncube, so $f$ has no root modulo 13. For $59=Q_1(5,2)$ the pair is $(6,1)$, with $h=1$ and $d_0=2$. This gives $\delta=(6-3s)/s^2=-1+2\oo$, of residue 1. The roots are $4,13,42$ modulo 59. The corresponding coefficients are $-1$ and $2$.
 
 \sub{Reading the Lean statements}
-The links below point to the exact proof revision. In the namespace \texttt{Level23}, \texttt{e n} is the integer coefficient of a finite product and \texttt{rootCount p} is the cardinality of a filtered finite set in \texttt{ZMod p}. The cast to the integers precedes subtraction, so the no-root case gives $-1$.
+The links point to the sources in release v1.6.0. In the namespace \texttt{Level23}, \texttt{e n} is the integer coefficient of a finite product and \texttt{rootCount p} is the cardinality of a filtered finite set in \texttt{ZMod p}. The cast to the integers precedes subtraction, so the no-root case gives $-1$.
 
 \begin{center}\small
 \begin{tabular}{@{}ll@{}}
@@ -291,28 +523,38 @@ Declaration & Content\\
 \src{Trace}{integral\_coeff} & $2a_n=r_1(n)-r_2(n)$\\
 \src{AllPrimes}{Eisenstein.periodicity} & Proposition 5, including composite norms\\
 \src{AllPrimes}{all\_primes} & The prime coefficient equality assuming only primality\\
-\src{Euler}{splitting} & The principal-form criterion at split primes\\
+\src{HeckeIdentity}{hecke\_integer} & Weight-one Hecke relation, including 23\\
 \src{Euler}{euler\_eq} & The polynomial equality in $\Z[T]$\\
+\src{AllPositive}{all\_positive} & Finite product at every positive index\\
+\src{AllPositive}{unique\_coefficients} & Uniqueness from multiplicativity and local inverses\\
+\src{Absolute}{Artin.absoluteRho} & Representation of the absolute Galois group\\
+\src{Artin}{Artin.local\_factor} & Determinant for every choice of place and lift\\
+\src{Artin}{Artin.correspondence} & Existence of a lift and the formal inverse identity\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\sub{Scope}
-For $p\ne23$, the cycle lengths of a permutation of the three roots suggest the denominator $\prod_i(1-T^{d_i})/(1-T)$, with $d_i$ the lengths. The Lean definition uses the resulting three polynomials directly. Its branch at 23 specifies $1-T$. The proof compares these definitions to the eta coefficient and character. Constructing Frobenius or inertia actions, proving the weight-one Hecke eigenrelations, and identifying global Artin and automorphic $L$-series are outside the formalized statements. The additional Hecke calculations in the repository concern weight two.
+\sub{What the comparison means}
+The definition \src{ArtinPlaces}{Artin.LocalFactor} uses the finite quotient $G$.
+It requires an injective linear map $J\colon\C^d\to V$ with image exactly
+$V^{I_Q}$ and a matrix $M$ such that $R(g)J=JM$ and
+$\det(1-TM)=P_p(T)$ after extension of scalars. The formalization covers
+all finite primes and all coefficients. It does not address the archimedean
+factor, the conductor or analytic continuation of global $L$-functions.
 
 \sub{Reproduction}
-At the \href{\repo/tree/\rev/level23}{pinned revision}, use Lean 4.33.1 with the committed Lake manifest. Run the following in \texttt{level23} after installing the indicated toolchain.
+In the \href{\repo/tree/\rev/level23}{release directory} use Lean 4.35.0, the committed Lake manifest and Python 3.9 or later.
 \begin{quote}\ttfamily\small
 lake exe cache get\\
 lake build\\
-lake env lean Audit.lean
+python3 verify\_release.py
 \end{quote}
-All 76 declarations in the \href{\repo/blob/\rev/level23/Audit.lean}{audit} reported only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The \href{\repo/blob/\rev/level23/audit.txt}{recorded output} checks dependencies of the formal statements. Evaluating whether those statements capture the intended mathematics remains a separate task for the reader.
-\files{\href{\repo/tree/\rev/level23}{Proof revision 77a5920}\enspace
+The script verifies the file hashes, reruns the \href{\repo/blob/\rev/level23/Audit.lean}{audit} and checks the numerical results. The \href{\repo/blob/\rev/level23/audit.txt}{115 axiom reports} use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+\files{\href{\repo/tree/\rev/level23}{Release v1.6.0}\enspace
 \href{\repo/blob/\rev/level23/Level23.lean}{Root module}\enspace
 \href{\repo/blob/\rev/level23/lake-manifest.json}{Dependency manifest}}
 
-\heading{9}{Checks, prior work and credits}
+\heading{13}{Checks, prior work and credits}
 \sub{Finite cross-check}
 The accompanying \texttt{check\_primes.py} obtains the coefficients by convolving the two sparse series given by Euler's pentagonal number theorem. It counts roots by computing
 \[
@@ -329,13 +571,14 @@ Primes & 26,155 & 39,310 & 1 & 13,032 & 78,498\\
 \bottomrule
 \end{tabular}
 \end{center}
-The coefficient and the polynomial matched in every case. The finite computation plays no role in the Lean proof.
+All prime checks passed. The second script,
+\href{\repo/blob/\rev/level23/paper/check_indices.py}{\texttt{check\_indices.py}}, multiplies the entries of Section 9 at the exact prime exponents of each index. It agreed with the pentagonal expansion at all $10^6$ positive indices, including 236 higher prime powers. Of those million coefficients, 816,715 vanish. The proof is independent of these checks.
 
 \sub{Context}
 The identity is classical \cite{Serre,Zagier}. For a broader approach using cubic Jacobi symbols and binary forms, see Sun \cite{Sun}. The Gauss sum method in Section 6 belongs to the classical theory of reciprocity \cite{Adhikari}. The \href{https://github.com/TauCetiProject/TauCeti/blob/cd41bffcb343151b3e58c89392e206b11fe78c1c/TauCeti/NumberTheory/NumberField/Cyclotomic/Three/CubicReciprocity.lean}{Tau Ceti project} also develops cubic reciprocity in Lean, including a primary prime against an integer. Our development proves the periodicity used here directly and has no Tau Ceti dependency. We make no priority claim for the formalization.
 
 \sub{Provenance}
-The project adapts three Apache-2.0 contributions from \href{https://github.com/lefttosolve2/open-math-agents/tree/a74eded11052131fba9681aeb9f07fbc0541e908}{Left to Solve}. For \srcfile{Theta}, the statement, reduction and proof are credited respectively to \texttt{@romechenko}, \texttt{@Pirat91} and \texttt{@chenyangsu}. The \srcfile{Eta} source is due to \texttt{@evnsnclr}. The separate \srcfile{Cubic} module credits \texttt{@Kay0k1} and \texttt{@xor2k}. The source headers and \href{\repo/blob/\rev/level23/NOTICE}{notices} record the adaptations.
+The project adapts three Apache-2.0 contributions from \href{https://github.com/lefttosolve2/open-math-agents/tree/a74eded11052131fba9681aeb9f07fbc0541e908}{Left to Solve}. For \srcfile{Theta}, the statement, reduction and proof are credited respectively to \texttt{@romechenko}, \texttt{@Pirat91} and \texttt{@chenyangsu}. The \srcfile{Eta} source is due to \texttt{@evnsnclr}. The \srcfile{Cubic} module underlying the Galois action credits \texttt{@Kay0k1} and \texttt{@xor2k}. The source headers and \href{\repo/blob/\rev/level23/NOTICE}{notices} record the adaptations.
 
 \sub{Contributions and review}
 After reading Baez \cite{Baez}, Claudio Mattioni proposed formalizing the Euler factors of this cubic and pursuing the full prime comparison in Lean. He directed the project. OpenAI Codex adapted the credited sources and developed the additional arguments, proofs, software, checks and manuscript. Independent human review is pending.

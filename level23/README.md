@@ -1,8 +1,8 @@
 # The cubic and the eta product at level 23
 
-**Lean 4.35.0 · 29 December 2026** · [Proof entry point](Level23.lean) · [Axiom checks](Audit.lean) · [Related image paper](https://github.com/ing-mattioni/four-prime-comparisons/blob/77a5920a4b5be12e6ccb83ab0bcd9d2f43a5bcd8/J0-23-image.pdf)
+**v1.6.0 · Lean 4.35.0 · 29 December 2026** · [Proof entry point](Level23.lean) · [Axiom checks](Audit.lean) · [Related image paper](https://github.com/ing-mattioni/four-prime-comparisons/blob/77a5920a4b5be12e6ccb83ab0bcd9d2f43a5bcd8/J0-23-image.pdf)
 
-[Read the dedicated preprint](paper/Cubic-level-23.pdf) · [Paper source and reproduction guide](paper/) · [Finite check through one million](paper/checks.txt)
+[Read the dedicated preprint](paper/Cubic-level-23.pdf) · [Paper source and reproduction guide](paper/) · [Prime checks](paper/checks.txt) · [All indices through one million](paper/indices.txt)
 
 Let $r_1(n)$ and $r_2(n)$ count all integral representations of $n$ by
 $x^2+xy+6y^2$ and $2x^2+xy+3y^2$, respectively. Let $a_n$ be the coefficient
@@ -86,7 +86,7 @@ matrix with $\rho(g)$. The theorem `Artin.correspondence` also supplies
 existence of a place and lift and the formal inverse identity. This is a
 finite-prime comparison for this particular representation. It does not
 address analytic continuation, archimedean factors or general Langlands
-reciprocity. The preprint in `paper/` describes the earlier v1.5.0 result.
+reciprocity. Sections 8–11 of the [preprint](paper/Cubic-level-23.pdf) give the extension beyond the original prime comparison.
 
 ## The all-prime theorem
 
@@ -157,9 +157,13 @@ From this directory, with the pinned Lean toolchain and Lake available, run
 ```sh
 lake exe cache get
 lake build
-lake env lean Audit.lean
-python3 paper/check_indices.py
+python3 verify_release.py
 ```
+
+[The release checker](verify_release.py) uses Python 3.9+ with its standard library.
+It checks the SHA-256 manifest, runs `lake env lean Audit.lean`, compares the
+reports with the recorded output, and executes the five numerical scripts.
+Run the checker before making changes, including regenerating the PDF.
 
 The numerical comparison in [indices.txt](paper/indices.txt) checks all positive
 indices through one million using Euler's pentagonal expansion and prime-field

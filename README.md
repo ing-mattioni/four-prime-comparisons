@@ -8,15 +8,11 @@ These are research drafts. Independent mathematical review is pending and priori
 
 ## Counting roots of x³ − x − 1 with a weight-one eta product in Lean
 
-[Extension to every positive index](level23/Level23/AllPositive.lean) · [Artin representation](level23/Level23/Absolute.lean) · [Local comparison](level23/Level23/Artin.lean) · [Proof guide](level23/)
+**[v1.6.0](https://github.com/ing-mattioni/four-prime-comparisons/releases/tag/v1.6.0)** · [13-page preprint](level23/paper/Cubic-level-23.pdf) · [LaTeX](level23/paper/Cubic-level-23.tex) · [Standalone proof bundle](level23/Cubic-level-23-v1.6.0.zip) · [Reproduce the checks](level23/paper/)
 
-The working tree extends the published prime comparison to all positive integers. The formula uses only the prime factorization and the number of roots modulo each prime. The two-dimensional complex representation comes from the actual splitting field. Lean checks the Frobenius determinants on inertia invariants, including the fixed line at 23. The preprint and archive below retain the original release.
+Let $a_n$ denote the coefficients of $\eta(z)\eta(23z)$. The [prime comparison](level23/Level23/AllPrimes.lean) gives $a_p$ as the number of distinct roots of $x^3-x-1$ modulo $p$ minus one. The new [formula for every positive index](level23/Level23/AllPositive.lean) uses just the prime factorization and these root counts. The [Artin representation](level23/Level23/Absolute.lean) is continuous and irreducible, with image of order six. Lean [computes the Frobenius determinants](level23/Level23/Artin.lean) on inertia invariants at every finite prime, including the fixed line at 23.
 
-**v1.5.0** · [Dedicated preprint](level23/paper/Cubic-level-23.pdf) · [LaTeX](level23/paper/Cubic-level-23.tex) · [Reproduction guide and checks](level23/paper/) · [Standalone archive](level23/Cubic-level-23-v1.5.0.zip)
-
-[All-prime proof](level23/Level23/AllPrimes.lean) · [Euler polynomials](level23/Level23/Euler.lean) · [Proof guide and audit](level23/) · [Standalone Left to Solve Wiki contributions](left-to-solve/)
-
-For every prime $p$, Lean proves that the coefficient of $q^p$ in $\eta(z)\eta(23z)$ equals the number of distinct roots of $X^3-X-1$ modulo $p$ minus one. The local Euler polynomials agree by splitting type, including the linear factor at 23. The paper follows the proof of this classical identity through the cubic reciprocity argument and works out the contrasting cases of 13 and 59. A separate [finite check](level23/paper/checks.txt) covers all 78,498 primes through one million. The development also verifies the theta–eta identity, the Hecke action and five coefficient rows in the image paper.
+The [audit](level23/audit.txt) covers 115 declarations. A [separate computation](level23/paper/indices.txt) checked all one million positive indices through $10^6$ without discrepancy. See the [proof guide](level23/), [earlier v1.5.0 release](https://github.com/ing-mattioni/four-prime-comparisons/releases/tag/v1.5.0) and [standalone Left to Solve Wiki contributions](left-to-solve/).
 
 ## Testing a symmetric power with a single Euler coefficient
 
