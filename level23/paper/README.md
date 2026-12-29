@@ -1,6 +1,6 @@
 # Counting roots of x³ − x − 1 with a weight-one eta product in Lean
 
-**Preprint · 29 December 2026 · v1.7.0**
+**Preprint · 29 December 2026 · v1.8.0**
 
 [Read the paper](Cubic-level-23.pdf) · [LaTeX source](Cubic-level-23.tex) · [Proof guide](../README.md) · [Recorded audit](../audit.txt)
 
@@ -12,6 +12,8 @@ The second result identifies the local Artin denominators of the cubic with $1-a
 
 For the degree-three field $E=\mathbb Q[t]/(t^3-t-1)$, the number of ideals of norm $n\ge1$ is $\sum_{d\mid n}a_d$. The bound $|a_n|\le\tau(n)$ is sharp. The Dedekind zeta function satisfies $\zeta_E(s)=\zeta(s)\sum_{n\ge1} a_n n^{-s}$ throughout $\Re s>1$.
 
+For this Artin representation the determinant product has a unique entire continuation $L$. Its Mellin completion satisfies $\Lambda(1-s)=\Lambda(s)$ for every $s\in\mathbb C$. The product $\zeta(s)L(s)$ continues the ideal series meromorphically and has residue $L(1)\ne0$ at one. The zeros of $\Lambda$ lie in the closed critical strip. Lean proves that $L$ has simple zeros at $0,-1,-2,\ldots$ and that $L'(0)=\sqrt{23}L(1)/(2\pi)$.
+
 | Sections | Content | Lean sources |
 |---|---|---|
 | 1–3 | The theta–eta identity and prime comparison | [Identity](../Level23/Identity.lean), [Trace](../Level23/Trace.lean) |
@@ -22,9 +24,14 @@ For the degree-three field $E=\mathbb Q[t]/(t^3-t-1)$, the number of ideals of n
 | 12 | Integral basis and local factors | [CubicField](../Level23/CubicField.lean), [NormFactors](../Level23/NormFactors.lean), [FactorDegrees](../Level23/FactorDegrees.lean) |
 | 13 | Counting ideals of prescribed norm | [IdealSieve](../Level23/IdealSieve.lean), [IdealCount](../Level23/IdealCount.lean) |
 | 14 | Sharp divisor bound, absolute convergence and zeta factorization | [DivisorBound](../Level23/DivisorBound.lean), [ZetaConvolution](../Level23/ZetaConvolution.lean), [DedekindZeta](../Level23/DedekindZeta.lean) |
-| 15–16 | Statements, checks, provenance and references | [Audit](../Audit.lean), [verification script](../verify_release.py) |
+| 15 | Inversion and rapid decay | [Profile](../Level23/Profile.lean), [Fricke](../Level23/Fricke.lean), [ProfileDecay](../Level23/ProfileDecay.lean) |
+| 16 | Mellin transform, entire continuation and reflection | [MellinSeries](../Level23/MellinSeries.lean), [FunctionalEquation](../Level23/FunctionalEquation.lean), [Continuation](../Level23/Continuation.lean) |
+| 17 | Euler products, complex conjugation and gamma factors | [PrimeProduct](../Level23/PrimeProduct.lean), [ArtinDeterminant](../Level23/ArtinDeterminant.lean), [ArtinL](../Level23/ArtinL.lean), [ComplexPlace](../Level23/ComplexPlace.lean), [ArtinCompletion](../Level23/ArtinCompletion.lean) |
+| 18 | Continuation, reflection and residue of the cubic zeta function | [CubicContinuation](../Level23/CubicContinuation.lean) |
+| 19 | Zero-free regions and derivatives at trivial zeros | [ZeroFree](../Level23/ZeroFree.lean), [SpecialValues](../Level23/SpecialValues.lean), [ZeroLocation](../Level23/ZeroLocation.lean) |
+| 20–21 | Statements, checks, provenance and references | [Audit](../Audit.lean), [verification script](../verify_release.py) |
 
-This formalization concerns the coefficients, finite local factors and absolutely convergent Dirichlet series of this classical example. It does not establish analytic continuation of global L-functions or general Langlands reciprocity. Independent human review is pending. No claim of priority is made.
+These results apply to the particular cubic of discriminant $-23$. The proof does not compute the Artin conductor from ramification groups or locate the zeros within the strip. Independent human review is pending. No claim of priority is made.
 
 ## Reproduce the results
 
@@ -38,9 +45,9 @@ python3 verify_release.py
 
 The cache command downloads compiled dependencies. See the [verification environment](../README.md#reproduce) for the cache used in these checks. The archive contains all project sources and the dependency manifest. It excludes the toolchain and compiled dependencies.
 
-The checker verifies the file hashes and runs `lake env lean Audit.lean`. All 148 declarations report only `propext`, `Classical.choice` and `Quot.sound`. Review the definitions and theorem statements alongside the axiom reports.
+The checker verifies the file hashes and runs `lake env lean Audit.lean`. All 211 declarations report only `propext`, `Classical.choice` and `Quot.sound`. Review the definitions and theorem statements alongside the axiom reports.
 
-[The prime check](check_primes.py) uses Euler’s pentagonal expansion and polynomial gcds, with direct root enumeration through 1,000. It verifies all [78,498 primes](checks.txt) through one million. [The index check](check_indices.py) checks the formula, divisor bound and equality criterion at [all one million positive indices](indices.txt). The [ideal check](check_ideals.py) compares counts from Hermite normal forms with divisor sums of the eta coefficients at [201 norms](ideals.txt), including 529. All three computations are independent of the Lean proof. The checker also runs the three supporting tests of the quadratic forms, normalization and cubic symbol.
+[The prime check](check_primes.py) uses Euler’s pentagonal expansion and polynomial gcds, with direct root enumeration through 1,000. It verifies all [78,498 primes](checks.txt) through one million. [The index check](check_indices.py) checks the formula, divisor bound and equality criterion at [all one million positive indices](indices.txt). The [ideal check](check_ideals.py) compares counts from Hermite normal forms with divisor sums of the eta coefficients at [201 norms](ideals.txt), including 529. The [Mellin check](check_mellin.py) compares independent quadratures at $s$ and $1-s$ for [eight pairs](mellin.txt), then checks the normalization at $s=5$ and $6$ with a separate Dirichlet series calculation. The numerical tests are independent of the Lean proof. The checker also runs the three supporting tests of the quadratic forms, normalization and cubic symbol.
 
 To rebuild the preprint after checking the original files, run the following in `level23` with TeX Live installed. Rebuilding can change the PDF digest.
 
@@ -53,6 +60,6 @@ pdflatex -halt-on-error Cubic-level-23.tex
 
 ## Citation and credits
 
-Claudio Mattioni (project direction) and OpenAI Codex (proofs and exposition), *Counting roots of x³ − x − 1 with a weight-one eta product in Lean*, preprint, 29 December 2026, `ing-mattioni/four-prime-comparisons`, v1.7.0, `level23/paper`.
+Claudio Mattioni (project direction) and OpenAI Codex (proofs and exposition), *Counting roots of x³ − x − 1 with a weight-one eta product in Lean*, preprint, 29 December 2026, `ing-mattioni/four-prime-comparisons`, v1.8.0, `level23/paper`.
 
 Claudio Mattioni proposed the cubic project after reading John Baez and directed the work. OpenAI Codex adapted the credited sources and developed the additional arguments, proofs, programs, checks and text. See the [source credits](../README.md#attribution-and-scope), [Apache license](../LICENSE) and [notices](../NOTICE) for the adapted Left to Solve contributions.

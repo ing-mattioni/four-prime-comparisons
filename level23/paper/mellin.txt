@@ -1,0 +1,8 @@
+Fricke inversion passed at 32 points with relative tolerance 1e-11.
+Direct eta products with 2048 factors per product.
+Mellin quadrature on [-4, 4] in log(t) with 128 and 256 panels.
+Mesh refinement passed at 16 arguments.
+Functional equation passed for 8 pairs, including 4 complex pairs.
+Both sides of all 5 preprint rows agreed to nine decimal places.
+Completed Dirichlet series through n = 32768 agreed at s = 5 and 6.
+Absolute tolerance for all Mellin comparisons: 1e-11.

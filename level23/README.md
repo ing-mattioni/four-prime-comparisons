@@ -1,6 +1,6 @@
 # The cubic and the eta product at level 23
 
-**v1.7.0 · Lean 4.35.0 · 29 December 2026** · [Proof entry point](Level23.lean) · [Axiom checks](Audit.lean) · [Related image paper](https://github.com/ing-mattioni/four-prime-comparisons/blob/77a5920a4b5be12e6ccb83ab0bcd9d2f43a5bcd8/J0-23-image.pdf)
+**v1.8.0 · Lean 4.35.0 · 29 December 2026** · [Proof entry point](Level23.lean) · [Axiom checks](Audit.lean) · [Related image paper](https://github.com/ing-mattioni/four-prime-comparisons/blob/77a5920a4b5be12e6ccb83ab0bcd9d2f43a5bcd8/J0-23-image.pdf)
 
 [Read the dedicated preprint](paper/Cubic-level-23.pdf) · [Paper source and reproduction guide](paper/) · [Prime checks](paper/checks.txt) · [All indices through one million](paper/indices.txt)
 
@@ -8,6 +8,48 @@ Let $r_1(n)$ and $r_2(n)$ count all integral representations of $n$ by
 $x^2+xy+6y^2$ and $2x^2+xy+3y^2$, respectively. Let $a_n$ be the coefficient
 of $q^n$ in $q\prod_{j\ge 1}(1-q^j)(1-q^{23j})$ and $N_p$ the number
 of distinct roots of $X^3-X-1$ in the prime field.
+
+## The Artin L-function and its functional equation
+
+Sections 15–19 continue the Dirichlet series $L(s)=\sum_{n\ge1}a_n n^{-s}$
+from $\Re(s)>1$ to an entire function. Put $b=\sqrt{23}/(2\pi)$ and
+$\phi(t)=\eta(it/\sqrt{23})\eta(it\sqrt{23})$ for $t>0$. Lean proves
+
+$$
+ \Lambda(s)=\int_0^\infty \phi(t)t^{s-1}\,dt,\qquad
+ \Lambda(1-s)=\Lambda(s) \qquad(s\in\mathbb C).
+$$
+
+Away from the poles of $\Gamma$, the completion is $b^s\Gamma(s)L(s)$.
+The definition of `etaL` uses the entire reciprocal gamma function. At
+the nonpositive integers `completedL` is still the convergent integral.
+
+| Statements in `Level23` | What Lean verifies |
+|---|---|
+| [profile_inv](Level23/Fricke.lean), [profile_decay](Level23/ProfileDecay.lean) | Inversion $\phi(1/t)=t\phi(t)$ and rapid decay at infinity |
+| [profile_mellin_eq](Level23/MellinSeries.lean) | Termwise integration in the full half-plane of absolute convergence |
+| [completedL_hasMellin, completedL_entire, functional_equation](Level23/FunctionalEquation.lean) | Convergence at every complex argument, holomorphy and sign $+1$ |
+| [etaL_entire, etaL_unique, etaL_eq_fromRoots](Level23/Continuation.lean) | The unique entire continuation agrees with the series determined by the root counts |
+| [eta_euler_product](Level23/PrimeProduct.lean), [Artin.local_matrix_charpoly](Level23/ArtinDeterminant.lean) | Convergence over finite subsets of primes and independence of coordinates |
+| [Artin.models_exist, Artin.euler_product, Artin.entire_continuation](Level23/ArtinL.lean) | Existence of local data at every prime and unique entire continuation of the determinant product for any family |
+| [Artin.absolute_complex_place](Level23/ComplexPlace.lean), [Artin.completed_eq_product](Level23/ArtinCompletion.lean) | Complex conjugation has characteristic polynomial $X^2-1$. Completion with $\Gamma_{\mathbb R}(s)\Gamma_{\mathbb R}(s+1)$ and $23^{s/2}$ gives $2\Lambda(s)$. |
+| [cubicZeta_meromorphic, cubicZeta_reflection, etaL_one](Level23/CubicContinuation.lean) | Continuation of the cubic ideal series, reflection of its completion and $L(1)=\operatorname{Res}_{s=1}\zeta_E(s)\ne0$ |
+| [etaL_deriv_neg_nat](Level23/SpecialValues.lean) | $L'(-n)=(-1)^n n! b^n\Lambda(1+n)$ for every $n\ge0$ |
+| [etaL_ne_zero_right](Level23/ZeroFree.lean), [completedL_zero_in_strip, etaL_trivial_simple](Level23/ZeroLocation.lean) | The zeros of $\Lambda$ lie in $0\le\Re(s)\le1$. All trivial zeros of $L$ are simple. |
+
+For a family of arithmetic Frobenius matrices $M_p$ on the inertia
+invariants, the comparison proved in `Artin.euler_product` is
+
+$$
+ L(s)=\prod_p\det(1-p^{-s}M_p)^{-1}\qquad(\Re(s)>1).
+$$
+
+The structure `Artin.LocalModel` records the prime ideal, the lift and
+the action in coordinates. Its definition does not assume the eta
+identity. This result concerns the specific representation of the
+cubic. The scale comes from eta inversion. An arithmetic calculation of
+the Artin conductor and the location of zeros within the strip remain
+outside the scope of the proof.
 
 ## Ideals, the divisor bound and the Dedekind zeta function
 
@@ -124,10 +166,10 @@ $$
 The definition `LocalFactor` requires the coordinate map to be injective,
 to have image exactly the fixed vectors, and to intertwine the exhibited
 matrix with $\rho(g)$. The theorem `Artin.correspondence` also supplies
-existence of a place and lift and the formal inverse identity. This is a
-finite-prime comparison for this particular representation. It does not
-address analytic continuation, archimedean factors or general Langlands
-reciprocity. Sections 8–11 of the [preprint](paper/Cubic-level-23.pdf) give the extension beyond the original prime comparison. Sections 12–14 treat the cubic field and its zeta function.
+existence of a place and lift and the formal inverse identity. Sections 8–11
+of the [preprint](paper/Cubic-level-23.pdf) give this construction.
+Sections 12–14 treat the cubic field and its zeta series. Section 17
+uses these local data to identify the global Artin product.
 
 ## The all-prime theorem
 
@@ -203,7 +245,7 @@ python3 verify_release.py
 
 [The release checker](verify_release.py) uses Python 3.9+ with its standard library.
 It checks the SHA-256 manifest, runs `lake env lean Audit.lean`, compares the
-reports with the recorded output, and executes the six numerical scripts.
+reports with the recorded output, and executes the seven numerical scripts.
 Run the checker before making changes, including regenerating the PDF.
 
 The numerical comparison in [indices.txt](paper/indices.txt) checks all positive
@@ -217,8 +259,14 @@ It compares the results with divisor sums computed from a direct expansion of
 the finite eta product. The [recorded output](paper/ideals.txt) covers norms
 1 through 200 and 529. No discrepancy was found.
 
+The [Mellin check](paper/check_mellin.py) samples the eta products on
+both sides of $t=1$ independently, checks 32 inversion identities and
+compares eight reflection pairs. It also checks the level and gamma
+factors against 32,768 terms of the series at $s=5,6$. The
+[recorded tolerances](paper/mellin.txt) refer to numerical tests only.
+
 All modules were checked directly with Lean 4.35.0 against the pinned Mathlib
-revision in [the manifest](lake-manifest.json). The 148 checks in [Audit](Audit.lean)
+revision in [the manifest](lake-manifest.json). The 211 checks in [Audit](Audit.lean)
 reported only `propext`, `Classical.choice` and `Quot.sound`. See the [audit output](audit.txt). Some
 linter messages remain. The sources contain no proof placeholders or native
 decision proofs. This project has its own toolchain, separate from the

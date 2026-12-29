@@ -8,13 +8,15 @@ These are research drafts. Independent mathematical review is pending and priori
 
 ## Counting roots of x³ − x − 1 with a weight-one eta product in Lean
 
-**v1.7.0** · [16-page preprint](level23/paper/Cubic-level-23.pdf) · [LaTeX](level23/paper/Cubic-level-23.tex) · [Standalone proof bundle](level23/Cubic-level-23-v1.7.0.zip) · [Reproduce the checks](level23/paper/)
+**v1.8.0** · [21-page preprint](level23/paper/Cubic-level-23.pdf) · [LaTeX](level23/paper/Cubic-level-23.tex) · [Standalone proof bundle](level23/Cubic-level-23-v1.8.0.zip) · [Reproduce the checks](level23/paper/)
 
 Let $a_n$ denote the coefficients of $\eta(z)\eta(23z)$. The [prime comparison](level23/Level23/AllPrimes.lean) gives $a_p$ as the number of distinct roots of $x^3-x-1$ modulo $p$ minus one. The [formula for every positive index](level23/Level23/AllPositive.lean) uses just the prime factorization and these root counts. The [Artin representation](level23/Level23/Absolute.lean) is continuous and irreducible, with image of order six. Lean [computes the Frobenius determinants](level23/Level23/Artin.lean) on inertia invariants at every finite prime, including the fixed line at 23.
 
 In the cubic field $E=\mathbb Q[t]/(t^3-t-1)$ the [number of ideals of norm $n$](level23/Level23/IdealCount.lean) equals $\sum_{d\mid n}a_d$ for every $n\ge 1$. The [sharp divisor bound](level23/Level23/DivisorBound.lean) and [Dedekind zeta factorization](level23/Level23/DedekindZeta.lean) give $\zeta_E(s)=\zeta(s)\sum_{n\ge1}a_n n^{-s}$ for $\Re s>1$. An [independent lattice computation](level23/paper/ideals.txt) checks 201 norms.
 
-The [audit](level23/audit.txt) covers 148 declarations. A [separate computation](level23/paper/indices.txt) checked all one million positive indices through $10^6$ without discrepancy. See the [proof guide](level23/), [earlier v1.6.0 release](https://github.com/ing-mattioni/four-prime-comparisons/releases/tag/v1.6.0) and [standalone Left to Solve Wiki contributions](left-to-solve/).
+The [Artin Euler product](level23/Level23/ArtinL.lean) for this representation has a unique entire continuation $L(s)$. Its [Mellin completion](level23/Level23/FunctionalEquation.lean) satisfies $\Lambda(1-s)=\Lambda(s)$ on the whole plane. Lean proves [meromorphic continuation of the cubic zeta function](level23/Level23/CubicContinuation.lean), identifies $L(1)$ with its residue and locates the [simple trivial zeros of $L$](level23/Level23/ZeroLocation.lean) at all nonpositive integers.
+
+The [audit](level23/audit.txt) covers 211 declarations. A [separate computation](level23/paper/indices.txt) checked all one million positive indices through $10^6$ without discrepancy. See the [proof guide](level23/), [earlier v1.6.0 release](https://github.com/ing-mattioni/four-prime-comparisons/releases/tag/v1.6.0) and [standalone Left to Solve Wiki contributions](left-to-solve/).
 
 ## Testing a symmetric power with a single Euler coefficient
 

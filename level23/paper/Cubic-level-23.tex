@@ -10,12 +10,12 @@
 \hypersetup{linkcolor=sea,citecolor=sea,urlcolor=sea,
  pdftitle={Counting roots of x cubed minus x minus 1 with a weight-one eta product in Lean},
  pdfauthor={Claudio Mattioni project with OpenAI Codex},
- pdfsubject={The Artin representation, ideal counts and Dedekind zeta function for the cubic of discriminant -23},
- pdfkeywords={Lean 4, modular forms, cubic reciprocity, Jacobi sums, Dedekind eta, Artin representation, Hecke operators, Dedekind zeta, ideal norms}}
+ pdfsubject={Entire continuation and functional equation of the Artin L-function of the cubic of discriminant -23},
+ pdfkeywords={Lean 4, modular forms, cubic reciprocity, Jacobi sums, Dedekind eta, Artin representation, Hecke operators, Dedekind zeta, ideal norms, Mellin transform, functional equation}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{note}Number theory \enspace / \enspace Formal verification}
 \fancyhead[R]{\small\sffamily\color{sea}The level-23 cubic}
-\fancyfoot[L]{\small\sffamily\color{note}Mattioni project \enspace / \enspace v1.7.0 \enspace / \enspace 29 December 2026}
+\fancyfoot[L]{\small\sffamily\color{note}Mattioni project \enspace / \enspace v1.8.0 \enspace / \enspace 29 December 2026}
 \fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \newcommand{\repo}{https://github.com/ing-mattioni/four-prime-comparisons}
@@ -52,18 +52,18 @@
 \begin{document}
 \thispagestyle{empty}
 \pdfbookmark[1]{1 The prime comparison}{s1}
-\noindent{\sffamily\small\bfseries\color{sea}FORMAL NUMBER THEORY\hfill PREPRINT\enspace v1.7.0\quad 29 DECEMBER 2026\par}
+\noindent{\sffamily\small\bfseries\color{sea}FORMAL NUMBER THEORY\hfill PREPRINT\enspace v1.8.0\quad 29 DECEMBER 2026\par}
 \vspace{6mm}
 \noindent{\sffamily\bfseries\color{ink}\fontsize{25}{29}\selectfont
 Counting roots of $\boldsymbol{x^3-x-1}$ with a\\[2pt]
 weight-one eta product in Lean\par}
 \vspace{2mm}
-\noindent{\sffamily\large\color{sea}Fourier coefficients, the Artin representation and the cubic zeta function\par}
+\noindent{\sffamily\large\color{sea}From Fourier coefficients to the functional equation of the Artin $L$-function\par}
 \vspace{3mm}
 \noindent{\sffamily Claudio Mattioni, project direction\quad$\cdot$\quad OpenAI Codex, proofs and text\par}
 \noindent{\color{sea}\rule{\linewidth}{0.8pt}}
 \par\noindent\textbf{Abstract.}
-We prove in Lean 4 that the coefficient of $q^p$ in $\eta(z)\eta(23z)$ is the number of distinct roots of $x^3-x-1$ modulo the prime $p$, minus one. A weight-one Hecke relation recovers every positive coefficient. We construct the irreducible Artin representation and compute its local factors at every prime. In the cubic field, the number of ideals of norm $n$ equals the sum of the coefficients over divisors of $n$. This gives the Dedekind zeta factorization for $\Re(s)>1$.
+We prove in Lean 4 that the coefficient of $q^p$ in $\eta(z)\eta(23z)$ counts the distinct roots of $x^3-x-1$ modulo $p$, minus one. We recover all positive coefficients, construct the Artin representation and count ideals by norm in the cubic field. We identify the Artin product with the eta Dirichlet series, prove its entire continuation and functional equation, and deduce the meromorphic continuation of the cubic zeta function.
 \sub{1\quad The prime comparison}
 For $z\in\HH$, put $q=e^{2\pi i z}$ and write
 \[
@@ -90,7 +90,7 @@ Two linear factors, one repeated & 23 & 2 & 1 & 0 & $1-T$\\
 \bottomrule
 \end{tabular}
 \end{center}
-\noindent Serre gives this identity and a class field explanation \cite[\S5.3 and Note 5.3]{Serre}. Sections 2--7 prove the prime comparison. Sections 8--9 recover all $a_n$ from the table. Sections 10--11 give the Artin factors. Sections 12--14 count ideals and factor the zeta function.
+\noindent Serre gives this identity and a class field explanation \cite[\S5.3 and Note 5.3]{Serre}. Sections 2--9 determine the coefficients, Sections 10--14 relate them to Galois actions and ideals, and Sections 15--19 prove the analytic results.
 \files{\src{AllPrimes}{Level23.all\_primes}\quad
 \src{Euler}{Level23.eta\_series}\quad \src{Euler}{Level23.euler\_eq}}
 
@@ -667,12 +667,287 @@ $A(59)=3$ and $A(529)=3$.
 \files{\texttt{DivisorBound.lean}\enspace \texttt{ZetaConvolution.lean}\enspace
 \texttt{DedekindZeta.lean}}
 
-\heading{15}{Reading the formal statements}
+\heading{15}{Inversion on the imaginary axis}
+The two eta factors in $F$ have different scales. Choosing the geometric
+mean of their imaginary parts as the parameter makes the substitution $t\mapsto
+1/t$ exchange their roles. For $t>0$ put
+\[
+ b=\frac{\sqrt{23}}{2\pi},\qquad
+ \phi(t)=F(it/\sqrt{23})
+       =\eta(it/\sqrt{23})\,\eta(it\sqrt{23}).
+\]
+
+\point{\textbf{Proposition 13.} For every $t>0$ we have
+$\phi(1/t)=t\phi(t)$. The function $\phi$ is continuous on the
+positive ray. For each real $r$ it is $O(t^r)$ both as $t\to\infty$
+and as $t\to0^+$.}
+
+\sub{Fixing the sign}
+Mathlib's eta inversion formula involves complex square roots. On the
+positive imaginary axis, the principal logarithm satisfies
+$\log(ix)=\log i+\log x$ for $x>0$. Consequently
+\[
+ \sqrt{ix}=\sqrt i\,\sqrt x,\qquad
+ \eta(i/x)=(\sqrt i)^{-1}\sqrt{ix}\,\eta(ix)=\sqrt x\,\eta(ix).
+\]
+Apply this identity at $x=t\sqrt{23}$ and $x=t/\sqrt{23}$. The
+multipliers have product $\sqrt{t^2}=t$. This fixes the positive sign
+in the reflection formula below.
+
+\sub{Decay at both ends}
+By Proposition 2, the restriction of $F$ to this ray agrees with the
+weight-one cusp form constructed from the two theta series. The
+imaginary part of its argument is exactly $t/\sqrt{23}$. Continuity gives
+local integrability, and the exponential bound for a cusp form at
+infinity gives
+\[
+ |\phi(t)|=O\bigl(\exp(-ct/\sqrt{23})\bigr)
+ \qquad(t\to\infty)
+\]
+for some $c>0$. This is $O(t^r)$ for every real $r$. At zero use
+$\phi(t)=t^{-1}\phi(1/t)$ and take the exponent $-1-r$ at infinity.
+This proves the proposition.\hfill$\square$
+
+\sub{The Mellin integral}
+It follows that
+\[
+ \Lambda(s)=\int_0^\infty \phi(t)t^{s-1}\,dt
+\]
+converges absolutely for every complex $s$. In Lean, the same function
+$\phi$ occupies both entries of a functional equation pair of weight one
+and sign $+1$. The two constant terms vanish. This supplies all the
+hypotheses of Mathlib's \texttt{IsStrongFEPair} theorems.
+\files{\texttt{Profile.lean}\enspace \texttt{Fricke.lean}\enspace
+\texttt{ProfileDecay.lean}\enspace \texttt{FunctionalEquation.lean}}
+
+\heading{16}{The entire continuation and reflection}
+Write $L(s)$ for the continuation of $L(F,s)$ from Section 14. The
+normalization is determined by the Fourier parameter on the ray of
+Section 15, where $q=\exp(-t/b)$.
+
+\point{\textbf{Theorem 14.} The Dirichlet series of $F$ has a unique
+entire continuation $L$. Its completion $\Lambda$ is entire and satisfies
+\[
+ \boxed{\Lambda(1-s)=\Lambda(s)}\qquad(s\in\C).
+\]
+For $s\notin\{0,-1,-2,\ldots\}$ one has
+$\Lambda(s)=b^s\Gamma(s)L(s)$.}
+
+\sub{Reflection}
+The strong pair gives complex differentiability of the Mellin integral
+on the entire plane. Its symmetry comes from $u=1/t$ and Proposition 13,
+\[
+ \Lambda(1-s)=\int_0^\infty \phi(1/u)u^{s-2}\,du
+             =\int_0^\infty \phi(u)u^{s-1}\,du=\Lambda(s).
+\]
+Both integrals converge also at $s=0$ and $s=1$.
+
+\sub{Identifying the series}
+The convergent Fourier expansion in Section 1 gives
+$\phi(t)=\sum_{n\ge1}a_n\exp(-nt/b)$. For $\sigma=\Re(s)>1$,
+Theorem 12 bounds the sum of the absolute integrals by
+$b^\sigma\Gamma(\sigma)\zeta(\sigma)^2$. Hence termwise integration
+is justified. Lean uses \texttt{hasSum\_mellin}, with $a_0=0$ and
+positive rates $n/b$ for $n>0$, to obtain
+\[
+ \Lambda(s)=\sum_{n\ge1}a_n\Gamma(s)(n/b)^{-s}
+           =b^s\Gamma(s)L(F,s).
+\]
+
+\sub{Removing the gamma factor}
+Define $L(s)=\Lambda(s)b^{-s}(1/\Gamma)(s)$ on all of $\C$.
+The reciprocal gamma function is entire, with zeros at the nonpositive
+integers. As $b>0$, the complex power uses the real logarithm of $b$.
+This defines an entire function that agrees with the series on
+$\Re(s)>1$. Any other entire function with this property agrees with
+it near $2$ and hence everywhere by the identity theorem.\hfill$\square$
+
+The code distinguishes \texttt{completedL}, the integral, from
+\texttt{etaL}, the continuation. In particular at $s=0$ the value of
+$\Lambda$ comes from the integral. The formula multiplying $L$ by
+$\Gamma$ is asserted only away from the poles of $\Gamma$.
+
+\sub{A formula for the uncompleted function}
+When $s$ and $1-s$ are both regular arguments of $\Gamma$, the
+statement \texttt{etaL\_reflection} reads
+\[
+ b^{1-s}\Gamma(1-s)L(1-s)=b^s\Gamma(s)L(s).
+\]
+The term \texttt{etaL\_eq\_fromRoots} also identifies $L$ in the
+original half-plane using only the prime-field counts of Section 9.
+\files{\texttt{MellinSeries.lean}\enspace \texttt{FunctionalEquation.lean}\enspace
+\texttt{Continuation.lean}}
+
+\heading{17}{The Artin product and the real place}
+For each $p$ choose a prime $Q$ of $K$ over $p$, an arithmetic Frobenius
+lift $g$ and coordinates on $V^{I_Q}$. Let $M_p$ represent $R(g)$
+there, in the notation of Section 11. The structure
+\texttt{Artin.LocalModel} records these data and the action in those
+coordinates. Its definition imposes no relation to the coefficients of $F$.
+
+\point{\textbf{Theorem 15.} Such families exist. For every choice of
+the family,
+\[
+ \prod_p\det(1-p^{-s}M_p)^{-1}=L(s)\qquad(\Re(s)>1).
+\]
+This Artin product has a unique entire continuation. With both real
+gamma factors, its completion is $2\Lambda(s)$ and has sign $+1$.}
+
+\sub{From matrices to a convergent product}
+Section 11 supplies one set of coordinates at each prime, of dimension
+one at $23$ and two elsewhere. Any two coordinate maps with the given
+image induce an isomorphism intertwining the matrices. Their reversed
+characteristic polynomials agree. Evaluating at $z=p^{-s}$ therefore
+gives $\det(1-zM_p)=P_p(z)$ for every choice, including the prime and
+the lift.
+
+The prime power recurrence of Section 8, summed in the half-plane of
+absolute convergence, gives
+\[
+ P_p(p^{-s})\sum_{j\ge0}a_{p^j}p^{-js}=1.
+\]
+Thus every denominator is nonzero. Multiplicativity and absolute
+summability give convergence of the product over finite sets of primes
+to the series in Theorem 14. Lean expresses this by \texttt{HasProd}.
+Uniqueness follows from the same identity theorem.
+
+\sub{Complex conjugation}
+Since $K$ contains a square root of $-23$, complex conjugation induces
+a nonidentity involution. It acts on the three roots as a transposition.
+On $V$ it has trace zero, determinant $-1$ and characteristic polynomial
+$X^2-1$. Lean proves this for the finite quotient and for the absolute
+representation. There is one eigenvalue of each sign. Writing
+$\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)$, duplication gives
+\[
+ 23^{s/2}\Gamma_{\mathbb R}(s)\Gamma_{\mathbb R}(s+1)
+ =2b^s\Gamma(s).
+\]
+Theorem 14 now yields the asserted completion and reflection.\hfill$\square$
+\files{\texttt{PrimeProduct.lean}\enspace \texttt{ArtinDeterminant.lean}\enspace
+\texttt{ArtinL.lean}\\\texttt{ComplexPlace.lean}\enspace \texttt{ArtinCompletion.lean}}
+
+\heading{18}{Continuation of the cubic zeta function}
+Theorem 12 identifies the Dirichlet series of the cubic field $E$ in
+a right half-plane. Theorem 14 lets us define its continuation by
+\[
+ Z_E(s)=\zeta(s)L(s),\qquad
+ \Lambda_E(s)=\Lambda_{\Q}(s)\Lambda(s),
+\]
+where $\Lambda_{\Q}$ is Mathlib's completed Riemann zeta function in
+the normalization $\Gamma_{\mathbb R}(s)\zeta(s)$.
+
+\point{\textbf{Theorem 16.} Both $Z_E$ and $\Lambda_E$ are meromorphic
+on $\C$. The function $Z_E$ is holomorphic away from $1$, with a
+simple pole at $1$. Its residue is $L(1)\ne0$. Moreover,
+\[
+ \Lambda_E(1-s)=\Lambda_E(s).
+\]}
+
+\sub{Returning to the ideal series}
+For $\Re(s)>1$ the two comparison theorems give
+\[
+ Z_E(s)=\sum_{n\ge1}A(n)n^{-s},\qquad
+ \Lambda_E(s)=\Gamma_{\mathbb R}(s)b^s\Gamma(s)\zeta_E(s).
+\]
+Here the series on the right uses the actual ideals of the ring of
+integers of $E$. The Lean equality \texttt{cubicZeta\_eq} compares
+$Z_E$ with \texttt{NumberField.dedekindZeta} on this domain.
+
+\sub{Meromorphicity and reflection}
+Mathlib writes $\Lambda_{\Q}$ as an entire function minus
+$1/s+1/(1-s)$. This proves meromorphicity. Multiplication by
+$1/\Gamma_{\mathbb R}$ recovers $\zeta$ away from zero, which
+suffices for the comparison on punctured neighborhoods. Multiplying
+by the respective entire functions $L$ and $\Lambda$ gives the two
+meromorphic functions above. The two completed factors are separately
+invariant under $s\mapsto 1-s$.
+
+\sub{The value at one}
+The residue theorem for the Riemann zeta function and continuity of
+$L$ give the complex limit
+\[
+ \lim_{s\to1,\ s\ne1}(s-1)Z_E(s)=L(1).
+\]
+Along the real ray $s\downarrow1$, the ideal series has the same limit
+after multiplication by $s-1$. Mathlib's analytic class number formula
+identifies this limit with the nonzero field invariant
+\texttt{dedekindZeta\_residue} of $E$. Uniqueness of limits proves
+the claim.\hfill$\square$
+
+\sub{Field invariants}
+To unpack this value, write $r_1,r_2$ for the numbers of real and
+complex places of $E$, $h_E$ for its class number, $R_E$ for its
+regulator and $w_E$ for the order of its group of roots of unity.
+Using the discriminant from Section 12, Mathlib's residue formula reads
+\[
+ L(1)=\frac{2^{r_1}(2\pi)^{r_2}h_E R_E}{w_E\sqrt{23}} .
+\]
+\files{\texttt{CubicContinuation.lean}\enspace \texttt{cubicZeta\_residue}\enspace
+\texttt{etaL\_one}\enspace \texttt{etaL\_one\_ne\_zero}}
+
+\heading{19}{The strip and the trivial zeros}
+The product in Theorem 15 gives a zero-free region. Reflection then
+determines all the zeros of $L$ to the left of the imaginary axis.
+
+\point{\textbf{Theorem 17.} Every zero of $\Lambda$ lies in
+$0\le\Re(s)\le1$. In $\Re(s)<0$ the zeros of $L$ are exactly the
+negative integers. For each integer $n\ge0$,
+\[
+ L(-n)=0,\qquad
+ L'(-n)=(-1)^n n!\, b^n\Lambda(1+n)\ne0.
+\]
+In particular $L'(0)=b\,\mathrm{Res}_{s=1}Z_E(s)$.}
+
+\sub{Two products}
+Convergence of a product of nonzero factors alone would leave open
+the possibility of a zero limit. For $|z|\le1$, Section 1 gives
+\[
+ |P_p(z)-1|\le2|z|+|z|^2\le3|z|.
+\]
+For $\Re(s)>1$ the bound is summable over $p$ at $z=p^{-s}$.
+Thus the product of the denominators converges as well. Multiplying
+the two products gives $1$, so $L(s)\ne0$. The gamma factor gives
+$\Lambda(s)\ne0$ there. Reflection excludes zeros of $\Lambda$ for
+$\Re(s)<0$, where the only zeros of $L$ come from $1/\Gamma$.
+
+\sub{Simplicity}
+Write $G=1/\Gamma$. From $G(z)=zG(z+1)$ and $G(1)=1$ we get
+$G'(0)=1$. Differentiating at each successive negative integer gives
+$G'(-n)=(-1)^n n!$. Apply the product rule to
+$L(s)=\Lambda(s)b^{-s}G(s)$ at $-n$, where $G(-n)=0$, and reflect
+$\Lambda(-n)$ to $\Lambda(1+n)$. For $n>0$ this is nonzero by the product argument. For $n=0$, Theorem 16 gives
+$\Lambda(1)=bL(1)\ne0$.\hfill$\square$
+
+\sub{An independent numerical check}
+The script \texttt{check\_mellin.py} evaluates both eta products with
+2,048 factors each. It checks inversion at 32 points and integrates in
+$\log t$ on $[-4,4]$ with 128 and 256 panels. All eight reflection
+pairs and both series comparisons at $s=5,6$ agree within $10^{-11}$.
+These are finite checks of the normalization. The proofs use no
+quadrature estimates.
+
+\begin{center}\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$s$ & $1-s$ & Common value of $\Lambda$ to nine decimals\\
+\midrule
+$0$ & $1$ & $0.281199574$\\
+$5$ & $-4$ & $5.998801406$\\
+$6$ & $-5$ & $23.326605341$\\
+$2.25+1.25i$ & $-1.25-1.25i$ & $0.264062760+0.235848917i$\\
+$-2+5i$ & $3-5i$ & $0.007313992+0.027981659i$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\files{\texttt{ZeroFree.lean}\enspace \texttt{ZeroLocation.lean}\enspace
+\texttt{SpecialValues.lean}}
+
+\heading{20}{Reading the formal statements}
 \sub{Two examples}
 The primes 13 and 59 both have square discriminant. For $13=Q_2(2,1)$, the normalized pair is $(9,1)$, with $h=2$ and $d_0=3$. Thus $\delta=(9-3s)/(2s^3)=-\oo^2$. Its residue in $\F_4$ is $\oo^2$, which is a noncube, so $f$ has no root modulo 13. For $59=Q_1(5,2)$ the pair is $(6,1)$, with $h=1$ and $d_0=2$. This gives $\delta=(6-3s)/s^2=-1+2\oo$, of residue 1. The roots are $4,13,42$ modulo 59. The corresponding coefficients are $-1$ and $2$.
 
 \sub{Reading the Lean statements}
-The accompanying v1.7.0 archive contains all proofs. Source links for Sections 1--11 point to the unchanged files in v1.6.0. In the namespace \texttt{Level23}, \texttt{e n} is the integer coefficient of a finite product and \texttt{rootCount p} is the cardinality of a filtered finite set in \texttt{ZMod p}. The cast to the integers precedes subtraction, so the no-root case gives $-1$.
+The accompanying v1.8.0 archive contains all proofs. Source links for Sections 1--11 point to the unchanged files in v1.6.0. In the namespace \texttt{Level23}, \texttt{e n} is the integer coefficient of a finite product and \texttt{rootCount p} is the cardinality of a filtered finite set in \texttt{ZMod p}. The cast to the integers precedes subtraction, so the no-root case gives $-1$.
 
 \begin{center}\small
 \begin{tabular}{@{}ll@{}}
@@ -694,29 +969,28 @@ Declaration & Content\\
 \texttt{ideal\_count} & Number of ideals of each positive norm\\
 \texttt{divisor\_bound\_eq\_iff} & All equality cases for the divisor bound\\
 \texttt{dedekind\_zeta\_factorization} & Global identity in the half-plane of absolute convergence\\
+\texttt{functional\_equation} & Reflection of the Mellin integral at every complex argument\\
+\texttt{Artin.entire\_continuation} & Existence and uniqueness for the determinant product\\
+\texttt{etaL\_trivial\_simple} & Simple zeros at all nonpositive integers\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\sub{What the comparison means}
-The definition \src{ArtinPlaces}{Artin.LocalFactor} uses the finite quotient $G$.
-It requires an injective linear map $J\colon\C^d\to V$ with image exactly
-$V^{I_Q}$ and a matrix $M$ such that $R(g)J=JM$ and
-$\det(1-TM)=P_p(T)$ after extension of scalars. The formalization also proves the global zeta identity for $\Re(s)>1$. It does not address the archimedean
-factor, the conductor or analytic continuation of global $L$-functions.
+\sub{Scope of the continuation}
+Theorems 14--17 concern the specific two-dimensional representation of this cubic. The scale $\sqrt{23}$ comes from the eta transformation. An arithmetic computation of its Artin conductor is outside the scope of the proof. The strip bound places no further restriction on the real parts of zeros inside the strip.
 
 \sub{Reproduction}
-In the v1.7.0 \texttt{level23} directory use Lean 4.35.0, the Lake manifest and Python 3.9 or later.
+In the v1.8.0 \texttt{level23} directory use Lean 4.35.0, the Lake manifest and Python 3.9 or later.
 \begin{quote}\ttfamily\small
 lake exe cache get\\
 lake build\\
 python3 verify\_release.py
 \end{quote}
-The script verifies the file hashes, runs \texttt{Audit.lean} and repeats the six numerical tests. All 148 axiom reports use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The script verifies the file hashes, runs \texttt{Audit.lean} and repeats the seven numerical tests. All 211 axiom reports use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 \files{\texttt{Level23.lean}\enspace \texttt{Audit.lean}\enspace
 \texttt{audit.txt}\enspace \texttt{lake-manifest.json}}
 
-\heading{16}{Checks, prior work and credits}
+\heading{21}{Checks, prior work and credits}
 \sub{Finite cross-check}
 The accompanying \texttt{check\_primes.py} obtains the coefficients by convolving the two sparse series given by Euler's pentagonal number theorem. It counts roots by computing
 \[

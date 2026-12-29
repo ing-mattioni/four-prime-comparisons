@@ -81,6 +81,7 @@ def main():
     compare(run(*python, "paper/check_primes.py"), "paper/checks.txt")
     compare(run(*python, "paper/check_indices.py"), "paper/indices.txt")
     compare(run(*python, "paper/check_ideals.py"), "paper/ideals.txt")
+    compare(run(*python, "paper/check_mellin.py"), "paper/mellin.txt")
     for script in ("verify_form_law.py", "verify_move.py", "verify_jacobi.py"):
         print(run(*python, script), end="")
     print("All requested checks passed.")

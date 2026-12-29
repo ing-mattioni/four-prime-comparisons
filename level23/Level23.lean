@@ -13,3 +13,6 @@ public import Level23.Euler
 public import Level23.AllPositive
 public import Level23.Artin
 public import Level23.DedekindZeta
+public import Level23.ArtinCompletion
+public import Level23.ComplexPlace
+public import Level23.ZeroLocation
