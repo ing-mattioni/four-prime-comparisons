@@ -10,3 +10,5 @@ public import Level23.Jacobi
 public import Level23.RationalSymbol
 public import Level23.AllPrimes
 public import Level23.Euler
+public import Level23.AllPositive
+public import Level23.Artin

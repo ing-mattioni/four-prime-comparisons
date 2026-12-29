@@ -1,6 +1,6 @@
 # The cubic and the eta product at level 23
 
-**Lean 4.33.1 · 29 December 2026** · [Proof entry point](Level23.lean) · [Axiom checks](Audit.lean) · [Related image paper](https://github.com/ing-mattioni/four-prime-comparisons/blob/77a5920a4b5be12e6ccb83ab0bcd9d2f43a5bcd8/J0-23-image.pdf)
+**Lean 4.35.0 · 29 December 2026** · [Proof entry point](Level23.lean) · [Axiom checks](Audit.lean) · [Related image paper](https://github.com/ing-mattioni/four-prime-comparisons/blob/77a5920a4b5be12e6ccb83ab0bcd9d2f43a5bcd8/J0-23-image.pdf)
 
 [Read the dedicated preprint](paper/Cubic-level-23.pdf) · [Paper source and reproduction guide](paper/) · [Finite check through one million](paper/checks.txt)
 
@@ -8,6 +8,85 @@ Let $r_1(n)$ and $r_2(n)$ count all integral representations of $n$ by
 $x^2+xy+6y^2$ and $2x^2+xy+3y^2$, respectively. Let $a_n$ be the coefficient
 of $q^n$ in $q\prod_{j\ge 1}(1-q^j)(1-q^{23j})$ and $N_p$ the number
 of distinct roots of $X^3-X-1$ in the prime field.
+
+## All positive coefficients
+
+Write $n=\prod p^{k_p}$. The theorem [all_positive](Level23/AllPositive.lean) gives
+
+$$
+a_n=\prod_{p\mid n}L(N_p,k_p) \qquad(n\ge1).
+$$
+
+The empty product gives $a_1=1$. The local values start at exponent zero.
+
+| Distinct roots $N_p$ | $L(N_p,k)$ |
+|---|---|
+| 3 | $k+1$ |
+| 2 (only at 23) | $1$ |
+| 1 | $1$ for even $k$, $0$ for odd $k$ |
+| 0 | $1,-1,0$ periodically according to $k\bmod 3$ |
+
+For example, the polynomial has no root modulo 2 and three roots modulo 59.
+Hence $a_4=0$, $a_8=1$, $a_{59^2}=3$ and $a_{8\cdot23\cdot59^2}=3$.
+Counting roots modulo composite integers and subtracting one would give
+the wrong answer already at 4.
+
+[HeckeOne](Level23/HeckeOne.lean) uses the weight-one slash action with the
+quadratic character. [HeckeSeries](Level23/HeckeSeries.lean) computes the
+Fourier coefficients of this transform. Multiplication by the theta
+half-difference $B$ gives a weight-two cusp form, so two coefficients
+identify $B T_p B=a_pB^2$. Cancelling the nonzero formal series $B$
+in [HeckeIdentity](Level23/HeckeIdentity.lean) proves
+
+$$
+a_{pn}+\chi_{23}(p)\,\mathbf1_{p\mid n}a_{n/p}=a_pa_n.
+$$
+
+The second term is interpreted as zero when $p$ does not divide $n$.
+[CoefficientCore](Level23/CoefficientCore.lean) and
+[Multiplicativity](Level23/Multiplicativity.lean) derive coprime
+multiplicativity, the recurrence and its closed solutions.
+The theorem `local_series` also proves the formal inverse identity
+$D_p(X)\sum_{k\ge0}a_{p^k}X^k=1$ for the cubic denominator.
+The theorem `unique_coefficients` gives uniqueness among normalized
+multiplicative sequences with these inverses. The analytic conclusion
+`eta_series_from_roots` uses just the root-count formula as the coefficients
+of a convergent expansion on the upper half-plane.
+
+## Artin comparison at every finite prime
+
+[Artin](Level23/Artin.lean) works on the finite Galois group of the splitting
+field over $\mathbb Q$. Its representation $\rho$ is the complex standard
+representation of $S_3$ on the plane of coordinate sum zero.
+[Standard](Level23/Standard.lean) constructs the matrices and proves
+irreducibility. [Absolute](Level23/Absolute.lean) pulls this representation
+back to the absolute Galois group of $\mathbb Q$ by continuous surjective
+restriction. [ArtinPlaces](Level23/ArtinPlaces.lean) proves that the image
+has order six. [IntegralRoots](Level23/IntegralRoots.lean) labels the
+integral roots equivariantly and calculates the square of the Vandermonde
+product. Away from 23 they remain distinct in the residue field, so inertia
+acts trivially and the fixed points of arithmetic Frobenius count roots in
+the prime field.
+
+At 23 the integral square root of $-23$ forces nontrivial inertia.
+The reduction has one singleton fibre and one pair. Thus inertia acts by
+a transposition and any Frobenius lift acts trivially on the fixed line.
+This yields $1-X$, including the loss of one dimension.
+
+For **every** prime ideal $Q$ above $p$ and **every** arithmetic Frobenius
+lift $g$, `Artin.local_factor` exhibits coordinates on $V^{I_Q}$ and computes
+
+$$
+\det(1-X\rho(g)\mid V^{I_Q})=1-a_pX+\chi_{23}(p)X^2.
+$$
+
+The definition `LocalFactor` requires the coordinate map to be injective,
+to have image exactly the fixed vectors, and to intertwine the exhibited
+matrix with $\rho(g)$. The theorem `Artin.correspondence` also supplies
+existence of a place and lift and the formal inverse identity. This is a
+finite-prime comparison for this particular representation. It does not
+address analytic continuation, archimedean factors or general Langlands
+reciprocity. The preprint in `paper/` describes the earlier v1.5.0 result.
 
 ## The all-prime theorem
 
@@ -36,7 +115,7 @@ The only hypothesis is primality. [Level23.eta_series](Level23/Euler.lean) prove
 
 The [mathematical argument](Reciprocity.md) explains the [normalization at 3](Level23/ReductionLaw.lean), [unit correction](Level23/Correction.lean) and [residue calculation at 2](Level23/AtTwo.lean). [Primary](Level23/Primary.lean), [Primitive](Level23/Primitive.lean) and [Jacobi](Level23/Jacobi.lean) reduce the transfer between cube tests to cubic Jacobi laws. [RationalSymbol](Level23/RationalSymbol.lean) constructs the symbol. [AllPrimes](Level23/AllPrimes.lean) proves its periodicity for primary numerators and rational denominators using Gauss and Jacobi sums and descent on the norm. This supplies every input to the intermediate reductions. See [the reciprocity proof](Jacobi.md) and [finite checks](verify_form_law.py).
 
-The correspondence is classical. The formalized polynomial on the arithmetic side uses the root counts and a separate definition at 23. The [Galois calculation](Level23/Cubic.lean) studies the permutation action over the rationals. A construction of local Artin representations and a general Langlands correspondence are outside the scope of the proof.
+The correspondence is classical. The formalized polynomial on the arithmetic side uses the root counts and a separate definition at 23. The [Galois calculation](Level23/Cubic.lean) studies the permutation action over the rationals. The extension above uses this action to compute the local Artin factors.
 
 ## How the proofs fit together
 
@@ -79,14 +158,27 @@ From this directory, with the pinned Lean toolchain and Lake available, run
 lake exe cache get
 lake build
 lake env lean Audit.lean
+python3 paper/check_indices.py
 ```
 
-All modules were checked directly with Lean 4.33.1 against the pinned Mathlib
-revision in [the manifest](lake-manifest.json). The 76 checks in [Audit](Audit.lean)
+The numerical comparison in [indices.txt](paper/indices.txt) checks all positive
+indices through one million using Euler's pentagonal expansion and prime-field
+polynomial gcds. It is independent of the Lean proof.
+
+All modules were checked directly with Lean 4.35.0 against the pinned Mathlib
+revision in [the manifest](lake-manifest.json). The 115 checks in [Audit](Audit.lean)
 reported only `propext`, `Classical.choice` and `Quot.sound`. See the [audit output](audit.txt). Some
 linter messages remain. The sources contain no proof placeholders or native
 decision proofs. This project has its own toolchain, separate from the
 earlier Lean companions.
+
+The verification here used the official Lean 4.35.0 binary. The Azure cache
+endpoint returned HTTP 403. The Mathlib build files came from the
+[4.35.0 repack](https://github.com/catap/mathlib-cache/releases/tag/v4.35.0)
+of the community cache (archive SHA-256
+`e5078c528860baf823ea28d5ab8405d34eb1c353b79d049b44968246da41623b`).
+The commands above use the standard Mathlib cache instead. No external
+compiled files are distributed with these sources.
 
 ## Attribution and scope
 

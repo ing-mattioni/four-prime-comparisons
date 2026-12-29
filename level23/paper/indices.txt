@@ -1,0 +1,3 @@
+Checked all 1000000 positive indices including 78498 primes and 236 higher prime powers.
+No discrepancies between the eta expansion and the product from cubic root counts.
+Coefficient frequencies: [(-6, 1), (-4, 1329), (-3, 101), (-2, 30323), (-1, 61820), (0, 816715), (1, 55243), (2, 32472), (3, 98), (4, 1890), (6, 7), (8, 1)]

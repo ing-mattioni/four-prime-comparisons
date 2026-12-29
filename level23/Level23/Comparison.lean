@@ -17,7 +17,7 @@ namespace Level23
 noncomputable def conv (a d : ℕ → ℂ) (n : ℕ) : ℂ :=
   ∑ ij ∈ Finset.HasAntidiagonal.antidiagonal n, a ij.1 * d ij.2
 
-private theorem series_product {q x y : ℂ} {a d : ℕ → ℂ}
+theorem series_product {q x y : ℂ} {a d : ℕ → ℂ}
     (h : HasSum (fun n ↦ a n • q ^ n) x) (k : HasSum (fun n ↦ d n • q ^ n) y) :
     HasSum (fun n ↦ conv a d n • q ^ n) (x * y) := by
   have ha := h.summable.norm
@@ -50,7 +50,7 @@ theorem b_zero : b 0 = 0 := by
 theorem b_one : b 1 = 1 := by norm_num [b, r1_1, r2_1]
 theorem b_two : b 2 = -1 := by norm_num [b, r1_2, r2_2]
 
-private theorem initial (d : ℕ → ℂ) :
+theorem initial (d : ℕ → ℂ) :
     conv b d 1 = d 0 ∧ conv b d 2 = d 1 - d 0 := by
   simp [conv, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk, Finset.sum_range_succ,
     b_zero, b_one, b_two, sub_eq_add_neg]

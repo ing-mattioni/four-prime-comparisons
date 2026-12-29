@@ -8,6 +8,10 @@ These are research drafts. Independent mathematical review is pending and priori
 
 ## Counting roots of x³ − x − 1 with a weight-one eta product in Lean
 
+[Extension to every positive index](level23/Level23/AllPositive.lean) · [Artin representation](level23/Level23/Absolute.lean) · [Local comparison](level23/Level23/Artin.lean) · [Proof guide](level23/)
+
+The working tree extends the published prime comparison to all positive integers. The formula uses only the prime factorization and the number of roots modulo each prime. The two-dimensional complex representation comes from the actual splitting field. Lean checks the Frobenius determinants on inertia invariants, including the fixed line at 23. The preprint and archive below retain the original release.
+
 **v1.5.0** · [Dedicated preprint](level23/paper/Cubic-level-23.pdf) · [LaTeX](level23/paper/Cubic-level-23.tex) · [Reproduction guide and checks](level23/paper/) · [Standalone archive](level23/Cubic-level-23-v1.5.0.zip)
 
 [All-prime proof](level23/Level23/AllPrimes.lean) · [Euler polynomials](level23/Level23/Euler.lean) · [Proof guide and audit](level23/) · [Standalone Left to Solve Wiki contributions](left-to-solve/)
