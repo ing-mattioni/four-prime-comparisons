@@ -23,7 +23,7 @@ The project proves the following statements without arithmetic hypotheses beyond
 
 [Reciprocity](Level23/Reciprocity.lean) reduces the all-prime identity to a test in the quadratic algebra $s^2=-3$. For $p=ax^2+xy+cy^2$ with $(a,c)=(1,6)$ or $(2,3)$, put $X=2ax+y$ and $Y=y$. At primes greater than 3 other than 23 the required condition says that $-4Y^2(X-3sY)$ is a cube modulo $p$ exactly in the first case.
 
-The [proof draft](Reciprocity.md) gives a mathematical argument using classical cubic reciprocity. Lean checks the reduction to this test. The Eisenstein-integer argument is still outside Lean. A [separate Python calculation](verify_form_law.py) verified the test on 104,434 representations through one million.
+The [proof draft](Reciprocity.md) gives a mathematical argument using classical cubic reciprocity. Lean checks the reduction to this test, the [normalization at 3](Level23/ReductionLaw.lean), the [unit correction](Level23/Correction.lean) and the [residue calculation at 2](Level23/AtTwo.lean). The Eisenstein-integer reciprocity argument is still outside Lean. A [separate Python calculation](verify_form_law.py) verified the test on 104,434 representations through one million.
 
 ## What remains
 
@@ -82,7 +82,7 @@ lake env lean Audit.lean
 ```
 
 All modules were checked directly with Lean 4.33.1 against the pinned Mathlib
-revision in [the manifest](lake-manifest.json). The 29 checks in [Audit](Audit.lean)
+revision in [the manifest](lake-manifest.json). The 37 checks in [Audit](Audit.lean)
 reported only `propext`, `Classical.choice` and `Quot.sound`. Some upstream
 linter messages remain. The sources contain no proof placeholders or native
 decision proofs. This project has its own toolchain, separate from the

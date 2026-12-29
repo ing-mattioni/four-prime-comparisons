@@ -1,6 +1,6 @@
 # From the two binary forms to cubic reciprocity
 
-**Proof draft, 29 December 2026.** The first reduction below is checked in Lean. The Eisenstein-integer argument in Sections 2–5 is a handwritten proof using the classical law of cubic reciprocity. It has not been checked by Lean or independently reviewed. The correspondence itself is classical.
+**Proof draft, 29 December 2026.** Lean checks the reduction in Section 1, the change of variables in Section 2, the modulo-nine correction in Section 4 and the final cube test at 2 in Section 5. The remaining Eisenstein-integer argument is a handwritten proof using the classical law of cubic reciprocity. Independent review is pending. The correspondence itself is classical.
 
 ## 1. The checked interface
 
@@ -95,12 +95,16 @@ Thus $(B/p)_3=(\delta/2)_3^2$ gives exactly the two required answers. This concl
 
 ## What remains to formalize
 
-The Lean project stops at Section 1. One potential source for the classical law is [Tau Ceti's prime-against-integer theorem](https://github.com/TauCetiProject/TauCeti/blob/cd41bffcb343151b3e58c89392e206b11fe78c1c/TauCeti/NumberTheory/NumberField/Cyclotomic/Three/CubicReciprocity.lean). It is not imported here. Connecting that proof requires compatible toolchains, a bridge between the two descriptions of the quadratic algebra, extension to primary composite arguments, and the local calculations above.
+[Normalize](Level23/Normalize.lean) and [ReductionLaw](Level23/ReductionLaw.lean) check the reduction through Section 2. In Lean the multiplier is recorded separately as $m=1$ or $101$, so the norm equation reads $X^2+23Y^2=km^3p$ with $k=1$ or $8$. The theorem `via_reduced_law` has the remaining normalized statement as an explicit hypothesis. [Correction](Level23/Correction.lean) verifies the divisibility by 9 in Section 4 when 3 divides $X$.
+
+[AtTwo](Level23/AtTwo.lean) checks the last residue calculation by expanding cubes in the basis $(1,\omega)$ modulo 2. The remaining proposition is `Level23.Transfer`. It states that after normalization, cubeness of $-4Y^2(X-3sY)$ modulo $p$ agrees with cubeness of $(X-3sY)/2^e$ modulo 2, with the division performed in the integral ring first. The proof of `via_transfer` takes this as a hypothesis. The missing step is the cubic-symbol comparison between these two tests in Sections 3–5. One potential source for the classical law is [Tau Ceti's prime-against-integer theorem](https://github.com/TauCetiProject/TauCeti/blob/cd41bffcb343151b3e58c89392e206b11fe78c1c/TauCeti/NumberTheory/NumberField/Cyclotomic/Three/CubicReciprocity.lean). It is not imported here. Connecting that proof requires compatible toolchains, a bridge between the two descriptions of the quadratic algebra, extension to primary composite arguments, and the local calculations above.
 
 ## Independent finite check
 
 Run `python3 verify_form_law.py` in this directory. The script enumerates all representations in the stated range by completing the square. Dividing $A$ by $(2Y)^3$ gives a norm-one element $w=(-X+3sY)/(2Y)$. In the split case the norm-one group consists of $(z,z^{-1})$ and has order $p-1$. In the inert case it is cyclic of order $p+1$ and the norm of any cube root of $w$ must be 1, since $3\nmid p-1$. Thus in both cases the cube test on this group of order $n$ is $w^{n/3}=1$. This computation is separate from Lean and uses no cubic root counts.
 
 Through $10^6$ the check covered 78,495 primes greater than 3 other than 23. Of these 13,032 were principal, 26,153 secondary and 39,310 inert. All 104,434 representations passed. This finite check does not imply the universal statement.
+
+The additional script `python3 verify_move.py` checks the transformation on all 104,430 representations outside the exceptional prime 101. It uses the change of variables 52,068 times, verifies primitivity and the correction at 3 and checks that the predicted residue at 2 gives the same answer as the original cube test.
 
 Claudio Mattioni proposed the cubic comparison and directed the project. OpenAI Codex developed the proof draft, software and checks.

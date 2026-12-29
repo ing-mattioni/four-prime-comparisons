@@ -35,7 +35,7 @@ def cube_test(X, Y, p):
     return t == (1, 0)
 
 
-def verify(bound):
+def verify(bound, check=cube_test):
     assert bound >= 5
     prime = bytearray([1])*(bound+1)
     prime[0] = prime[1] = 0
@@ -56,7 +56,7 @@ def verify(bound):
                 if p<=3 or p==23 or not prime[p]:
                     continue
                 assert X*X+23*Y*Y == 4*a*p
-                assert cube_test(X, Y, p) == (a==1), (a,p,x,Y)
+                assert check(X, Y, p) == (a==1), (a,p,x,Y)
                 counts[p][a-1] += 1
     totals = [0,0,0]
     for p in range(5,bound+1):

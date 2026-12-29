@@ -3,3 +3,6 @@ public import Level23.Cubic
 public import Level23.Table
 public import Level23.Examples
 public import Level23.Reciprocity
+public import Level23.ReductionLaw
+public import Level23.Correction
+public import Level23.AtTwo

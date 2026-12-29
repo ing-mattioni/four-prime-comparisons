@@ -29,3 +29,11 @@ import Level23
 #print axioms Level23.form_test
 #print axioms Level23.form_law_iff
 #print axioms Level23.reciprocity_iff
+#print axioms Level23.Normalize.move
+#print axioms Level23.Normalize.good_test
+#print axioms Level23.at101
+#print axioms Level23.via_reduced_law
+#print axioms Level23.Normalize.unit_correction
+#print axioms Level23.cubeAtTwo_iff
+#print axioms Level23.residueTwo_iff
+#print axioms Level23.via_transfer
