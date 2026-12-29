@@ -1,5 +1,5 @@
 name = "Level23"
-version = "0.3.0"
+version = "1.7.0"
 defaultTargets = ["Level23"]
 
 [[require]]

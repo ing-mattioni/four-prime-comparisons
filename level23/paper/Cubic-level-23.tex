@@ -10,12 +10,12 @@
 \hypersetup{linkcolor=sea,citecolor=sea,urlcolor=sea,
  pdftitle={Counting roots of x cubed minus x minus 1 with a weight-one eta product in Lean},
  pdfauthor={Claudio Mattioni project with OpenAI Codex},
- pdfsubject={Formal verification of all eta coefficients and the Artin representation at level 23},
- pdfkeywords={Lean 4, modular forms, cubic reciprocity, Jacobi sums, Dedekind eta, Artin representation, Hecke operators}}
+ pdfsubject={The Artin representation, ideal counts and Dedekind zeta function for the cubic of discriminant -23},
+ pdfkeywords={Lean 4, modular forms, cubic reciprocity, Jacobi sums, Dedekind eta, Artin representation, Hecke operators, Dedekind zeta, ideal norms}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{note}Number theory \enspace / \enspace Formal verification}
 \fancyhead[R]{\small\sffamily\color{sea}The level-23 cubic}
-\fancyfoot[L]{\small\sffamily\color{note}Mattioni project \enspace / \enspace v1.6.0 \enspace / \enspace 29 December 2026}
+\fancyfoot[L]{\small\sffamily\color{note}Mattioni project \enspace / \enspace v1.7.0 \enspace / \enspace 29 December 2026}
 \fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \newcommand{\repo}{https://github.com/ing-mattioni/four-prime-comparisons}
@@ -52,19 +52,18 @@
 \begin{document}
 \thispagestyle{empty}
 \pdfbookmark[1]{1 The prime comparison}{s1}
-\noindent{\sffamily\small\bfseries\color{sea}FORMAL NUMBER THEORY\hfill PREPRINT\enspace v1.6.0\quad 29 DECEMBER 2026\par}
+\noindent{\sffamily\small\bfseries\color{sea}FORMAL NUMBER THEORY\hfill PREPRINT\enspace v1.7.0\quad 29 DECEMBER 2026\par}
 \vspace{6mm}
 \noindent{\sffamily\bfseries\color{ink}\fontsize{25}{29}\selectfont
 Counting roots of $\boldsymbol{x^3-x-1}$ with a\\[2pt]
 weight-one eta product in Lean\par}
 \vspace{2mm}
-\noindent{\sffamily\large\color{sea}All Fourier coefficients and the Artin representation at level 23\par}
+\noindent{\sffamily\large\color{sea}Fourier coefficients, the Artin representation and the cubic zeta function\par}
 \vspace{3mm}
 \noindent{\sffamily Claudio Mattioni, project direction\quad$\cdot$\quad OpenAI Codex, proofs and text\par}
 \noindent{\color{sea}\rule{\linewidth}{0.8pt}}
 \par\noindent\textbf{Abstract.}
-We formalize in Lean 4 the relation between the roots of $x^3-x-1$ modulo primes and every Fourier coefficient of $\eta(z)\eta(23z)$. A cubic reciprocity argument identifies the prime coefficients. A weight-one Hecke relation then gives a product formula for every positive index. We construct the continuous irreducible two-dimensional Artin representation of the cubic and compute its local determinants at every finite prime. At 23 the inertia invariants form a line fixed pointwise by Frobenius, giving the factor $1-T$.
-
+We prove in Lean 4 that the coefficient of $q^p$ in $\eta(z)\eta(23z)$ is the number of distinct roots of $x^3-x-1$ modulo the prime $p$, minus one. A weight-one Hecke relation recovers every positive coefficient. We construct the irreducible Artin representation and compute its local factors at every prime. In the cubic field, the number of ideals of norm $n$ equals the sum of the coefficients over divisors of $n$. This gives the Dedekind zeta factorization for $\Re(s)>1$.
 \sub{1\quad The prime comparison}
 For $z\in\HH$, put $q=e^{2\pi i z}$ and write
 \[
@@ -91,7 +90,7 @@ Two linear factors, one repeated & 23 & 2 & 1 & 0 & $1-T$\\
 \bottomrule
 \end{tabular}
 \end{center}
-\noindent Serre gives this identity and a class field explanation \cite[\S5.3 and Note 5.3]{Serre}. Sections 2--7 prove the prime comparison. Sections 8--9 recover all $a_n$ from the table. Sections 10--11 derive the same polynomials from the Galois action on the three roots.
+\noindent Serre gives this identity and a class field explanation \cite[\S5.3 and Note 5.3]{Serre}. Sections 2--7 prove the prime comparison. Sections 8--9 recover all $a_n$ from the table. Sections 10--11 give the Artin factors. Sections 12--14 count ideals and factor the zeta function.
 \files{\src{AllPrimes}{Level23.all\_primes}\quad
 \src{Euler}{Level23.eta\_series}\quad \src{Euler}{Level23.euler\_eq}}
 
@@ -506,12 +505,174 @@ The inverse determinant gives the prime-power coefficients.
 \src{ArtinPlaces}{ramified\_line}\enspace \src{Artin}{local\_factor}\enspace
 \src{Artin}{correspondence}}
 
-\heading{12}{Reading the formal statements}
+\heading{12}{The cubic field and its local factors}
+Let $E=\Q[t]/(t^3-t-1)$ and write $\alpha$ for the image of $t$.
+This field has degree three by irreducibility. The field $K$ of Section 10
+is its splitting field and has degree six. We count ideals in $\mathcal O_E$.
+In Lean, $E$ is \texttt{Level23.CubicField.F}.
+
+\point{\textbf{Proposition 10.} The ring of integers is $\mathcal O_E=\Z[\alpha]$
+and the discriminant of $E$ is $-23$. For every prime $p$, put
+$f_{\mathfrak p}=[\mathcal O_E/\mathfrak p:\F_p]$ for $\mathfrak p$ above $p$.
+Then in $\Z[T]$,
+\[
+  D_p(T):=\prod_{\mathfrak p\mid p}(1-T^{f_{\mathfrak p}})
+         =(1-T)P_p(T).
+\]
+Each distinct prime ideal contributes one factor.}
+
+\sub{An integral power basis}
+The root $\alpha$ is integral because its polynomial is monic.
+Sending it to each of the three roots gives the three complex embeddings
+of $E$. Their matrix on $1,\alpha,\alpha^2$ is a Vandermonde matrix.
+By the discriminant calculation of Section 10, the square of its determinant
+is $-23$. The integral trace matrix becomes the rational trace matrix
+after extending scalars, so the integral family has this same discriminant.
+
+Let $B$ be an integral basis and $M$ the matrix expressing
+$1,\alpha,\alpha^2$ in $B$. The change of basis formula gives
+\[
+ -23=\det(M)^2\operatorname{disc}(B).
+\]
+Squarefreeness forces $\det(M)$ to be a unit in $\Z$. Thus the three
+powers already form an integral basis. In particular the exponent of
+$\mathcal O_E/\Z[\alpha]$ is one.
+
+\sub{Reduction at every prime}
+The Kummer--Dedekind theorem now applies at every $p$.
+The prime ideals above $p$ correspond to distinct monic irreducible
+factors of $t^3-t-1$ over $\F_p$, and the residue degrees are the
+degrees of those factors. The four products are
+\begin{center}
+\begin{tabular}{@{}clll@{}}
+\toprule
+$N_p$ & Residue degrees & $D_p(T)$ & $P_p(T)$\\
+\midrule
+3 & $1,1,1$ & $(1-T)^3$ & $(1-T)^2$\\
+1 & $1,2$ & $(1-T)(1-T^2)$ & $1-T^2$\\
+0 & $3$ & $1-T^3$ & $1+T+T^2$\\
+2 & $1,1$ & $(1-T)^2$ & $1-T$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $23$ the reduction is $(t-3)(t-10)^2$. The repeated factor
+corresponds to a single prime of residue degree one. Its multiplicity
+records ramification. This gives the last line and proves the identity.\hfill$\square$
+\files{\texttt{CubicField.lean}\enspace \texttt{NormFactors.lean}\enspace
+\texttt{FactorDegrees.lean}\enspace \texttt{IdealCount.lean}}
+
+\heading{13}{Counting ideals of a prescribed norm}
+For $n\ge1$, let $A(n)$ count the integral ideals of $\mathcal O_E$
+of absolute norm $n$. An ideal has norm $n$ when its quotient ring
+has exactly $n$ elements.
+
+\point{\textbf{Theorem 11.} For every positive integer $n$,
+\[
+   \boxed{\displaystyle A(n)=\sum_{d\mid n}a_d}.
+\]
+In particular $A(23^k)=k+1$ for every $k\ge0$.}
+
+\sub{Removing prime divisors}
+The first step works for any number field. Fix a prime $p$ and
+an integer $m\ge1$ with $p\nmid m$. For a subset $S$ of the primes
+above $p$, let $A_S(n)$ count ideals of norm $n$ divisible by none of
+the primes in $S$. Form the series
+\[
+   H_S(T)=\sum_{k\ge0} A_S(p^km)T^k\quad\text{in }\Z[[T]].
+\]
+Take $\mathfrak p\mid p$ outside $S$, with $f=f_{\mathfrak p}$.
+For $k\ge f$, multiplication by $\mathfrak p$ bijects the ideals
+counted by $A_S(p^{k-f}m)$ with the ideals counted by $A_S(p^km)$
+that are divisible by $\mathfrak p$. Indeed the norm increases by
+$p^f$, cancellation gives injectivity, and a distinct prime of $S$
+cannot divide $\mathfrak p$. For $k<f$ no such multiple exists.
+Consequently
+\[
+ H_{S\cup\{\mathfrak p\}}(T)=(1-T^f)H_S(T).
+\]
+Every ideal whose norm is divisible by $p$ has a prime divisor above $p$.
+Removing all of them leaves just the constant term $A(m)$. It follows that
+$H_{\varnothing}(T)D_p(T)=A(m)$.
+
+\sub{Recovering the eta coefficients}
+Return to $E$. Proposition 10 and the formal inverse in Theorem 7 give
+\[
+ (1-T)H_{\varnothing}(T)=A(m)\sum_{k\ge0}a_{p^k}T^k.
+\]
+Thus $A(p^{k+1}m)-A(p^km)=A(m)a_{p^{k+1}}$. Summing this
+difference and using $a_1=1$ yields
+\[
+ A(p^km)=A(m)\sum_{j=0}^k a_{p^j}.
+\]
+The divisor sum of the $a_d$ satisfies the same formula by coprime
+multiplicativity. Both counts start at one, so induction by adjoining
+prime powers proves the theorem. Since $a_{23^j}=1$ for all $j$,
+the ramified formula follows as well.\hfill$\square$
+\files{\texttt{IdealSieve.remove\_all}\enspace \texttt{ideal\_series}\enspace
+\texttt{ideal\_step}\enspace \texttt{ideal\_count}\enspace \texttt{ideal\_count\_23}}
+
+\heading{14}{The Dedekind zeta function}
+For $s\in\C$ with $\sigma=\Re(s)>1$, define
+\[
+  L(F,s)=\sum_{n\ge1}\frac{a_n}{n^s},\qquad
+  \zeta_E(s)=\sum_{n\ge1}\frac{A(n)}{n^s}.
+\]
+The notation $F$ refers to the weight-one eta product of Section 1.
+The second series uses Mathlib's definition of the Dedekind zeta function.
+
+\point{\textbf{Theorem 12.} For every $n\ge1$ we have
+$|a_n|\le\tau(n)$, where $\tau(n)$ is the number of positive
+divisors of $n$. Both series converge absolutely when $\Re(s)>1$,
+and throughout this half-plane
+\[
+  \boxed{\displaystyle \zeta_E(s)=\zeta(s)L(F,s)} .
+\]}
+
+\sub{An absolute majorant}
+The local table of Section 9 gives $|L(r,k)|\le k+1$ in each case.
+Using Theorem 7 and counting the allowed exponents in each divisor,
+\[
+ |a_n|\le\prod_{p\mid n}(v_p(n)+1)=\tau(n).
+\]
+Every factor $v_p(n)+1$ in this product is positive. Equality forces all
+local bounds to be equalities. For $k>0$ this happens precisely when
+$r=3$. Thus equality holds if and only if $N_p=3$ for every $p\mid n$,
+in particular for every power of $59$. The divisor function is the Dirichlet
+convolution of the constant sequence $1$ with itself, so
+\[
+ \sum_{n\ge1}\frac{|a_n|}{n^\sigma}\le
+ \sum_{n\ge1}\frac{\tau(n)}{n^\sigma}=\zeta(\sigma)^2<\infty.
+\]
+
+\sub{Multiplication of the series}
+The absolutely convergent product of $\zeta(s)$ and $L(F,s)$ has
+coefficient $\sum_{d\mid n}a_d$ at $n^{-s}$. Theorem 11 identifies
+this coefficient with $A(n)$. This proves both convergence and the
+claimed value of $\zeta_E(s)$.\hfill$\square$
+
+The Lean theorem \texttt{dedekind\_zeta\_hasSum} proves convergence
+to the stated product, so the equality does not rely on a convention
+for divergent sums. The ideal of norm zero contributes no term.
+The theorem \texttt{dedekind\_zeta\_from\_roots} replaces the
+coefficients of $F$ by the explicit product in Theorem 7.
+
+\sub{An independent test}
+In the power basis, multiplication by $\alpha$ sends $(x,y,z)$ to
+$(z,x+z,y)$. Thus an index-$n$ lattice is an ideal exactly when this
+map preserves it. The script \texttt{check\_ideals.py} enumerates
+triangular Hermite bases and tests stability. For $1\le n\le200$ and
+$n=529$, every count agrees with the divisor sum obtained by multiplying
+the finite eta factors directly. For instance $A(8)=1$, $A(23)=2$,
+$A(59)=3$ and $A(529)=3$.
+\files{\texttt{DivisorBound.lean}\enspace \texttt{ZetaConvolution.lean}\enspace
+\texttt{DedekindZeta.lean}}
+
+\heading{15}{Reading the formal statements}
 \sub{Two examples}
 The primes 13 and 59 both have square discriminant. For $13=Q_2(2,1)$, the normalized pair is $(9,1)$, with $h=2$ and $d_0=3$. Thus $\delta=(9-3s)/(2s^3)=-\oo^2$. Its residue in $\F_4$ is $\oo^2$, which is a noncube, so $f$ has no root modulo 13. For $59=Q_1(5,2)$ the pair is $(6,1)$, with $h=1$ and $d_0=2$. This gives $\delta=(6-3s)/s^2=-1+2\oo$, of residue 1. The roots are $4,13,42$ modulo 59. The corresponding coefficients are $-1$ and $2$.
 
 \sub{Reading the Lean statements}
-The links point to the sources in release v1.6.0. In the namespace \texttt{Level23}, \texttt{e n} is the integer coefficient of a finite product and \texttt{rootCount p} is the cardinality of a filtered finite set in \texttt{ZMod p}. The cast to the integers precedes subtraction, so the no-root case gives $-1$.
+The accompanying v1.7.0 archive contains all proofs. Source links for Sections 1--11 point to the unchanged files in v1.6.0. In the namespace \texttt{Level23}, \texttt{e n} is the integer coefficient of a finite product and \texttt{rootCount p} is the cardinality of a filtered finite set in \texttt{ZMod p}. The cast to the integers precedes subtraction, so the no-root case gives $-1$.
 
 \begin{center}\small
 \begin{tabular}{@{}ll@{}}
@@ -530,6 +691,9 @@ Declaration & Content\\
 \src{Absolute}{Artin.absoluteRho} & Representation of the absolute Galois group\\
 \src{Artin}{Artin.local\_factor} & Determinant for every choice of place and lift\\
 \src{Artin}{Artin.correspondence} & Existence of a lift and the formal inverse identity\\
+\texttt{ideal\_count} & Number of ideals of each positive norm\\
+\texttt{divisor\_bound\_eq\_iff} & All equality cases for the divisor bound\\
+\texttt{dedekind\_zeta\_factorization} & Global identity in the half-plane of absolute convergence\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -538,23 +702,21 @@ Declaration & Content\\
 The definition \src{ArtinPlaces}{Artin.LocalFactor} uses the finite quotient $G$.
 It requires an injective linear map $J\colon\C^d\to V$ with image exactly
 $V^{I_Q}$ and a matrix $M$ such that $R(g)J=JM$ and
-$\det(1-TM)=P_p(T)$ after extension of scalars. The formalization covers
-all finite primes and all coefficients. It does not address the archimedean
+$\det(1-TM)=P_p(T)$ after extension of scalars. The formalization also proves the global zeta identity for $\Re(s)>1$. It does not address the archimedean
 factor, the conductor or analytic continuation of global $L$-functions.
 
 \sub{Reproduction}
-In the \href{\repo/tree/\rev/level23}{release directory} use Lean 4.35.0, the committed Lake manifest and Python 3.9 or later.
+In the v1.7.0 \texttt{level23} directory use Lean 4.35.0, the Lake manifest and Python 3.9 or later.
 \begin{quote}\ttfamily\small
 lake exe cache get\\
 lake build\\
 python3 verify\_release.py
 \end{quote}
-The script verifies the file hashes, reruns the \href{\repo/blob/\rev/level23/Audit.lean}{audit} and checks the numerical results. The \href{\repo/blob/\rev/level23/audit.txt}{115 axiom reports} use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
-\files{\href{\repo/tree/\rev/level23}{Release v1.6.0}\enspace
-\href{\repo/blob/\rev/level23/Level23.lean}{Root module}\enspace
-\href{\repo/blob/\rev/level23/lake-manifest.json}{Dependency manifest}}
+The script verifies the file hashes, runs \texttt{Audit.lean} and repeats the six numerical tests. All 148 axiom reports use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+\files{\texttt{Level23.lean}\enspace \texttt{Audit.lean}\enspace
+\texttt{audit.txt}\enspace \texttt{lake-manifest.json}}
 
-\heading{13}{Checks, prior work and credits}
+\heading{16}{Checks, prior work and credits}
 \sub{Finite cross-check}
 The accompanying \texttt{check\_primes.py} obtains the coefficients by convolving the two sparse series given by Euler's pentagonal number theorem. It counts roots by computing
 \[
@@ -571,8 +733,7 @@ Primes & 26,155 & 39,310 & 1 & 13,032 & 78,498\\
 \bottomrule
 \end{tabular}
 \end{center}
-All prime checks passed. The second script,
-\href{\repo/blob/\rev/level23/paper/check_indices.py}{\texttt{check\_indices.py}}, multiplies the entries of Section 9 at the exact prime exponents of each index. It agreed with the pentagonal expansion at all $10^6$ positive indices, including 236 higher prime powers. Of those million coefficients, 816,715 vanish. The proof is independent of these checks.
+All prime checks passed. The script \texttt{check\_indices.py} matched the product in Section 9 with the pentagonal expansion at all $10^6$ positive indices, including 236 higher prime powers. Of those coefficients, 816,715 vanish. A separate divisor sieve verified the bound and its equality criterion, with 14,477 instances of equality. Section 14 gives the ideal check.
 
 \sub{Context}
 The identity is classical \cite{Serre,Zagier}. For a broader approach using cubic Jacobi symbols and binary forms, see Sun \cite{Sun}. The Gauss sum method in Section 6 belongs to the classical theory of reciprocity \cite{Adhikari}. The \href{https://github.com/TauCetiProject/TauCeti/blob/cd41bffcb343151b3e58c89392e206b11fe78c1c/TauCeti/NumberTheory/NumberField/Cyclotomic/Three/CubicReciprocity.lean}{Tau Ceti project} also develops cubic reciprocity in Lean, including a primary prime against an integer. Our development proves the periodicity used here directly and has no Tau Ceti dependency. We make no priority claim for the formalization.

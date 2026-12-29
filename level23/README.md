@@ -1,6 +1,6 @@
 # The cubic and the eta product at level 23
 
-**v1.6.0 · Lean 4.35.0 · 29 December 2026** · [Proof entry point](Level23.lean) · [Axiom checks](Audit.lean) · [Related image paper](https://github.com/ing-mattioni/four-prime-comparisons/blob/77a5920a4b5be12e6ccb83ab0bcd9d2f43a5bcd8/J0-23-image.pdf)
+**v1.7.0 · Lean 4.35.0 · 29 December 2026** · [Proof entry point](Level23.lean) · [Axiom checks](Audit.lean) · [Related image paper](https://github.com/ing-mattioni/four-prime-comparisons/blob/77a5920a4b5be12e6ccb83ab0bcd9d2f43a5bcd8/J0-23-image.pdf)
 
 [Read the dedicated preprint](paper/Cubic-level-23.pdf) · [Paper source and reproduction guide](paper/) · [Prime checks](paper/checks.txt) · [All indices through one million](paper/indices.txt)
 
@@ -8,6 +8,47 @@ Let $r_1(n)$ and $r_2(n)$ count all integral representations of $n$ by
 $x^2+xy+6y^2$ and $2x^2+xy+3y^2$, respectively. Let $a_n$ be the coefficient
 of $q^n$ in $q\prod_{j\ge 1}(1-q^j)(1-q^{23j})$ and $N_p$ the number
 of distinct roots of $X^3-X-1$ in the prime field.
+
+## Ideals, the divisor bound and the Dedekind zeta function
+
+Let $E=\mathbb Q[\alpha]$ with $\alpha^3=\alpha+1$, and put
+$A(n)=\#\{I\subseteq\mathcal O_E:\ I\text{ is an ideal},\ N(I)=n\}$.
+This field has degree three. Its splitting field, used in the Artin construction,
+has degree six. Sections 12–14 of the preprint prove
+
+$$
+ A(n)=\sum_{d\mid n}a_d,\qquad |a_n|\le\tau(n)\qquad(n\ge1),
+$$
+
+$$
+ \zeta_E(s)=\zeta(s)\sum_{n\ge1}a_n n^{-s}\qquad(\Re s>1).
+$$
+
+| Statement in namespace `Level23` | What Lean verifies |
+|---|---|
+| [CubicField.powers_basis, CubicField.discr_F](Level23/CubicField.lean) | The integral basis $1,\alpha,\alpha^2$ and field discriminant $-23$ |
+| [norm_factors](Level23/NormFactors.lean), [cubic_factors](Level23/FactorDegrees.lean) | Kummer–Dedekind at every prime and the product over distinct irreducible factors |
+| [IdealSieve.remove_all](Level23/IdealSieve.lean) | A local power series identity for norm counts in any number field |
+| [ideal_count](Level23/IdealCount.lean) | The cardinality of the actual set of integral ideals of each positive norm |
+| [divisor_bound, divisor_bound_eq_iff](Level23/DivisorBound.lean) | Equality holds exactly when every prime factor of the index has three distinct roots. Every power of 59 attains the bound. |
+| [eta_LSeriesSummable](Level23/ZetaConvolution.lean) | Absolute convergence by comparison with the square of the Riemann zeta function |
+| [dedekind_zeta_hasSum, dedekind_zeta_factorization](Level23/DedekindZeta.lean) | The sum of the series and an identity for Mathlib's `NumberField.dedekindZeta` |
+| [dedekind_zeta_from_roots](Level23/DedekindZeta.lean) | The same factorization with all Fourier coefficients replaced by the prime-field formula |
+
+For a prime $p$ and $p\nmid m$, remove ideals divisible by a prime ideal
+$P$ over $p$ from the series $\sum_{k\ge0} A(p^km)T^k$. Each removal
+multiplies the series by $1-T^{f_P}$, where $f_P$ is the residue degree.
+Removing every such $P$ leaves the constant $A(m)$. The product of these
+factors equals $(1-T)P_p(T)$, with $P_p$ the cubic Euler denominator.
+The formal inverse in [AllPositive](Level23/AllPositive.lean) now gives
+
+$$
+ A(p^{k+1}m)-A(p^km)=A(m)a_{p^{k+1}}.
+$$
+
+At 23 the reduction is $(X-3)(X-10)^2$. The two distinct primes above 23
+each contribute $1-T$, so [ideal_count_23](Level23/DedekindZeta.lean)
+gives $A(23^k)=k+1$. The argument uses no analytic continuation.
 
 ## All positive coefficients
 
@@ -86,7 +127,7 @@ matrix with $\rho(g)$. The theorem `Artin.correspondence` also supplies
 existence of a place and lift and the formal inverse identity. This is a
 finite-prime comparison for this particular representation. It does not
 address analytic continuation, archimedean factors or general Langlands
-reciprocity. Sections 8–11 of the [preprint](paper/Cubic-level-23.pdf) give the extension beyond the original prime comparison.
+reciprocity. Sections 8–11 of the [preprint](paper/Cubic-level-23.pdf) give the extension beyond the original prime comparison. Sections 12–14 treat the cubic field and its zeta function.
 
 ## The all-prime theorem
 
@@ -162,15 +203,22 @@ python3 verify_release.py
 
 [The release checker](verify_release.py) uses Python 3.9+ with its standard library.
 It checks the SHA-256 manifest, runs `lake env lean Audit.lean`, compares the
-reports with the recorded output, and executes the five numerical scripts.
+reports with the recorded output, and executes the six numerical scripts.
 Run the checker before making changes, including regenerating the PDF.
 
 The numerical comparison in [indices.txt](paper/indices.txt) checks all positive
 indices through one million using Euler's pentagonal expansion and prime-field
-polynomial gcds. It is independent of the Lean proof.
+polynomial gcds. A direct divisor sieve verifies the bound and its equality
+criterion, with 14,477 instances of equality. This test is independent of Lean.
+
+The [ideal check](paper/check_ideals.py) counts ideals in the integral power
+basis by testing Hermite lattices for stability under multiplication by $\alpha$.
+It compares the results with divisor sums computed from a direct expansion of
+the finite eta product. The [recorded output](paper/ideals.txt) covers norms
+1 through 200 and 529. No discrepancy was found.
 
 All modules were checked directly with Lean 4.35.0 against the pinned Mathlib
-revision in [the manifest](lake-manifest.json). The 115 checks in [Audit](Audit.lean)
+revision in [the manifest](lake-manifest.json). The 148 checks in [Audit](Audit.lean)
 reported only `propext`, `Classical.choice` and `Quot.sound`. See the [audit output](audit.txt). Some
 linter messages remain. The sources contain no proof placeholders or native
 decision proofs. This project has its own toolchain, separate from the

@@ -1,0 +1,5 @@
+Checked ideals of every norm from 1 to 200 and 529.
+Hermite lattices covered: 5618032. Ideals found: 79.
+Selected (norm, count) pairs: [(1, 1), (2, 0), (4, 0), (5, 1), (8, 1), (23, 2), (59, 3), (115, 2), (177, 0), (529, 3)]
+Every ideal count agrees with the divisor sum of the eta coefficients.
+Verified |a_n| <= tau(n) for every n from 1 to 529.
