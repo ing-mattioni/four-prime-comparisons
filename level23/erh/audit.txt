@@ -1,0 +1,6 @@
+'ERH34.OAI.NumberTheory.ERH.extended_riemann_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.cubic_ERH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.cubicZeta_critical_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.completedL_critical_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.completed_critical_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.etaL_zero_classification' depends on axioms: [propext, Classical.choice, Quot.sound]

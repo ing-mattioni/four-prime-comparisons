@@ -29,3 +29,17 @@ Earlier contributions
 Proofs and other files merged before 29 November 2026 were submitted without an explicit licence line. They are
 published here under the same terms as above; any author who disagrees can ask for their file to be removed by
 opening an issue.
+
+Level 23 additions for v1.9.0
+------------------------------
+Level23/CubicBoundary.lean adapts the logarithm argument in
+Mathlib/NumberTheory/LSeries/Nonvanishing.lean (Michael Stoll and David
+Loeffler, copyright 2024 Michael Stoll, Apache-2.0).
+
+The two ERH definitions in Level23/CriticalLine.lean follow the Formal
+Conjectures project (copyright 2026 The Formal Conjectures Authors,
+Apache-2.0) as stated in openai/math, commit
+0a7d702ba75db81ba09de7600adeefcd637588c1, file
+lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean.
+They have been placed in the Level23 namespace. The external ERH proof is
+attributed to the authors of openai/math, family 384.

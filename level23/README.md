@@ -1,6 +1,6 @@
 # The cubic and the eta product at level 23
 
-**v1.8.0 · Lean 4.35.0 · 29 December 2026** · [Proof entry point](Level23.lean) · [Axiom checks](Audit.lean) · [Related image paper](https://github.com/ing-mattioni/four-prime-comparisons/blob/77a5920a4b5be12e6ccb83ab0bcd9d2f43a5bcd8/J0-23-image.pdf)
+**v1.9.0 · Lean 4.35.0 · 29 December 2026** · [Proof entry point](Level23.lean) · [Axiom checks](Audit.lean) · [Related image paper](https://github.com/ing-mattioni/four-prime-comparisons/blob/77a5920a4b5be12e6ccb83ab0bcd9d2f43a5bcd8/J0-23-image.pdf)
 
 [Read the dedicated preprint](paper/Cubic-level-23.pdf) · [Paper source and reproduction guide](paper/) · [Prime checks](paper/checks.txt) · [All indices through one million](paper/indices.txt)
 
@@ -8,6 +8,14 @@ Let $r_1(n)$ and $r_2(n)$ count all integral representations of $n$ by
 $x^2+xy+6y^2$ and $2x^2+xy+3y^2$, respectively. Let $a_n$ be the coefficient
 of $q^n$ in $q\prod_{j\ge 1}(1-q^j)(1-q^{23j})$ and $N_p$ the number
 of distinct roots of $X^3-X-1$ in the prime field.
+
+## Zeros on the critical line
+
+Every zero of the Mellin completion $\Lambda$ has real part $1/2$. The same holds for the Artin completion. Every zero of $L$ outside this line is a simple zero at a nonpositive integer. The conclusion makes no assertion about multiplicities on the line.
+
+1. [CubicBoundary](Level23/CubicBoundary.lean) uses $3+4\cos t+\cos(2t)\ge0$ at the cubic Euler factors. This excludes zeros of $\Lambda$ on both boundaries of the strip.
+2. [CriticalLine](Level23/CriticalLine.lean) transfers a zero to the cubic Dedekind zeta function by multiplication. The ordinary build proves the resulting implication from ERH for this one field.
+3. [Full](erh/Full.lean) applies the theorem proved by the authors of [openai/math, family 384](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean). The [separate verification](erh/) checks an adaptation of their exported proof terms with Lean 4.35.0. Its [six reports](erh/audit.txt) include the imported theorem and five applications.
 
 ## The Artin L-function and its functional equation
 
@@ -48,8 +56,7 @@ The structure `Artin.LocalModel` records the prime ideal, the lift and
 the action in coordinates. Its definition does not assume the eta
 identity. This result concerns the specific representation of the
 cubic. The scale comes from eta inversion. An arithmetic calculation of
-the Artin conductor and the location of zeros within the strip remain
-outside the scope of the proof.
+the Artin conductor remains outside the scope of the proof.
 
 ### Related work on the same eta product
 
@@ -259,6 +266,14 @@ It checks the SHA-256 manifest, runs `lake env lean Audit.lean`, compares the
 reports with the recorded output, and executes the seven numerical scripts.
 Run the checker before making changes, including regenerating the PDF.
 
+For the additional critical-line theorem in Section 22, follow the [external proof instructions](erh/) and run
+
+```sh
+python3 -B verify_erh.py
+```
+
+This step also requires `curl` and `zstd`. It obtains the proof terms from MIT, verifies their digest, reconstructs the relevant dependency closure and runs the final axiom audit and `leanchecker`. The external export is separate from the ZIP.
+
 The numerical comparison in [indices.txt](paper/indices.txt) checks all positive
 indices through one million using Euler's pentagonal expansion and prime-field
 polynomial gcds. A direct divisor sieve verifies the bound and its equality
@@ -276,8 +291,8 @@ compares eight reflection pairs. It also checks the level and gamma
 factors against 32,768 terms of the series at $s=5,6$. The
 [recorded tolerances](paper/mellin.txt) refer to numerical tests only.
 
-All modules were checked directly with Lean 4.35.0 against the pinned Mathlib
-revision in [the manifest](lake-manifest.json). The 211 checks in [Audit](Audit.lean)
+All base modules were checked directly with Lean 4.35.0 against the pinned Mathlib
+revision in [the manifest](lake-manifest.json). The 222 checks in [Audit](Audit.lean)
 reported only `propext`, `Classical.choice` and `Quot.sound`. See the [audit output](audit.txt). Some
 linter messages remain. The sources contain no proof placeholders or native
 decision proofs. This project has its own toolchain, separate from the

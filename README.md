@@ -8,7 +8,7 @@ These are research drafts. Independent mathematical review is pending and priori
 
 ## Counting roots of x³ − x − 1 with a weight-one eta product in Lean
 
-**v1.8.0** · [21-page preprint](level23/paper/Cubic-level-23.pdf) · [LaTeX](level23/paper/Cubic-level-23.tex) · [Standalone proof bundle](level23/Cubic-level-23-v1.8.0.zip) · [Reproduce the checks](level23/paper/)
+**v1.9.0** · [24-page preprint](level23/paper/Cubic-level-23.pdf) · [LaTeX](level23/paper/Cubic-level-23.tex) · [Proofs and verification scripts](level23/Cubic-level-23-v1.9.0.zip) · [Reproduce the checks](level23/paper/)
 
 Let $a_n$ denote the coefficients of $\eta(z)\eta(23z)$. The [prime comparison](level23/Level23/AllPrimes.lean) gives $a_p$ as the number of distinct roots of $x^3-x-1$ modulo $p$ minus one. The [formula for every positive index](level23/Level23/AllPositive.lean) uses just the prime factorization and these root counts. The [Artin representation](level23/Level23/Absolute.lean) is continuous and irreducible, with image of order six. Lean [computes the Frobenius determinants](level23/Level23/Artin.lean) on inertia invariants at every finite prime, including the fixed line at 23.
 
@@ -16,7 +16,9 @@ In the cubic field $E=\mathbb Q[t]/(t^3-t-1)$ the [number of ideals of norm $n$]
 
 The [Artin Euler product](level23/Level23/ArtinL.lean) for this representation has a unique entire continuation $L(s)$. Its [Mellin completion](level23/Level23/FunctionalEquation.lean) satisfies $\Lambda(1-s)=\Lambda(s)$ on the whole plane. Lean proves [meromorphic continuation of the cubic zeta function](level23/Level23/CubicContinuation.lean), identifies $L(1)$ with its residue and locates the [simple trivial zeros of $L$](level23/Level23/ZeroLocation.lean) at all nonpositive integers.
 
-The [audit](level23/audit.txt) covers 211 declarations. A [separate computation](level23/paper/indices.txt) checked all one million positive indices through $10^6$ without discrepancy. See the [proof guide](level23/), [earlier v1.6.0 release](https://github.com/ing-mattioni/four-prime-comparisons/releases/tag/v1.6.0) and [standalone Left to Solve Wiki contributions](left-to-solve/).
+The [boundary argument](level23/Level23/CubicBoundary.lean) places all zeros of $\Lambda$ in the open critical strip. [Applying the external ERH theorem](level23/erh/Full.lean) of the authors of [openai/math](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1) places them on $\Re s=1/2$. This uses [a separate replay of the public proof terms](level23/erh/).
+
+The [base audit](level23/audit.txt) covers 222 declarations and the [second audit](level23/erh/audit.txt) covers the imported theorem and five applications. A [separate computation](level23/paper/indices.txt) checked all one million positive indices through $10^6$ without discrepancy. See the [proof guide](level23/), [earlier v1.8.0 release](https://github.com/ing-mattioni/four-prime-comparisons/releases/tag/v1.8.0) and [standalone Left to Solve Wiki contributions](left-to-solve/).
 
 ## Testing a symmetric power with a single Euler coefficient
 

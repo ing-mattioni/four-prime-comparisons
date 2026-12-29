@@ -211,3 +211,14 @@ import Level23
 #print axioms Level23.completedL_zero_in_strip
 #print axioms Level23.etaL_zero_left_iff
 #print axioms Level23.etaL_trivial_simple
+#print axioms Level23.cubicZeta_product_ge_one
+#print axioms Level23.cubicZeta_ne_zero_boundary
+#print axioms Level23.etaL_ne_zero_boundary
+#print axioms Level23.completedL_ne_zero_boundary
+#print axioms Level23.completedL_zero_in_open_strip
+#print axioms Level23.etaL_zero_iff
+#print axioms Level23.cubic_isDedekindZeta
+#print axioms Level23.etaL_zero_transfer
+#print axioms Level23.completedL_zero_transfer
+#print axioms Level23.completedL_critical_line_of_ERH
+#print axioms Level23.etaL_zero_classification_of_ERH

@@ -16,3 +16,4 @@ public import Level23.DedekindZeta
 public import Level23.ArtinCompletion
 public import Level23.ComplexPlace
 public import Level23.ZeroLocation
+public import Level23.CriticalLine

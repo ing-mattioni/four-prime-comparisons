@@ -10,12 +10,12 @@
 \hypersetup{linkcolor=sea,citecolor=sea,urlcolor=sea,
  pdftitle={Counting roots of x cubed minus x minus 1 with a weight-one eta product in Lean},
  pdfauthor={Claudio Mattioni project with OpenAI Codex},
- pdfsubject={Entire continuation and functional equation of the Artin L-function of the cubic of discriminant -23},
+ pdfsubject={Zeros of the completed Artin L-function of the cubic of discriminant -23},
  pdfkeywords={Lean 4, modular forms, cubic reciprocity, Jacobi sums, Dedekind eta, Artin representation, Hecke operators, Dedekind zeta, ideal norms, Mellin transform, functional equation}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{note}Number theory \enspace / \enspace Formal verification}
 \fancyhead[R]{\small\sffamily\color{sea}The level-23 cubic}
-\fancyfoot[L]{\small\sffamily\color{note}Mattioni project \enspace / \enspace v1.8.0 \enspace / \enspace 29 December 2026}
+\fancyfoot[L]{\small\sffamily\color{note}Mattioni project \enspace / \enspace v1.9.0 \enspace / \enspace 29 December 2026}
 \fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \newcommand{\repo}{https://github.com/ing-mattioni/four-prime-comparisons}
@@ -52,18 +52,18 @@
 \begin{document}
 \thispagestyle{empty}
 \pdfbookmark[1]{1 The prime comparison}{s1}
-\noindent{\sffamily\small\bfseries\color{sea}FORMAL NUMBER THEORY\hfill PREPRINT\enspace v1.8.0\quad 29 DECEMBER 2026\par}
+\noindent{\sffamily\small\bfseries\color{sea}FORMAL NUMBER THEORY\hfill PREPRINT\enspace v1.9.0\quad 29 DECEMBER 2026\par}
 \vspace{6mm}
 \noindent{\sffamily\bfseries\color{ink}\fontsize{25}{29}\selectfont
 Counting roots of $\boldsymbol{x^3-x-1}$ with a\\[2pt]
 weight-one eta product in Lean\par}
 \vspace{2mm}
-\noindent{\sffamily\large\color{sea}From Fourier coefficients to the functional equation of the Artin $L$-function\par}
+\noindent{\sffamily\large\color{sea}From Fourier coefficients to the critical line for the Artin $L$-function\par}
 \vspace{3mm}
 \noindent{\sffamily Claudio Mattioni, project direction\quad$\cdot$\quad OpenAI Codex, proofs and text\par}
 \noindent{\color{sea}\rule{\linewidth}{0.8pt}}
 \par\noindent\textbf{Abstract.}
-We prove in Lean 4 that the coefficient of $q^p$ in $\eta(z)\eta(23z)$ counts the distinct roots of $x^3-x-1$ modulo $p$, minus one. We recover all positive coefficients, construct the Artin representation and count ideals by norm in the cubic field. We identify the Artin product with the eta Dirichlet series, prove its entire continuation and functional equation, and deduce the meromorphic continuation of the cubic zeta function.
+We prove in Lean 4 that the coefficient of $q^p$ in $\eta(z)\eta(23z)$ counts the distinct roots of $x^3-x-1$ modulo $p$, minus one. We recover all positive coefficients, construct the Artin representation and count ideals by norm in the cubic field. We continue its Artin $L$-function, prove the functional equation and exclude zeros of its completion on the strip boundaries. Applying the external Lean proof of the extended Riemann hypothesis for number fields, we place every zero of the completion on $\Re(s)=1/2$.
 \sub{1\quad The prime comparison}
 For $z\in\HH$, put $q=e^{2\pi i z}$ and write
 \[
@@ -90,7 +90,7 @@ Two linear factors, one repeated & 23 & 2 & 1 & 0 & $1-T$\\
 \bottomrule
 \end{tabular}
 \end{center}
-\noindent Serre gives this identity and a class field explanation \cite[\S5.3 and Note 5.3]{Serre}. Sections 2--9 determine the coefficients, Sections 10--14 relate them to Galois actions and ideals, and Sections 15--19 prove the analytic results.
+\noindent Serre gives this identity and a class field explanation \cite[\S5.3 and Note 5.3]{Serre}. Sections 2--9 determine the coefficients, Sections 10--14 relate them to Galois actions and ideals, and Sections 15--22 prove the analytic results.
 \files{\src{AllPrimes}{Level23.all\_primes}\quad
 \src{Euler}{Level23.eta\_series}\quad \src{Euler}{Level23.euler\_eq}}
 
@@ -954,12 +954,161 @@ $-2+5i$ & $3-5i$ & $0.007313992+0.027981659i$\\
 \files{\texttt{ZeroFree.lean}\enspace \texttt{ZeroLocation.lean}\enspace
 \texttt{SpecialValues.lean}}
 
-\heading{20}{Reading the formal statements}
+\heading{20}{Excluding the boundary lines}
+The strip in Theorem 17 includes its two vertical boundaries. To exclude
+them it helps to return to the ideal series. Its local factors have a
+positivity property which would be lost by considering the signed
+coefficients of $F$ alone.
+
+\point{\textbf{Theorem 18.} For $\sigma>1$ and real $t$ we have
+\[
+  \big|Z_E(\sigma)^3 Z_E(\sigma+it)^4 Z_E(\sigma+2it)\big|\ge1 .
+\]
+The continuation $Z_E$ has no zero on $\Re(s)=1$ away from its pole.
+Every zero of $\Lambda$ satisfies $0<\Re(s)<1$.}
+
+\sub{A single geometric series}
+Put $G(u)=(1-u)^{-1}$. If $0<a<1$ and $|z|=1$, the convergent
+Taylor series of $-\log(1-u)$ gives
+\[
+  \log|G(a)^3G(az)^4G(az^2)|
+  =\sum_{n\ge1}\frac{2a^n}{n}\big(1+\Re(z^n)\big)^2\ge0.
+\]
+Indeed $3+4\cos\theta+\cos(2\theta)=2(1+\cos\theta)^2$.
+The local proof in Lean adapts the logarithm argument in Mathlib's
+\texttt{NumberTheory.LSeries.Nonvanishing}.
+
+\sub{From primes to the whole product}
+For $u=p^{-s}$ the four possibilities for the local factor of $Z_E$
+are $G(u)^3$, $G(u)^2$, $G(u)G(u^2)$ and $G(u^3)$.
+The second case occurs at $23$. For each residue degree $d$ take
+$a=p^{-d\sigma}$ and $z=p^{-dit}$ above. The inequality follows
+for each prime, then for every finite product. Taking the limit
+in the half-plane of absolute convergence gives the first assertion.
+
+\sub{The pole cannot offset a zero}
+Suppose $t\ne0$ and $Z_E(1+it)=0$. As $u\to0^+$,
+\[
+ Z_E(1+u)Z_E(1+it+u)=
+ u Z_E(1+u)\frac{Z_E(1+it+u)}{u}
+ \longrightarrow L(1) Z'_E(1+it).
+\]
+Cube this expression and multiply by $Z_E(1+it+u)Z_E(1+2it+u)$.
+The product tends to zero, contradicting the lower bound. Thus
+$L$ never vanishes on $\Re(s)=1$, including at $1$ by Theorem 16.
+Reflection excludes zeros of $\Lambda$ on the opposite boundary.
+\hfill$\square$
+\files{\texttt{CubicBoundary.lean}\enspace
+\texttt{cubicZeta\_product\_ge\_one}\enspace
+\texttt{completedL\_zero\_in\_open\_strip}}
+
+\heading{21}{Transferring zeros from the cubic field}
+The arithmetic comparison gives more than a product in a right
+half-plane. Section 18 supplies a particular continuation of the
+Dedekind zeta function with an exact factorization. To see the
+consequence for zeros, we first specify the external assertion
+needed about this one field.
+
+\sub{The Dedekind hypothesis}
+Write $\mathrm{ERH}(E)$ for the following proposition. For every
+function $Z$ holomorphic on $\C\setminus\{1\}$ that agrees with
+$\sum_{n\ge1}A(n)n^{-s}$ on $\Re(s)>1$,
+\[
+   0<\Re(s)<1\quad\text{and}\quad Z(s)=0
+      \quad\Longrightarrow\quad\Re(s)=\tfrac12.
+\]
+This is the formulation used by the Formal Conjectures project and by
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean\#L95-L111}{the OpenAI challenge for family 384}.
+It only concerns the open strip. Theorem 18 supplies precisely the
+boundary information missing from that statement.
+
+\point{\textbf{Theorem 19.} Suppose $\mathrm{ERH}(E)$ holds.
+For every $s\in\C$ we have
+\[
+  \Lambda(s)=0\quad\Longrightarrow\quad \Re(s)=\tfrac12 .
+\]
+Each zero of $L$ is either a simple zero at a nonpositive integer
+or a point on the critical line.}
+
+\sub{Proof}
+Take $Z=Z_E$ from Section 18. The theorem
+\texttt{cubic\_isDedekindZeta} checks both parts of the definition
+using \texttt{cubicZeta\_regular} and \texttt{cubicZeta\_eq}.
+If $\Lambda(s)=0$, then $0<\Re(s)<1$ by Theorem 18.
+Now $L(s)=b^{-s}\Lambda(s)(1/\Gamma)(s)=0$, so
+\[
+           Z_E(s)=\zeta(s)L(s)=0 .
+\]
+Thus $\mathrm{ERH}(E)$ gives the required real part. This proof
+also works at a simultaneous zero of $\zeta$ and $L$ because it uses
+multiplication throughout. At any zero of $L$ outside the nonpositive
+integers, Theorem 14 implies $\Lambda(s)=0$. Theorem 17 supplies
+the derivative at each remaining zero.\hfill$\square$
+
+\sub{What is local to this project}
+The comparison, continuation, exclusion of the boundary lines and
+the implication in Theorem 19 use only the level-23 project and
+Mathlib. They can be checked separately from the external proof
+of the Dedekind hypothesis.
+\files{\texttt{CriticalLine.lean}\enspace
+\texttt{completedL\_zero\_transfer}\enspace
+\texttt{completedL\_critical\_line\_of\_ERH}}
+
+\heading{22}{The critical line for the completed function}
+The input to Theorem 19 is now a theorem in the enlarged Lean
+development. This step uses the proof of the extended Riemann
+hypothesis for number fields by the authors of
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean}{\texttt{openai/math}, family 384}.
+
+\point{\textbf{Theorem 20.} For the cubic field $E$ and the weight-one
+eta product considered here,
+\[
+  \Lambda(s)=0\quad\Longrightarrow\quad\boxed{\Re(s)=\tfrac12}.
+\]
+This holds also for the Artin completion. Every zero of $L$ off
+the critical line is a simple zero at a nonpositive integer. Every
+zero of $Z_E$ in the open critical strip lies on the critical line.}
+
+\sub{Specialization}
+Apply the general theorem to $E=\Q[t]/(t^3-t-1)$.
+Lean checks that the resulting proposition agrees definitionally
+with $\mathrm{ERH}(E)$ of Section 21. Apply it first to $Z_E$
+and then use Theorem 19. The Artin normalization of Section 17
+multiplies $\Lambda$ by $2$, preserving the zero set.\hfill$\square$
+
+\sub{Checking the dependency}
+The external proof was developed with Lean 4.34.1. Our project
+uses 4.35.0. We start from the elaborated terms in the
+\href{https://math.mit.edu/\string~drew/erh/\#ExtendedRiemannHypothesis}{solution export hosted by Andrew Sutherland at MIT}.
+The verification script checks the SHA-256 digest of the decompressed
+file before reading it. It then traces the declarations needed for
+the theorem, using Mathlib 4.35.0 where possible. Three auxiliary
+lemmas reconcile changes to product measures and valuations.
+
+\sub{What the kernel checks}
+The kernel accepts 21,826 declarations in 4.35.0, with inductive
+families checked as a unit. The final file applies the resulting theorem to the
+concrete field and proves the four conclusions above. Its audit covers
+the external theorem and five declarations in the level-23 project.
+It uses only the standard axioms listed in Section 23.
+
+\sub{Reproduction}
+After the checks on the next page, run
+\texttt{python3 verify\_erh.py}. This second check downloads the
+external proof terms separately and runs \texttt{leanchecker} on
+the resulting modules. The archive supplies the adapter proofs,
+the replay code and the application. This procedure checks a port
+of the dependency closure. It does not rebuild the upstream source
+tree or establish simplicity on the critical line.
+\files{\texttt{erh/ERHCompat.lean}\enspace \texttt{erh/Replay.lean}\enspace
+\texttt{erh/Full.lean}}
+
+\heading{23}{Reading the formal statements}
 \sub{Two examples}
 The primes 13 and 59 both have square discriminant. For $13=Q_2(2,1)$, the normalized pair is $(9,1)$, with $h=2$ and $d_0=3$. Thus $\delta=(9-3s)/(2s^3)=-\oo^2$. Its residue in $\F_4$ is $\oo^2$, which is a noncube, so $f$ has no root modulo 13. For $59=Q_1(5,2)$ the pair is $(6,1)$, with $h=1$ and $d_0=2$. This gives $\delta=(6-3s)/s^2=-1+2\oo$, of residue 1. The roots are $4,13,42$ modulo 59. The corresponding coefficients are $-1$ and $2$.
 
 \sub{Reading the Lean statements}
-The accompanying v1.8.0 archive contains all proofs. Source links for Sections 1--11 point to the unchanged files in v1.6.0. In the namespace \texttt{Level23}, \texttt{e n} is the integer coefficient of a finite product and \texttt{rootCount p} is the cardinality of a filtered finite set in \texttt{ZMod p}. The cast to the integers precedes subtraction, so the no-root case gives $-1$.
+Source links for Sections 1--11 point to the unchanged files in v1.6.0. In the namespace \texttt{Level23}, \texttt{e n} is the integer coefficient of a finite product and \texttt{rootCount p} is the cardinality of a filtered finite set in \texttt{ZMod p}. The cast to the integers precedes subtraction, so the no-root case gives $-1$.
 
 \begin{center}\small
 \begin{tabular}{@{}ll@{}}
@@ -989,20 +1138,20 @@ Declaration & Content\\
 \end{center}
 
 \sub{Scope of the continuation}
-Theorems 14--17 concern the specific two-dimensional representation of this cubic. The scale $\sqrt{23}$ comes from the eta transformation. An arithmetic computation of its Artin conductor is outside the scope of the proof. The strip bound places no further restriction on the real parts of zeros inside the strip.
+The scale $\sqrt{23}$ comes from the eta transformation. An arithmetic computation of the Artin conductor is outside the scope of the proof. Theorem 20 requires the external proof described in Section 22.
 
 \sub{Reproduction}
-In the v1.8.0 \texttt{level23} directory use Lean 4.35.0, the Lake manifest and Python 3.9 or later.
+In the v1.9.0 \texttt{level23} directory use Lean 4.35.0, the Lake manifest and Python 3.9 or later.
 \begin{quote}\ttfamily\small
 lake exe cache get\\
 lake build\\
 python3 verify\_release.py
 \end{quote}
-The script verifies the file hashes, runs \texttt{Audit.lean} and repeats the seven numerical tests. All 211 axiom reports use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+This first script verifies the file hashes, runs \texttt{Audit.lean} and repeats the seven numerical tests. All 222 axiom reports use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 \files{\texttt{Level23.lean}\enspace \texttt{Audit.lean}\enspace
 \texttt{audit.txt}\enspace \texttt{lake-manifest.json}}
 
-\heading{21}{Checks, prior work and credits}
+\heading{24}{Checks, prior work and credits}
 \sub{Finite cross-check}
 The accompanying \texttt{check\_primes.py} obtains the coefficients by convolving the two sparse series given by Euler's pentagonal number theorem. It counts roots by computing
 \[

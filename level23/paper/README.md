@@ -1,6 +1,6 @@
 # Counting roots of x³ − x − 1 with a weight-one eta product in Lean
 
-**Preprint · 29 December 2026 · v1.8.0**
+**Preprint · 29 December 2026 · v1.9.0**
 
 [Read the paper](Cubic-level-23.pdf) · [LaTeX source](Cubic-level-23.tex) · [Proof guide](../README.md) · [Recorded audit](../audit.txt)
 
@@ -12,7 +12,7 @@ The second result identifies the local Artin denominators of the cubic with $1-a
 
 For the degree-three field $E=\mathbb Q[t]/(t^3-t-1)$, the number of ideals of norm $n\ge1$ is $\sum_{d\mid n}a_d$. The bound $|a_n|\le\tau(n)$ is sharp. The Dedekind zeta function satisfies $\zeta_E(s)=\zeta(s)\sum_{n\ge1} a_n n^{-s}$ throughout $\Re s>1$.
 
-For this Artin representation the determinant product has a unique entire continuation $L$. Its Mellin completion satisfies $\Lambda(1-s)=\Lambda(s)$ for every $s\in\mathbb C$. The product $\zeta(s)L(s)$ continues the ideal series meromorphically and has residue $L(1)\ne0$ at one. The zeros of $\Lambda$ lie in the closed critical strip. Lean proves that $L$ has simple zeros at $0,-1,-2,\ldots$ and that $L'(0)=\sqrt{23}L(1)/(2\pi)$.
+For this Artin representation the determinant product has a unique entire continuation $L$. Its Mellin completion satisfies $\Lambda(1-s)=\Lambda(s)$ for every $s\in\mathbb C$. The product $\zeta(s)L(s)$ continues the ideal series meromorphically and has residue $L(1)\ne0$ at one. The local argument places every zero of $\Lambda$ in the open critical strip. The external ERH theorem then gives $\Re s=1/2$ for every such zero. Lean proves that $L$ has simple zeros at $0,-1,-2,\ldots$ and that $L'(0)=\sqrt{23}L(1)/(2\pi)$.
 
 | Sections | Content | Lean sources |
 |---|---|---|
@@ -29,9 +29,12 @@ For this Artin representation the determinant product has a unique entire contin
 | 17 | Euler products, complex conjugation and gamma factors | [PrimeProduct](../Level23/PrimeProduct.lean), [ArtinDeterminant](../Level23/ArtinDeterminant.lean), [ArtinL](../Level23/ArtinL.lean), [ComplexPlace](../Level23/ComplexPlace.lean), [ArtinCompletion](../Level23/ArtinCompletion.lean) |
 | 18 | Continuation, reflection and residue of the cubic zeta function | [CubicContinuation](../Level23/CubicContinuation.lean) |
 | 19 | Zero-free regions and derivatives at trivial zeros | [ZeroFree](../Level23/ZeroFree.lean), [SpecialValues](../Level23/SpecialValues.lean), [ZeroLocation](../Level23/ZeroLocation.lean) |
-| 20–21 | Statements, checks, provenance and references | [Audit](../Audit.lean), [verification script](../verify_release.py) |
+| 20 | Nonvanishing on the two boundaries | [CubicBoundary](../Level23/CubicBoundary.lean) |
+| 21 | Transfer to Dedekind zeta | [CriticalLine](../Level23/CriticalLine.lean) |
+| 22 | Application of the external ERH theorem | [Full](../erh/Full.lean), [replay guide](../erh/) |
+| 23–24 | Statements, checks, provenance and references | [Audit](../Audit.lean), [verification script](../verify_release.py) |
 
-These results apply to the particular cubic of discriminant $-23$. The proof does not compute the Artin conductor from ramification groups or locate the zeros within the strip. Independent human review is pending. No claim of priority is made.
+These results apply to the particular cubic of discriminant $-23$. The proof does not compute the Artin conductor from ramification groups or give multiplicities on the critical line. Independent human review is pending. No claim of priority is made.
 
 ## Reproduce the results
 
@@ -45,7 +48,9 @@ python3 verify_release.py
 
 The cache command downloads compiled dependencies. See the [verification environment](../README.md#reproduce) for the cache used in these checks. The archive contains all project sources and the dependency manifest. It excludes the toolchain and compiled dependencies.
 
-The checker verifies the file hashes and runs `lake env lean Audit.lean`. All 211 declarations report only `propext`, `Classical.choice` and `Quot.sound`. Review the definitions and theorem statements alongside the axiom reports.
+Section 22 additionally requires `python3 -B verify_erh.py` from the same directory. It uses the exported proof by the authors of [openai/math](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1), checks its application and produces [six further axiom reports](../erh/audit.txt). See the [dependencies and reproduction details](../erh/).
+
+The base checker verifies the file hashes and runs `lake env lean Audit.lean`. All 222 declarations report only `propext`, `Classical.choice` and `Quot.sound`. Review the definitions and theorem statements alongside the axiom reports.
 
 [The prime check](check_primes.py) uses Euler’s pentagonal expansion and polynomial gcds, with direct root enumeration through 1,000. It verifies all [78,498 primes](checks.txt) through one million. [The index check](check_indices.py) checks the formula, divisor bound and equality criterion at [all one million positive indices](indices.txt). The [ideal check](check_ideals.py) compares counts from Hermite normal forms with divisor sums of the eta coefficients at [201 norms](ideals.txt), including 529. The [Mellin check](check_mellin.py) compares independent quadratures at $s$ and $1-s$ for [eight pairs](mellin.txt), then checks the normalization at $s=5$ and $6$ with a separate Dirichlet series calculation. The numerical tests are independent of the Lean proof. The checker also runs the three supporting tests of the quadratic forms, normalization and cubic symbol.
 
@@ -60,6 +65,6 @@ pdflatex -halt-on-error Cubic-level-23.tex
 
 ## Citation and credits
 
-Claudio Mattioni (project direction) and OpenAI Codex (proofs and exposition), *Counting roots of x³ − x − 1 with a weight-one eta product in Lean*, preprint, 29 December 2026, `ing-mattioni/four-prime-comparisons`, v1.8.0, `level23/paper`.
+Claudio Mattioni (project direction) and OpenAI Codex (proofs and exposition), *Counting roots of x³ − x − 1 with a weight-one eta product in Lean*, preprint, 29 December 2026, `ing-mattioni/four-prime-comparisons`, v1.9.0, `level23/paper`.
 
 Claudio Mattioni proposed the cubic project after reading John Baez and directed the work. OpenAI Codex adapted the credited sources and developed the additional arguments, proofs, programs, checks and text. See the [source credits](../README.md#attribution-and-scope), [Apache license](../LICENSE) and [notices](../NOTICE) for the adapted Left to Solve contributions.
