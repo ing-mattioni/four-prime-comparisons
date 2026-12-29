@@ -7,36 +7,34 @@ $x^2+xy+6y^2$ and $2x^2+xy+3y^2$, respectively. Let $a_n$ be the coefficient
 of $q^n$ in $q\prod_{j\ge 1}(1-q^j)(1-q^{23j})$ and $N_p$ the number
 of distinct roots of $X^3-X-1$ in the prime field.
 
-The project proves the following statements without arithmetic hypotheses beyond those displayed.
+## The all-prime theorem
 
-* For every $n\ge0$, $2a_n=r_1(n)-r_2(n)$. On the upper half-plane this gives
-  $B=(\Theta_1-\Theta_2)/2=\eta(z)\eta(23z)$. See [Identity](Level23/Identity.lean)
-  and [Trace](Level23/Trace.lean).
-* If $-23$ is nonsquare modulo $p$, then $a_p=N_p-1=0$. At $p=23$ the two values
-  are both 1. For **every** prime, $a_p-(N_p-1)$ belongs to $\{-3,0,3\}$.
-  In particular $a_p\equiv N_p-1\pmod 3$. See [Inert](Level23/Inert.lean),
-  [SplitRoots](Level23/SplitRoots.lean) and [Trace](Level23/Trace.lean).
-* The exact comparison holds at $2,3,5,7,13,23,59$, checked in
-  [Examples](Level23/Examples.lean). The prime 59 gives three roots and $a_{59}=2$.
+[Level23.all_primes](Level23/AllPrimes.lean) proves, for **every prime** $p$,
 
-## An equivalent cube test
+$$
+a_p=N_p-1.
+$$
 
-[Reciprocity](Level23/Reciprocity.lean) reduces the all-prime identity to a test in the quadratic algebra $s^2=-3$. For $p=ax^2+xy+cy^2$ with $(a,c)=(1,6)$ or $(2,3)$, put $X=2ax+y$ and $Y=y$. At primes greater than 3 other than 23 the required condition says that $-4Y^2(X-3sY)$ is a cube modulo $p$ exactly in the first case.
+The only hypothesis is primality. [Level23.eta_series](Level23/Euler.lean) proves that the same integral coefficients give a convergent Fourier series for $\eta(z)\eta(23z)$ on the upper half-plane. The analytic comparison uses $B=(\Theta_1-\Theta_2)/2$ and proves $2a_n=r_1(n)-r_2(n)$ for every $n\ge0$. See [Identity](Level23/Identity.lean) and [Trace](Level23/Trace.lean).
 
-The [proof draft](Reciprocity.md) gives a mathematical argument using classical cubic reciprocity. Lean checks the reduction to this test, the [normalization at 3](Level23/ReductionLaw.lean), the [unit correction](Level23/Correction.lean) and the [residue calculation at 2](Level23/AtTwo.lean). The [primary decomposition](Level23/Primary.lean), [coprimalities](Level23/Primitive.lean) and [symbol calculation](Level23/Jacobi.lean) reduce the remaining step to generic cubic Jacobi laws. [RationalSymbol](Level23/RationalSymbol.lean) constructs the symbol and proves `Eisenstein.comparison_of_periodicity`. Its sole arithmetic hypothesis is periodicity of that explicit symbol for primary numerators. See the [precise interface and independent checks](Jacobi.md). A [separate Python calculation](verify_form_law.py) verified the test on 104,434 representations through one million.
+[Level23.euler_eq](Level23/Euler.lean) identifies $1-a_pX+\chi_{23}(p)X^2$ with the cubic's local denominator defined by splitting type. Here $\chi_{23}$ is the quadratic character modulo 23 from the weight-one transformation law. The proof identifies its value away from 23 by quadratic reciprocity and checks 2 separately.
 
-## What remains
+| Prime and distinct roots | $a_p$ | $\chi_{23}(p)$ | Denominator |
+|---|---:|---:|---|
+| $p\ne23$, three roots | $2$ | $1$ | $(1-X)^2$ |
+| $p\ne23$, one root | $0$ | $-1$ | $1-X^2$ |
+| $p\ne23$, no roots | $-1$ | $1$ | $1+X+X^2$ |
+| $p=23$, two roots | $1$ | $0$ | $1-X$ |
 
-[Theorem `comparison_iff`](Level23/Trace.lean) proves that $a_p=N_p-1$ at every
-prime is equivalent to the following splitting criterion. For each prime
-$p\ne 23$ with $-23$ square modulo $p$, the cubic has a root modulo $p$
-if and only if $p=x^2+xy+6y^2$ for some integers $x,y$.
+[Examples](Level23/Examples.lean) includes $p=59$, where three roots give $a_{59}=2$. The [splitting theorem](Level23/Euler.lean) also recovers the classical criterion. For $p\ne23$ with $-23$ square modulo $p$, the cubic has a root precisely when $p=x^2+xy+6y^2$ for some integers $x,y$.
 
-This is the classical reciprocity input still missing from this Lean development.
-`SplittingCriterion` is a defined proposition. It is not assumed as an axiom.
-The separate [Galois calculation](Level23/Cubic.lean) proves facts about the
-permutation action over the rationals. It does not identify an Artin map.
-No new case of the Langlands correspondence is claimed.
+## The arithmetic step
+
+[Reciprocity](Level23/Reciprocity.lean) reduces the identity to a test in the quadratic algebra $s^2=-3$. For $p=ax^2+xy+cy^2$ with $(a,c)=(1,6)$ or $(2,3)$, put $X=2ax+y$ and $Y=y$. At primes greater than 3 other than 23, $-4Y^2(X-3sY)$ is a cube modulo $p$ exactly in the first case.
+
+The [mathematical argument](Reciprocity.md) explains the [normalization at 3](Level23/ReductionLaw.lean), [unit correction](Level23/Correction.lean) and [residue calculation at 2](Level23/AtTwo.lean). [Primary](Level23/Primary.lean), [Primitive](Level23/Primitive.lean) and [Jacobi](Level23/Jacobi.lean) reduce the transfer between cube tests to cubic Jacobi laws. [RationalSymbol](Level23/RationalSymbol.lean) constructs the symbol. [AllPrimes](Level23/AllPrimes.lean) proves its periodicity for primary numerators and rational denominators using Gauss and Jacobi sums and descent on the norm. This supplies every input to the intermediate reductions. See [the reciprocity proof](Jacobi.md) and [finite checks](verify_form_law.py).
+
+The correspondence is classical. The formalized polynomial on the arithmetic side uses the root counts and a separate definition at 23. The [Galois calculation](Level23/Cubic.lean) studies the permutation action over the rationals. A construction of local Artin representations and a general Langlands correspondence are outside the scope of the proof.
 
 ## How the proofs fit together
 
@@ -82,8 +80,8 @@ lake env lean Audit.lean
 ```
 
 All modules were checked directly with Lean 4.33.1 against the pinned Mathlib
-revision in [the manifest](lake-manifest.json). The 59 checks in [Audit](Audit.lean)
-reported only `propext`, `Classical.choice` and `Quot.sound`. Some upstream
+revision in [the manifest](lake-manifest.json). The 76 checks in [Audit](Audit.lean)
+reported only `propext`, `Classical.choice` and `Quot.sound`. See the [audit output](audit.txt). Some
 linter messages remain. The sources contain no proof placeholders or native
 decision proofs. This project has its own toolchain, separate from the
 earlier Lean companions.

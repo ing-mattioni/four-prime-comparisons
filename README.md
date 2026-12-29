@@ -8,9 +8,9 @@ These are research drafts. Independent mathematical review is pending and priori
 
 ## Level 23 in Lean
 
-[Proofs, audit and remaining arithmetic step](level23/) · [Standalone Left to Solve Wiki contributions](left-to-solve/)
+[All-prime proof](level23/Level23/AllPrimes.lean) · [Euler polynomials](level23/Level23/Euler.lean) · [Proof guide and audit](level23/) · [Standalone Left to Solve Wiki contributions](left-to-solve/)
 
-The development verifies the theta–eta identity, the Hecke action and five coefficient rows in the image paper. For the cubic X³ − X − 1 it proves the exact prime coefficient comparison at nonsquare discriminant and at 23, and agreement modulo 3 at every prime. Full equality reduces to a precise splitting criterion, still unproved here.
+For every prime $p$, Lean proves that the coefficient of $q^p$ in $\eta(z)\eta(23z)$ equals the number of distinct roots of $X^3-X-1$ modulo $p$ minus one. The local Euler polynomials agree by splitting type, including the linear factor at 23. The proof includes the required cubic reciprocity argument. The development also verifies the theta–eta identity, the Hecke action and five coefficient rows in the image paper.
 
 ## Testing a symmetric power with a single Euler coefficient
 
