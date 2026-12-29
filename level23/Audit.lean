@@ -24,3 +24,8 @@ import Level23
 #print axioms Level23.mod_three
 #print axioms Level23.comparison_iff
 #print axioms Level23.sample
+#print axioms Level23.cardano
+#print axioms Level23.homogeneous
+#print axioms Level23.form_test
+#print axioms Level23.form_law_iff
+#print axioms Level23.reciprocity_iff
