@@ -717,6 +717,18 @@ converges absolutely for every complex $s$. In Lean, the same function
 $\phi$ occupies both entries of a functional equation pair of weight one
 and sign $+1$. The two constant terms vanish. This supplies all the
 hypotheses of Mathlib's \texttt{IsStrongFEPair} theorems.
+
+\sub{Related formalization}
+The anonymous project \href{https://github.com/constantterm/gln}{\texttt{constantterm/gln}} defines the same eta product
+as \href{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/QuaternionForms/ModularCurves/CuspForms/DedekindEta.lean\#L138-L191}{\texttt{etaPair}} and proves its transformation law and Fricke inversion.
+There it enters the weight-two form
+\href{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/QuaternionForms/ModularCurves/CuspForms/EtaProduct.lean\#L12-L78}{$F(z)F(pz)$}.
+That project also formulates
+\href{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean\#L22706-L22724}{general statements on Artin $L$-functions}.
+Our proof starts with the explicit cubic comparison and uses the
+positive-ray multiplier to fix the sign of its Mellin equation.
+The two libraries have no dependency on each other. We claim no
+priority for the formalization.
 \files{\texttt{Profile.lean}\enspace \texttt{Fricke.lean}\enspace
 \texttt{ProfileDecay.lean}\enspace \texttt{FunctionalEquation.lean}}
 

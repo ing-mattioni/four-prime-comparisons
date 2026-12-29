@@ -51,6 +51,17 @@ cubic. The scale comes from eta inversion. An arithmetic calculation of
 the Artin conductor and the location of zeros within the strip remain
 outside the scope of the proof.
 
+### Related work on the same eta product
+
+The anonymous project [constantterm/gln](https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474)
+also defines $F(z)=\eta(z)\eta(23z)$, proves [its transformation law and Fricke inversion](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/QuaternionForms/ModularCurves/CuspForms/DedekindEta.lean#L138-L191)
+and constructs [the weight-two form $F(z)F(pz)$](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/QuaternionForms/ModularCurves/CuspForms/EtaProduct.lean#L12-L78).
+It includes [general statements on Artin L-functions](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L22706-L22724).
+This project proves the explicit identification with the cubic $x^3-x-1$,
+including the ramified factor and the sign of the completed function.
+No part of gln is imported. The identity is classical and we make no
+priority claim for its formalization.
+
 ## Ideals, the divisor bound and the Dedekind zeta function
 
 Let $E=\mathbb Q[\alpha]$ with $\alpha^3=\alpha+1$, and put
