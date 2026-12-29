@@ -1,0 +1,49 @@
++ lean --version
++ zstd -dc ExtendedRiemannHypothesis.solution.ndjson.zst
+Verified MIT export 496f3f5c8d6c1e6eabbbbdccc66b1eeece90d519477a00db25fe74515adb46ea
++ lean -c ReadAll.c ReadAll.lean
++ leanc -O2 -o ReadAll ReadAll.c -lLeanExport
++ lean -c Replay.c Replay.lean
++ leanc -O2 -o Replay Replay.c
++ ./ReadAll
+Read 137358 constants
++ lean -o ERHCompat.olean ERHCompat.lean
++ ./Replay
+Fresh 26573
+Required 22447
+accepted 1000, failed 0, blocked 0
+accepted 2000, failed 0, blocked 0
+accepted 3000, failed 0, blocked 0
+accepted 4000, failed 0, blocked 0
+accepted 5000, failed 0, blocked 0
+accepted 6000, failed 0, blocked 0
+accepted 7000, failed 0, blocked 0
+accepted 8000, failed 0, blocked 0
+accepted 9000, failed 0, blocked 0
+accepted 10000, failed 0, blocked 0
+accepted 11000, failed 0, blocked 0
+accepted 12000, failed 0, blocked 0
+accepted 13000, failed 0, blocked 0
+accepted 14000, failed 0, blocked 0
+accepted 15000, failed 0, blocked 0
+accepted 16000, failed 0, blocked 0
+accepted 17000, failed 0, blocked 0
+accepted 18000, failed 0, blocked 0
+accepted 19000, failed 0, blocked 0
+accepted 20000, failed 0, blocked 0
+accepted 21000, failed 0, blocked 0
+accepted 21826, failed 0, blocked 0
++ lean -o Full.olean Full.lean
+'ERH34.OAI.NumberTheory.ERH.extended_riemann_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.cubic_ERH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.cubicZeta_critical_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.completedL_critical_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.completed_critical_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.etaL_zero_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v ERHCompat
+replaying ERHCompat
++ leanchecker -v ERHProof
+replaying ERHProof
++ leanchecker -v Full
+replaying Full
+Verified the replayed theorem and five level-23 applications.

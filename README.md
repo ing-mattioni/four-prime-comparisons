@@ -10,6 +10,8 @@ These are research drafts. Independent mathematical review is pending and priori
 
 **v1.9.0** · [24-page preprint](level23/paper/Cubic-level-23.pdf) · [LaTeX](level23/paper/Cubic-level-23.tex) · [Proofs and verification scripts](level23/Cubic-level-23-v1.9.0.zip) · [Reproduce the checks](level23/paper/)
 
+[Guida divulgativa italiana di 14 pagine](level23/guida/Cubica-e-reciprocita.pdf) · [Sorgenti ed esempi](level23/guida/) · [Registri di verifica](level23/verifica/) · [Release v1.9.0](https://github.com/ing-mattioni/four-prime-comparisons/releases/tag/v1.9.0)
+
 Let $a_n$ denote the coefficients of $\eta(z)\eta(23z)$. The [prime comparison](level23/Level23/AllPrimes.lean) gives $a_p$ as the number of distinct roots of $x^3-x-1$ modulo $p$ minus one. The [formula for every positive index](level23/Level23/AllPositive.lean) uses just the prime factorization and these root counts. The [Artin representation](level23/Level23/Absolute.lean) is continuous and irreducible, with image of order six. Lean [computes the Frobenius determinants](level23/Level23/Artin.lean) on inertia invariants at every finite prime, including the fixed line at 23.
 
 In the cubic field $E=\mathbb Q[t]/(t^3-t-1)$ the [number of ideals of norm $n$](level23/Level23/IdealCount.lean) equals $\sum_{d\mid n}a_d$ for every $n\ge 1$. The [sharp divisor bound](level23/Level23/DivisorBound.lean) and [Dedekind zeta factorization](level23/Level23/DedekindZeta.lean) give $\zeta_E(s)=\zeta(s)\sum_{n\ge1}a_n n^{-s}$ for $\Re s>1$. An [independent lattice computation](level23/paper/ideals.txt) checks 201 norms.

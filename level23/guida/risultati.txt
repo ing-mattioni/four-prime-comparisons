@@ -1,0 +1,23 @@
+Espansioni diretta e pentagonale concordi dall'indice 1 al 1357.
+p =  2, radici          [], (r1, r2) = (0, 2), a_p = -1
+p =  3, radici          [], (r1, r2) = (0, 2), a_p = -1
+p =  5, radici         [2], (r1, r2) = (0, 0), a_p =  0
+p = 13, radici          [], (r1, r2) = (0, 2), a_p = -1
+p = 23, radici     [3, 10], (r1, r2) = (2, 0), a_p =  1
+p = 59, radici [4, 13, 42], (r1, r2) = (4, 0), a_p =  2
+Test cubici e fattorizzazione al primo ramificato verificati.
+a(4) = 0
+a(25) = 1
+a(169) = 0
+a(1357) = 2
+a(320252) = 0
+a(640504) = 3
+Somma sui divisori di 59 = 3
+Somma sui divisori di 3481 = 6
+Somma sui divisori di 529 = 3
+Somma sui divisori di 169 = 0
+Somma sui divisori di 1357 = 6
+Profilo della forma eta, simmetria verificata in 23 confronti numerici.
+Identità trigonometrica di pagina 11 controllata in 121 punti.
+Disuguaglianza locale di pagina 11 controllata in 404 casi numerici.
+Tutti i controlli finiti sono riusciti.

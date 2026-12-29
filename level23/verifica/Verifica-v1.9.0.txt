@@ -1,0 +1,100 @@
+La cubica di discriminante −23 e la retta critica
+Release v1.9.0, 29 dicembre 2026
+
+Sorgenti verificati   ef954b343e1d1cc088d7f8a9d4b90cd1e5842bb7
+Tag di pubblicazione  v1.9.0
+Release               https://github.com/ing-mattioni/four-prime-comparisons/releases/tag/v1.9.0
+Lean 4.35.0            eb6cafb7290e8bd5f2937522d8d804f58f02bafc
+Mathlib 4.35.0         56a005855ea17e0b0958f73ec801ae140b0a1679
+
+Archivio leggero Cubic-level-23-v1.9.0.zip, 109 file di cui 80 sorgenti Lean
+SHA-256  2d28dc15d261cb976204dd898fbe300d55de0afb56a1eb8cbc4d204bbc60649f
+Preprint Cubic-level-23.pdf, 24 pagine, 24 segnalibri
+SHA-256  6135769ca773f3be8738d4d376feb7f61896d0ba8efc4df78e4ebb9ac5266fba
+
+Risultato
+
+Per la funzione L associata a eta(z)eta(23z) ogni zero della funzione
+completata Lambda(s) = (sqrt(23)/(2 pi))^s Gamma(s) L(s), prolungata
+per via integrale, ha parte reale 1/2. Lo stesso vale per il completamento
+di Artin 2 Lambda(s). Per L(s) gli unici zeri fuori dalla retta sono
+gli interi non positivi, tutti semplici. La prova non stabilisce la
+molteplicità degli zeri sulla retta critica.
+
+Primo controllo, progetto di base
+
+Dopo la ricompilazione dei 72 moduli della v1.8.0 sono stati aggiunti e
+compilati CubicBoundary.lean e CriticalLine.lean, il modulo principale e
+l’audit aggiornato. La parte locale esclude i bordi della striscia e
+dimostra il passaggio dalla zeta del campo cubico alla funzione completata.
+Il controllo supplementare di Lean.Kernel.Environment.replay sui 75 moduli
+insieme, sopra Mathlib, ha accettato tutte le 1.641 dichiarazioni sicure
+e totali. Come previsto da Lean, sui 1.642 nomi ha escluso il solo
+ausiliario parziale OMA.Mo131814.etaWork._unsafe_rec generato dal
+compilatore. La ricorsione logica etaWork e i teoremi sono stati controllati.
+
+verify_release.py ha verificato tutti i 108 digest del manifesto e i
+222 rapporti sugli assiomi. I sette script di controllo sono riusciti.
+Gli esempi comprendono 78.498 primi e tutti gli indici positivi fino
+a 1.000.000, 201 norme di ideali, otto confronti di riflessione e gli
+ulteriori controlli su forme quadratiche, normalizzazione e simbolo cubico.
+I calcoli finiti servono come riscontro separato delle dimostrazioni.
+
+Secondo controllo, applicazione di ERH
+
+Prova esterna degli autori di openai/math, famiglia 384
+https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1
+Lean di origine 4.34.1, Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+Fonte dell’esportazione di Andrew V. Sutherland, MIT
+https://math.mit.edu/~drew/erh/#ExtendedRiemannHypothesis
+SHA-256 dei termini estratti dal file compresso
+496f3f5c8d6c1e6eabbbbdccc66b1eeece90d519477a00db25fe74515adb46ea
+
+Il lettore ha acquisito 137.358 voci. Il codice di adattamento ha
+individuato 22.447 nomi da ricostruire usando Mathlib 4.35.0 e tre
+lemmi di compatibilità dimostrati in Lean. Il kernel ha accettato
+21.826 dichiarazioni, con zero errori e zero dipendenze bloccate.
+I costruttori e i ricorsori sono generati con la famiglia induttiva.
+La procedura verifica i termini necessari al risultato, senza ricompilare
+tutto il progetto openai/math dai sorgenti della versione precedente.
+
+Le due esecuzioni hanno prodotto gli stessi moduli compilati byte per byte.
+ERHCompat  7b86b1bd6e1fd416603b76a3f246864c60e076616caaf9c37c6fc9d772178ae8
+ERHProof   f41b83892f325c8cb778a3db1b32a23721789d53b156649443df4e33f8a9487e
+Full       d62c2c852a6b54fd2dce77a970ccc06dfdac2d75d3b336b329484d680cfc1d18
+
+leanchecker ha ricontrollato ERHCompat, ERHProof e Full a partire dai
+rispettivi import. È un secondo passaggio con il kernel di Lean.
+La prova finale applica il teorema esterno direttamente al campo
+Q[t]/(t³−t−1). L’enunciato conclusivo non ha ERH fra le ipotesi.
+
+Sei ulteriori rapporti riguardano il teorema generale e cinque applicazioni.
+Tutti i 228 rapporti dei due gruppi usano esclusivamente gli assiomi
+standard propext, Classical.choice e Quot.sound. Non si aggiungono
+assiomi per ERH o per la funzione L in esame.
+
+Riproduzione nella cartella level23, con Lean e Mathlib installati
+
+lake exe cache get
+lake build
+python3 -B verify_release.py
+python3 -B verify_erh.py
+
+Lo ZIP leggero contiene le dimostrazioni locali e i programmi che
+ottengono dal MIT la prova esterna e ne verificano il digest.
+Con una copia già disponibile del file MIT si può aggiungere all’ultimo
+comando --export /percorso/ExtendedRiemannHypothesis.solution.ndjson.zst.
+Le dipendenze compilate di Mathlib non sono incluse. Qui, per il rifiuto
+HTTP 403 dell’endpoint della cache Azure, è stata utilizzata la copia
+della cache di Mathlib 4.35.0 indicata nel README, distribuita da catap.
+Il progetto richiede la normale fiducia nella catena Lean e negli import.
+
+Il tag v1.9.0 aggiunge ai sorgenti verificati la guida italiana di 14 pagine
+e i registri dei controlli. Dalla cartella level23 del tag si possono inoltre
+ripetere il controllo congiunto dei moduli e i calcoli della guida.
+
+python3 -B verifica/controllo_aggiuntivo.py
+python3 -B guida/esempi.py
+
+Nessuna rivendicazione di priorità. Revisione matematica umana indipendente
+ancora da svolgere.

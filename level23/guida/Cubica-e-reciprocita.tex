@@ -1,0 +1,621 @@
+% Guida alla formalizzazione di livello 23, v1.9.0.
+% Compilare due volte con pdflatex. Tutti i disegni sono in TikZ.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[margin=24mm,top=25mm,bottom=25mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{microtype,fancyhdr}
+\usepackage[unicode,colorlinks,bookmarksopen=true]{hyperref}
+\definecolor{blue}{HTML}{123150}
+\definecolor{body}{HTML}{15283A}
+\definecolor{green}{HTML}{006656}
+\definecolor{orange}{HTML}{AE411A}
+\definecolor{gray}{HTML}{41596B}
+\definecolor{linegray}{HTML}{BBCED5}
+\definecolor{fog}{HTML}{EFF4F8}
+\definecolor{mint}{HTML}{E8F5F0}
+\definecolor{sand}{HTML}{FDF0E9}
+\hypersetup{linkcolor=green,urlcolor=green,
+ pdftitle={Due primi, una cubica e una forma modulare},
+ pdfsubject={Come x cubo meno x meno uno incontra un prodotto eta di livello 23},
+ pdfauthor={Claudio Mattioni (direzione del progetto), OpenAI Codex (testo e calcoli)},
+ pdfkeywords={forme modulari, Frobenius, reciprocità, funzione L di Artin, Lean}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\releaseURL}{https://github.com/ing-mattioni/four-prime-comparisons/releases/tag/v1.9.0}
+\newcommand{\paperURL}{https://github.com/ing-mattioni/four-prime-comparisons/blob/v1.9.0/level23/paper/Cubic-level-23.pdf}
+\newcommand{\gln}{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474}
+\newcommand{\pre}{\textit{Counting roots of $x^3-x-1$ with a weight-one eta product in Lean}}
+\newcommand{\pA}[1]{{\color{orange}#1}}
+\newcommand{\pB}[1]{{\color{green}#1}}
+\newcommand{\chap}[3]{\clearpage\pdfbookmark[1]{#1. #3}{c#1}\hypertarget{p#1}{}%
+ {\noindent\color{green}\sffamily\bfseries\small #1\quad \MakeUppercase{#2}\par}%
+ \vspace{2pt}{\noindent\fontsize{22.5}{25.5}\selectfont\bfseries\color{blue}#3\par}\vspace{6pt}}
+\newcommand{\sub}[1]{\par\addvspace{7.5pt}{\noindent\color{blue}\sffamily\bfseries\large #1\par}\nobreak\vspace{-1pt}}
+\newcommand{\lab}[1]{{\sffamily\small\bfseries\color{green}#1}}
+\newcommand{\lead}[1]{\noindent{\color{blue}\large #1\par}\vspace{4pt}}
+\newcommand{\captext}[1]{\par{\small\color{gray}\sffamily #1\par}\vspace{3pt}}
+\newcommand{\boxnote}[2][mint]{\par\addvspace{8pt}\begingroup\setlength{\fboxsep}{10pt}%
+ \noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright\color{blue}#2}}\par\endgroup\addvspace{7pt}}
+\newcommand{\lean}[2]{\par\vfill{\color{linegray}\hrule height .6pt}\vspace{5pt}%
+ {\small\sffamily\color{gray}\textbf{\color{green}Lean}\enspace #1\hfill\mbox{\href{\paperURL}{Preprint\enspace #2}}\par}}
+\newcommand{\toPage}[2]{\hyperlink{p#1}{#2}}
+\newcommand{\hc}[1]{\textsf{\textbf{\small\color{blue}#1}}}
+\newcommand{\lcode}[1]{\texttt{#1}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.8pt plus .6pt minus .4pt}
+\renewcommand{\arraystretch}{1.27}
+\linespread{1.105}
+\setlength{\emergencystretch}{2em}
+\hyphenpenalty=10000
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{blue}LA CUBICA DI DISCRIMINANTE $-23$}
+\fancyhead[R]{\footnotesize\sffamily\color{gray}Teoria dei numeri\enspace /\enspace Guida alla v1.9.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{gray}Mattioni\enspace /\enspace OpenAI Codex\quad\textcolor{linegray}{\textbar}\quad\hyperlink{p1}{Inizio}\quad\hyperlink{p14}{Fonti}}
+\fancyfoot[R]{\small\sffamily\bfseries\color{blue}\thepage\ \textcolor{gray}{/ 14}}
+\renewcommand{\headrule}{\color{linegray}\hrule height .5pt width\headwidth}
+\begin{document}
+\color{body}\raggedright
+\setlength{\abovedisplayskip}{7.5pt}\setlength{\belowdisplayskip}{7.5pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\aboverulesep}{3pt}\setlength{\belowrulesep}{3pt}
+
+\thispagestyle{empty}
+\pdfbookmark[1]{1. Il mistero di 13 e 59}{c1}\hypertarget{p1}{}
+{\sffamily\bfseries\small\color{green}TEORIA DEI NUMERI\hfill GUIDA ALLA v1.9.0\quad / \quad 29 DICEMBRE 2026\par}
+\vspace{8mm}
+{\fontsize{31}{34}\selectfont\bfseries\color{blue}Due primi, una cubica\\e una forma modulare\par}
+\vspace{1.7mm}
+{\large\sffamily\color{gray}Un esempio di reciprocità di Langlands, dai primi alla retta critica\par}
+\vspace{2.5mm}
+{\color{linegray}\hrule height .8pt}
+\vspace{4mm}
+\lead{I numeri 13 e 59 sono primi e danno lo stesso resto quando li dividiamo per 23. Perché la stessa equazione ha tre soluzioni modulo 59 e nessuna modulo 13?}
+
+Cerchiamo gli interi $x$ per cui $f(x)=x^3-x-1$ è divisibile per un primo $p$.
+Basta provare $x=0,1,\ldots,p-1$. Due numeri che differiscono di un multiplo di $p$ danno lo stesso resto. Le soluzioni diverse così ottenute si chiamano \emph{radici distinte modulo $p$}. Indichiamo il loro numero con $N_p$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={inner sep=0pt}]
+\fill[sand] (0,0) rectangle (7.5,2.95);
+\fill[mint] (7.75,0) rectangle (15.25,2.95);
+\node[text=orange,font=\sffamily\bfseries\large] at (3.75,2.37) {Modulo 13};
+\node[text=green,font=\sffamily\bfseries\large] at (11.5,2.37) {Modulo 59};
+\node[text=orange,font=\Large] at (3.75,1.46) {$\varnothing$};
+\foreach \x/\r in {10.05/4,11.50/13,12.95/42}{
+\fill[green] (\x,1.46) circle(.426);
+\node[text=white,font=\sffamily\bfseries] at (\x,1.46) {\r};}
+\node[text=blue] at (3.75,.52) {Nessuna radice\quad $N_{13}=0$};
+\node[text=blue] at (11.5,.52) {Tre radici\quad $N_{59}=3$};
+\end{tikzpicture}
+\end{center}
+
+Si vede subito che $4$ funziona nel secondo caso, perché $4^3-4-1=59$.
+Per escludere tutte le radici nel primo, leggiamo i resti di $f(x)$ in ordine, da $x=0$ a $x=12$.
+\[
+ 12,\quad 12,\quad 5,\quad 10,\quad 7,\quad 2,\quad 1,\quad
+ 10,\quad 9,\quad 4,\quad 1,\quad 6,\quad 12.
+\]
+Nell'elenco manca lo zero. La sorpresa è che possiamo ritrovare entrambe le risposte sviluppando lo stesso prodotto di polinomi.
+\boxnote{\lab{IL TEOREMA CHE SEGUIREMO}\par\smallskip
+Definiamo gli interi $a_n$ espandendo il prodotto
+\[
+ q\prod_{j\ge1}(1-q^j)(1-q^{23j})=\sum_{n\ge1}a_nq^n.
+\]
+Per ogni primo $p$ vale $\boldsymbol{a_p=N_p-1}$. In particolare ci aspettiamo $\pA{a_{13}=-1}$ e $\pB{a_{59}=2}$. Possiamo verificarlo già alla prossima pagina.}
+
+\vfill
+{\small\sffamily\color{gray}
+\toPage{2}{2--4\quad Il prodotto e le radici}\hfill
+\toPage{5}{5--8\quad Frobenius e gli ideali}\hfill
+\toPage{9}{9--14\quad Zeri, prove e fonti}\par}
+\vspace{3mm}{\color{linegray}\hrule height .6pt}\vspace{2mm}
+{\small\sffamily\color{blue}Claudio Mattioni, direzione del progetto\hfill OpenAI Codex, testo e calcoli\par}
+
+\chap{2}{Dai prodotti ai coefficienti}{Come ottenere due da un prodotto infinito}
+\lead{Per trovare $a_{59}$ possiamo ignorare tutti i fattori che iniziano a cambiare il prodotto dopo il termine di grado 59.}
+
+Trattiamo $q$ come una lettera. Poniamo $C(q)=\prod_{j\ge1}(1-q^j)$ e chiamiamo $c_m$ il coefficiente di $q^m$ in $C$. Il prodotto che ci interessa è $qC(q)C(q^{23})$. Per esempio, da $(1-q)(1-q^2)$ otteniamo $1-q-q^2+q^3$. Il fattore successivo $1-q^3$ cancella il termine $q^3$.
+
+\sub{I termini che sopravvivono}
+Il teorema dei numeri pentagonali di Eulero dà un modo rapido per tenere conto delle cancellazioni. Oltre a $c_0=1$, sopravvivono solo gli esponenti $k(3k-1)/2$ e $k(3k+1)/2$ per $k=1,2,\ldots$, con segno $(-1)^k$.
+\begin{center}
+\begin{tikzpicture}[x=.247cm,y=.77cm]
+\draw[linegray,thin] (0,0)--(59,0);
+\foreach \x in {0,5,7,22,26,51,57}{
+\draw[green,line width=1.8pt] (\x,0)--(\x,.82);
+\node[above,green,font=\small] at (\x,.82) {$\x$};}
+\foreach \x in {1,2,12,15,35,40}{
+\draw[orange,line width=1.8pt] (\x,0)--(\x,-.82);}
+\foreach \x in {12,15,35,40}{\node[below,orange,font=\small] at (\x,-.82) {$\x$};}
+\node[below left,orange,font=\small] at (1.32,-.82) {$1$};
+\node[below right,orange,font=\small] at (1.72,-.82) {$2$};
+\node[green,font=\sffamily\small] at (38,.97) {coefficiente $+1$};
+\node[orange,font=\sffamily\small] at (51,-1.02) {coefficiente $-1$};
+\end{tikzpicture}
+\end{center}
+\captext{Esponenti da 0 a 58. A ogni posizione senza tratto il coefficiente vale zero.}
+
+\sub{Il fattore iniziale sposta tutto di un posto}
+Per $a_{13}$ dobbiamo cercare il grado $12$ in $C(q)C(q^{23})$. Il secondo fattore contribuisce solo con la costante $1$. Dal grafico ricaviamo $a_{13}=c_{12}=-1$.
+
+Per $a_{59}$ serve il grado $58$. Ora $C(q^{23})$ contribuisce con tre termini, $1-q^{23}-q^{46}$. Le tre possibilità sono
+\[
+ a_{59}=c_{58}-c_{35}-c_{12}=0-(-1)-(-1)=\pB{2}.
+\]
+Il numero $2$ nasce da due coppie di segni negativi. Il calcolo usa solo gli esponenti e i loro segni.
+
+\sub{Dove entra la forma modulare}
+Scegliamo un numero complesso $z$ con parte immaginaria positiva e poniamo $q=e^{2\pi i z}$. Ora $|q|<1$ e il prodotto converge. Con la funzione eta di Dedekind $\eta(z)=e^{2\pi i z/24}C(q)$ otteniamo
+\[
+ F(z)=\eta(z)\eta(23z)=qC(q)C(q^{23}),
+\]
+perché $(1+23)/24=1$. Questa funzione possiede simmetrie precise quando si trasforma $z$. Sono le simmetrie di una forma modulare di peso uno e livello 23. Vedremo alla \toPage{9}{pagina 9} come una di esse controlli un integrale su tutto il piano complesso.
+\lean{\lcode{Euler.lean}\enspace\lcode{eta\_series}}{\S\S\,1--2}
+
+\chap{3}{Le forme quadratiche}{Quanti punti interi su un'ellisse?}
+\lead{Anche i coefficienti del prodotto eta possono essere calcolati contando punti.}
+
+Consideriamo due forme quadratiche nelle variabili intere $x,y$,
+\[
+ Q_1(x,y)=x^2+xy+6y^2,\qquad Q_2(x,y)=2x^2+xy+3y^2.
+\]
+Indichiamo con $r_i(n)$ il numero di coppie ordinate $(x,y)$ che soddisfano $Q_i(x,y)=n$. Ogni coppia va contata con il proprio segno. Per esempio $(5,2)$ e $(-5,-2)$ danno due contributi a $r_1(59)$.
+
+\begin{center}
+\begin{tikzpicture}[x=.625cm,y=.625cm]
+\begin{scope}[xshift=-3.9cm,x=.397cm,y=.397cm]
+\foreach \a in {-8,...,8}\foreach \b in {-4,...,4}{\fill[linegray] (\a,\b) circle(1.05pt);}
+\draw[gray!65,-{Stealth[length=2mm]}] (-8.4,0)--(8.7,0) node[above,gray,font=\small]{$x$};
+\draw[gray!65,-{Stealth[length=2mm]}] (0,-4.15)--(0,4.35) node[right,gray,font=\small]{$y$};
+\draw[green,line width=1.05pt,domain=0:360,smooth,samples=105,variable=\t] plot ({sqrt(59)*cos(\t)-sqrt(59/23)*sin(\t)},{2*sqrt(59/23)*sin(\t)});
+\foreach \a/\b in {-7/2,5/2,7/-2,-5/-2}{\fill[green] (\a,\b) circle(3pt);}
+\node[green,above left,font=\small] at (-6.5,2) {$(-7,2)$};
+\node[green,above right,font=\small] at (4.6,2.3) {$(5,2)$};
+\node[blue,font=\sffamily\small\bfseries] at (0,-5.24) {$Q_1=59$\quad quattro punti};
+\end{scope}
+\begin{scope}[xshift=4cm,x=.808cm,y=.808cm]
+\foreach \a in {-4,...,4}\foreach \b in {-2,...,2}{\fill[linegray] (\a,\b) circle(1.05pt);}
+\draw[gray!65,-{Stealth[length=2mm]}] (-4.2,0)--(4.3,0) node[above,gray,font=\small]{$x$};
+\draw[gray!65,-{Stealth[length=2mm]}] (0,-2.36)--(0,2.56) node[right,gray,font=\small]{$y$};
+\draw[orange,line width=1.05pt,domain=0:360,smooth,samples=105,variable=\t] plot ({sqrt(13/2)*cos(\t)-sqrt(104/23)/4*sin(\t)},{sqrt(104/23)*sin(\t)});
+\foreach \a/\b in {-2/-1,2/1}{\fill[orange] (\a,\b) circle(3pt);}
+\node[orange,above right,font=\small] at (1.95,1) {$(2,1)$};
+\node[orange,below left,font=\small] at (-1.9,-1) {$(-2,-1)$};
+\node[blue,font=\sffamily\small\bfseries] at (0,-2.57) {$Q_2=13$\quad due punti};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\captext{I punti del reticolo rappresentano coppie di interi. I due disegni usano scale diverse.}
+
+\sub{Contare tutti i punti, senza affidarsi alla figura}
+La prima equazione equivale a $(2x+y)^2+23y^2=236$. Quindi $|y|\le3$. Per $|y|=0,1,2,3$ i valori da controllare sono $236,213,144,29$. Solo $144=12^2$ è un quadrato. Ne seguono le quattro soluzioni $(5,2),(-7,2)$ e le loro opposte. Per la seconda equazione si usa $(4x+y)^2+23y^2=104$.
+
+\sub{Dalla geometria al coefficiente}
+Se in una somma assegniamo alla coppia $(x,y)$ il termine $q^{Q_i(x,y)}$, il coefficiente di $q^n$ conta proprio $r_i(n)$. Questa somma si chiama serie theta. L'identità classica di van der Blij dice che la semidifferenza delle due serie theta è $F$.
+\boxnote{\textbf{Per ogni $n\ge1$}\qquad $\displaystyle a_n=\frac{r_1(n)-r_2(n)}{2}$.\par\smallskip
+Lo stesso calcolo sui due casi mancanti dà $r_1(13)=r_2(59)=0$. Così $\pA{a_{13}=(0-2)/2=-1}$ e $\pB{a_{59}=(4-0)/2=2}$.}
+
+La prova in Lean confronta i quadrati delle due funzioni modulari. Il coefficiente iniziale $+1$ determina poi il segno.
+\lean{\lcode{Identity.lean}\enspace\lcode{theta\_eta}\qquad \lcode{Trace.lean}\enspace\lcode{integral\_coeff}}{\S\S\,2--3}
+
+\chap{4}{La reciprocità cubica}{Il passaggio decisivo tra i due conteggi}
+\lead{Il discriminante della cubica è $-4(-1)^3-27(-1)^2=-23$. Anche le due forme quadratiche hanno discriminante $-23$. Che cosa permette di dedurre questo numero?}
+
+Per un primo dispari $p\ne23$, se $-23$ non è un quadrato modulo $p$, la cubica ha una radice e nessuna delle due forme rappresenta $p$. Se è un quadrato, la cubica ha zero oppure tre radici. Qui la distinzione richiede un altro argomento.
+
+\begin{center}
+\small\begin{tabular}{@{}lccc@{}}
+\toprule
+\hc{Primo $p>3$, $p\ne23$} & \hc{$(r_1,r_2)$} & \hc{$a_p$} & \hc{Radici $N_p$}\\
+\midrule
+Nessuna delle forme rappresenta $p$ & $(0,0)$ & $0$ & $1$\\
+\pA{Lo rappresenta $Q_2$} & $(0,2)$ & $-1$ & $0$\\
+\pB{Lo rappresenta $Q_1$} & $(4,0)$ & $2$ & $3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Un test che si può fare a mano}
+Per i primi della tabella con $p=Q_a(x,y)$, $a=1$ o $2$, poniamo $X=2ax+y$, $Y=y$. Si ha $X^2+23Y^2=4ap$. Introduciamo una lettera $u$ con la regola $u^2=-3$. Tutti i calcoli si fanno modulo $p$ e ogni espressione si riduce a $b+cu$.
+
+La prova mostra che la cubica ha una radice modulo $p$ se e solo se esiste un elemento $b+cu$ il cui cubo è
+\[
+ A=-4Y^2(X-3uY).
+\]
+Moltiplicare $X,Y$ per uno stesso numero invertibile moltiplica $A$ per un cubo. Possiamo quindi semplificare le coordinate quando è utile.
+
+\boxnote[sand]{\pA{\textbf{13.}}\quad Da $Q_2(2,1)=13$ ricaviamo $X=9,Y=1$. Possiamo porre $u=6$ perché $6^2\equiv-3\pmod{13}$. Allora $A$ diventa $10$. I cubi modulo 13 sono $0,1,5,8,12$. Se $A$ fosse un cubo, anche il suo valore in $6$ lo sarebbe. Quindi la cubica non ha radici.}
+\boxnote{\pB{\textbf{59.}}\quad Da $Q_1(5,2)=59$ ricaviamo $X=12,Y=2$. Dimezziamo entrambi. Ora $A=-24+12u$ e, sviluppando la terza potenza, si verifica che $(9+17u)^3=-24+12u$ modulo 59. Esiste una radice, quindi ce ne sono tre.}
+
+\sub{Perché vale per tutti i primi}
+Sostituendo $-u$ a $u$ si ottiene il coniugato $\bar A$. La norma $A\bar A=16Y^4(X^2+27Y^2)=(4Y^2)^3$ è un cubo non nullo modulo $p$. Questo permette di usare un simbolo cubico. La sua periodicità, provata con somme di Gauss e di Jacobi, riduce il test a un calcolo modulo 2 (sezioni 4--7 del preprint). I primi $2,3,23$ si trattano direttamente.
+\lean{\lcode{Reciprocity.lean}\enspace\lcode{form\_law\_iff}\qquad \lcode{AllPrimes.lean}\enspace\lcode{all\_primes}}{\S\S\,3--7}
+
+\chap{5}{La rappresentazione di Galois}{Perché si sottrae proprio uno?}
+\lead{Il segno meno nell'identità $a_p=N_p-1$ ha una spiegazione geometrica. Delle tre direzioni nello spazio delle coordinate, una è fissa per ogni permutazione.}
+
+La cubica non ha radici razionali. Infatti le sole candidate sono $1$ e $-1$, ed entrambe danno $-1$. Aggiungendo ai razionali tutte le radici otteniamo un campo $K$, il \emph{campo di spezzamento}. Le simmetrie di $K$ che rispettano somme e prodotti e fissano i razionali permutano le tre radici. Qui si ottengono tutte le sei permutazioni, cioè il gruppo $S_3$.
+
+\sub{La permutazione associata a un primo}
+Per $p\ne23$ le radici restano distinte dopo la riduzione modulo un ideale primo sopra $p$. Vivono in un campo finito che può essere più grande di $\F_p$, il campo dei resti modulo $p$. Il \emph{Frobenius} $x\mapsto x^p$ le permuta. I suoi punti fissi sono esattamente gli elementi di $\F_p$, perché $x^p-x$ ha già lì tutte le sue $p$ radici.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={inner sep=0pt}]
+\foreach \x/\pl/\label in {0/59/{tre fisse},5.1/5/{una fissa},10.2/13/{nessuna fissa}}{
+ \begin{scope}[xshift=\x cm]
+ \fill[fog] (-2.35,-.65) rectangle (2.35,3.05);
+ \node[blue,font=\sffamily\bfseries] at (0,2.64) {$p=\pl$};
+ \coordinate (A) at (0,1.96);\coordinate (B) at (-1.09,.34);\coordinate (C) at (1.09,.34);
+ \draw[linegray] (A)--(B)--(C)--cycle;
+ \ifnum\pl=59
+ \foreach \spot in {A,B,C}{\fill[green] (\spot) circle(3.6pt);\draw[green] (\spot) circle(6.6pt);}
+ \fi
+ \ifnum\pl=5
+ \fill[green] (A) circle(3.6pt);\draw[green] (A) circle(6.6pt);
+ \foreach \spot in {B,C}{\fill[orange] (\spot) circle(3.6pt);}
+ \draw[orange,semithick,-{Stealth[length=2mm]},shorten >=5pt,shorten <=5pt] (B) to[bend left=22] (C);
+ \draw[orange,semithick,-{Stealth[length=2mm]},shorten >=5pt,shorten <=5pt] (C) to[bend left=22] (B);
+ \fi
+ \ifnum\pl=13
+ \foreach \spot in {A,B,C}{\fill[orange] (\spot) circle(3.6pt);}
+ \foreach \u/\v in {A/B,B/C,C/A}{\draw[orange,semithick,-{Stealth[length=2mm]},shorten >=5pt,shorten <=5pt] (\u) to[bend right=13] (\v);}
+ \fi
+ \node[blue,font=\sffamily\small] at (0,-.31) {\label};
+ \end{scope}}
+\end{tikzpicture}
+\end{center}
+\captext{I vertici sono le tre radici nel campo più grande. I doppi cerchi indicano quelle che appartengono già al campo di partenza.}
+
+\sub{Dalle permutazioni alle matrici}
+A ogni radice associamo un vettore della base di $\C^3$. La matrice che permuta i tre vettori ha un $1$ sulla diagonale per ogni radice fissa. La somma degli elementi diagonali, detta \emph{traccia}, vale dunque $N_p$.
+
+Tutte le permutazioni lasciano fermo $(1,1,1)$. La retta che genera contribuisce sempre $1$ alla traccia. Resta il piano
+\[
+ V=\{(u,v,w)\in\C^3\mid u+v+w=0\}.
+\]
+\boxnote{La traccia del Frobenius su $V$ vale $N_p-1$. Il teorema delle prime quattro pagine dice che questo numero è precisamente $a_p$.}
+
+L'azione su $V$ è una \emph{rappresentazione} di dimensione due. È irriducibile, cioè non esiste una retta del piano conservata da tutte le sei permutazioni.
+\lean{\lcode{Standard.lean}\enspace\lcode{std\_trace}\qquad \lcode{IntegralRoots.lean}\qquad \lcode{Absolute.lean}}{\S\S\,10--11}
+
+\chap{6}{I fattori locali}{Una matrice per ogni primo, anche per 23}
+\lead{La traccia fornisce il primo coefficiente. Per ritrovare anche quelli delle potenze di un primo ci serve un polinomio.}
+
+Per una matrice $M$ di ordine due lo sviluppo del determinante dà
+\[
+ \det(I-TM)=1-\operatorname{tr}(M)\,T+\det(M)\,T^2.
+\]
+Qui $I$ è l'identità e $T$ è una variabile. Per $p\ne23$ scegliamo la matrice del Frobenius sul piano $V$. Il determinante è $+1$ se la permutazione è pari, $-1$ se è dispari. Si ottiene così il polinomio $P_p(T)$ della tabella.
+
+\begin{center}
+\small\begin{tabular}{@{}lcccc@{}}
+\toprule
+\hc{Azione sulle radici} & \hc{Esempio} & \hc{$N_p$} & \hc{$a_p$} & \hc{$P_p(T)$}\\
+\midrule
+Identità & $59$ & $3$ & $2$ & $(1-T)^2$\\
+Scambio di due radici & $5$ & $1$ & $0$ & $1-T^2$\\
+Ciclo di lunghezza tre & $13$ & $0$ & $-1$ & $1+T+T^2$\\
+\midrule
+\pA{Due radici coincidono} & $23$ & $2$ & $1$ & $1-T$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{La perdita di una dimensione}
+Modulo 23 accade qualcosa che nessun altro primo può produrre per la nostra cubica. Il discriminante si annulla e si trova
+\[
+ x^3-x-1=(x-3)(x-10)^2\qquad\text{in }\F_{23}[x].
+\]
+Il gruppo di \emph{inerzia} raccoglie le simmetrie che diventano invisibili nel campo dei resti. Qui contiene lo scambio delle due radici che si riducono a $10$. Se le etichettiamo per prime, i vettori che tale scambio lascia fermi nel piano $V$ sono
+\[
+ (u,u,-2u),\qquad u\in\C.
+\]
+Questi vettori formano una retta. Su di essa il Frobenius agisce come l'identità. Il determinante in dimensione uno è quindi $1-T$. Il grado è sceso da due a uno.
+\boxnote{\lab{UN'UNICA FORMULA}\quad Sia $\chi_{23}(p)$ uguale a $0$ per $p=23$, a $+1$ se $p$ è un quadrato non nullo modulo 23 e a $-1$ altrimenti. Per tutti i primi
+\[
+ P_p(T)=1-a_pT+\chi_{23}(p)T^2.
+\]
+La costruzione con le matrici e quella con i coefficienti di $F$ coincidono, indipendentemente dalle coordinate e dalle scelte di Frobenius.}
+
+È qui che si vede la reciprocità. Da un lato usiamo le simmetrie delle radici, dall'altro i coefficienti di una forma modulare. Le due descrizioni concordano per ogni primo.
+\lean{\lcode{Euler.lean}\enspace\lcode{euler\_eq}\qquad \lcode{Artin.lean}\enspace\lcode{Artin.local\_factor}}{\S\S\,1, 10--11}
+
+\chap{7}{Dai primi agli interi}{Il coefficiente di indice 640504}
+\lead{Per un indice composto non basta contare le radici modulo quell'indice. Bisogna fattorizzarlo e usare le potenze dei singoli primi.}
+
+Proviamo con $4$. Una radice modulo $4$ darebbe una radice modulo $2$, ma le due possibilità $0$ e $1$ falliscono già modulo $2$. Sottraendo uno al numero di radici si otterrebbe $-1$. In realtà $a_4=0$, come si vede alla \toPage{2}{pagina 2} dal coefficiente di grado $3$.
+
+\sub{La regola locale}
+Una relazione di Hecke per la forma $F$ dà $a_1=1$ e, per $k\ge1$,
+\[
+ a_{p^{k+1}}=a_p a_{p^k}-\chi_{23}(p)a_{p^{k-1}}.
+\]
+Per memorizzare l'intera successione basta prendere il reciproco del polinomio di pagina 6. Infatti moltiplicando le due serie tutti i termini oltre la costante si cancellano per la ricorrenza appena scritta.
+\[
+ \sum_{k\ge0}a_{p^k}T^k=\frac{1}{P_p(T)}.
+\]
+
+\begin{center}
+\small\begin{tabular}{@{}lrrrrrrl@{}}
+\toprule
+\hc{Esempio} & \multicolumn{6}{c}{\hc{Esponente $k$}} & \hc{Sviluppo}\\
+\cmidrule(lr){2-7}
+ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & \\[-4pt]
+\midrule
+$p=59$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $(1-T)^{-2}$\\
+$p=5$ & $1$ & $0$ & $1$ & $0$ & $1$ & $0$ & $(1-T^2)^{-1}$\\
+$p=2$ o $13$ & $1$ & $-1$ & $0$ & $1$ & $-1$ & $0$ & $(1-T)/(1-T^3)$\\
+$p=23$ & $1$ & $1$ & $1$ & $1$ & $1$ & $1$ & $(1-T)^{-1}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Ogni primo segue la riga del suo tipo di fattorizzazione. La prima colonna dà $a_1$.
+
+\sub{La regola globale}
+La relazione di Hecke dà anche $a_{mn}=a_ma_n$ quando $m,n$ sono coprimi. Possiamo quindi usare separatamente le colonne della tabella.
+\boxnote{\textbf{Il calcolo promesso}\quad $640\,504=2^3\cdot23\cdot59^2$.
+\[
+ a_{640\,504}=a_{2^3}\,a_{23}\,a_{59^2}=1\cdot1\cdot3=\pB{3}.
+\]
+Sostituendo $2^3$ con $2^2$ si ottiene invece $a_{320\,252}=0$.}
+
+In ogni riga il valore assoluto è al più $k+1$. Moltiplicando i limiti si trova $|a_n|\le \tau(n)$, dove $\tau(n)$ è il numero di divisori positivi di $n$. Ogni potenza di 59 raggiunge il limite.
+\lean{\lcode{HeckeIdentity.lean}\quad\lcode{AllPositive.lean}\quad\lcode{DivisorBound.lean}}{\S\S\,8--9, 14}
+
+\chap{8}{Il campo cubico}{Che cosa contano le somme dei coefficienti?}
+\lead{I numeri $a_n$ possono essere negativi. Sommando quelli che corrispondono ai divisori di $n$ si ottiene sempre un intero non negativo. È il numero di certi ideali.}
+
+Scegliamo una radice $\alpha$ di $x^3-x-1$ e formiamo $E=\Q(\alpha)$. Questo campo ha grado tre. Il campo $K$ della \toPage{5}{pagina 5} contiene tutte le radici e ha grado sei. Qui lavoriamo in $E$. Il suo anello degli interi è
+\[
+ \mathcal O_E=\Z[\alpha]=\{x+y\alpha+z\alpha^2\mid x,y,z\in\Z\}.
+\]
+Un \emph{ideale} è un sottogruppo additivo stabile sotto la moltiplicazione per ogni elemento dell'anello. Per un ideale non nullo $I$ la \emph{norma} è il numero di classi del quoziente $\mathcal O_E/I$. In $\Z$ l'ideale $n\Z$ ha norma $n$ perché ci sono $n$ resti possibili.
+
+\sub{Tre ideali a partire da tre radici}
+Se $r$ è una radice modulo $59$, sostituire $\alpha$ con $r$ definisce una mappa da $\mathcal O_E$ a $\F_{59}$ che rispetta somme e prodotti. La relazione $\alpha^3=\alpha+1$ rimane vera dopo la sostituzione. Gli elementi che vanno a zero formano l'ideale $(59,\alpha-r)$, di norma $59$. Per $r=4,13,42$ troviamo così tre ideali distinti.
+
+\boxnote{Per ogni $n\ge1$ il numero $A(n)$ degli ideali di norma $n$ soddisfa
+\[
+ A(n)=\sum_{d\mid n}a_d.
+\]
+Per esempio $A(59)=1+2=3$. Per $59^2$ il conto dà $A(59^2)=1+2+3=6$. Possiamo infatti scegliere i due fattori primi fra tre ideali, con ripetizione e senza tener conto dell'ordine.}
+
+\sub{Da dove viene la somma sui divisori}
+Nella fattorizzazione di $f$ modulo $p$, ogni fattore irriducibile \emph{distinto} di grado $d$ dà un ideale primo di norma $p^d$. Le sue potenze contribuiscono con $1+T^d+T^{2d}+\cdots$. Moltiplicando queste serie si trova
+\[
+ \sum_{k\ge0}A(p^k)T^k=\frac{1}{(1-T)P_p(T)}.
+\]
+Il fattore aggiuntivo $1/(1-T)$ somma i coefficienti della riga fino a $k$. Per $23$ i fattori lineari distinti sono due. Si trova $A(23^k)=k+1$, quindi $A(529)=3$. La fattorizzazione unica degli ideali permette di combinare i risultati per primi diversi.
+\lean{\lcode{CubicField.lean}\enspace\lcode{IdealCount.lean}\enspace\lcode{ideal\_count}}{\S\S\,12--14}
+
+\chap{9}{Dai dati locali alla funzione L}{L'inversione che produce una simmetria}
+\lead{Assegniamo al coefficiente $a_n$ il peso $1/n^s$. Il parametro complesso $s$ ci permette di studiare tutti i coefficienti in una sola funzione.}
+
+Scriviamo $s=\sigma+it$, con $\sigma,t$ reali e $i^2=-1$. Per $\sigma>1$ la stima di pagina 7 garantisce convergenza assoluta. Per la moltiplicatività,
+\[
+ L(s)=\sum_{n\ge1}\frac{a_n}{n^s}
+     =\prod_p\frac{1}{P_p(p^{-s})}.
+\]
+Il membro centrale nasce da $F$, quello a destra dai determinanti del Frobenius. Questa è la funzione $L$ di Artin della rappresentazione sul piano $V$.
+
+\sub{Un integrale che converge per ogni $s$}
+Poniamo $b=\sqrt{23}/(2\pi)$ e osserviamo $F$ sull'asse immaginario,
+\[
+ \phi(y)=F(iy/\sqrt{23})=\sum_{n\ge1}a_n e^{-ny/b},\qquad y>0.
+\]
+La trasformazione di Dedekind $\eta(i/x)=\sqrt{x}\,\eta(ix)$ per $x>0$ scambia i due fattori e dà $\phi(1/y)=y\phi(y)$. Per $y\to0^+$ il decadimento è esponenziale in $1/y$, per $y\to+\infty$ in $y$.
+\begin{center}
+\begin{tikzpicture}[x=3cm,y=13cm]
+\draw[linegray] (0,-.006)--(0,.193);
+\draw[gray,-{Stealth[length=2mm]}] (-2.32,0)--(2.42,0) node[below,gray,font=\small]{$u$};
+\foreach \x in {-2,-1,0,1,2}{\draw[gray](\x,.003)--(\x,-.003)node[below=1pt,gray,font=\small]{$\x$};}
+\foreach \d in {-1,1}{
+\begin{scope}[xscale=\d]
+\draw[green,very thick] plot[smooth] coordinates {
+ (0.0,0.177778)(0.1,0.175558)(0.2,0.169042)(0.3,0.158648)(0.4,0.145032)
+ (0.5,0.129032)(0.6,0.111588)(0.7,0.093671)(0.8,0.076188)(0.9,0.059920)
+ (1.0,0.045458)(1.1,0.033175)(1.2,0.023215)(1.3,0.015521)(1.4,0.009874)
+ (1.5,0.005950)(1.6,0.003377)(1.7,0.001796)(1.8,0.000888)(1.9,0.000406)
+ (2.0,0.000170)(2.1,0.000065)(2.2,0.000022)};
+\end{scope}}
+\draw[orange!80,dashed] (-1,.045458)--(1,.045458);
+\foreach \x in {-1,1}{\fill[orange](\x,.045458)circle(2.7pt);}
+\node[green,font=\small] at (1.44,.152) {$g(u)=e^{u/2}\phi(e^u)$};
+\node[orange,font=\small] at (-1.49,.152) {$g(-1)=g(1)$};
+\end{tikzpicture}
+\end{center}
+\captext{Con $u=\log y$ l'inversione diventa la riflessione $u\mapsto-u$. La curva, calcolata numericamente, è simmetrica perché $g(-u)=g(u)$.}
+
+La trasformata di Mellin di $\phi$ definisce una funzione intera, cioè olomorfa su tutto il piano complesso. Sostituendo $y=1/v$ nell'integrale otteniamo
+\boxnote{\centering $\displaystyle
+ \Lambda(s)=\int_0^\infty \phi(y)y^{s-1}\,dy
+ =\int_0^\infty \phi(v)v^{-s}\,dv=\Lambda(1-s).$}
+
+Per $\sigma>1$, integrando termine a termine, si trova $\Lambda(s)=b^s\Gamma(s)L(s)$. Qui $\Gamma(s)$ è l'integrale di $x^{s-1}e^{-x}$ su $x>0$. Il reciproco di $\Gamma$ si estende a una funzione intera, così $b^{-s}\Lambda(s)(1/\Gamma)(s)$ prolunga $L$ su tutto il piano.
+\lean{\lcode{FunctionalEquation.lean}\enspace\lcode{Continuation.lean}\enspace\lcode{ArtinL.lean}}{\S\S\,15--17}
+
+\chap{10}{La striscia critica}{Dove si trovano gli zeri?}
+\lead{La simmetria rispetto a $s\mapsto1-s$ mette in relazione i due lati del piano. Da sola permette coppie di zeri poste a uguale distanza dalla retta centrale.}
+
+Per $\sigma=\re(s)>1$, la tabella di pagina 6 dà $|P_p(p^{-s})-1|\le3p^{-\sigma}$. La somma di questi limiti converge. Converge quindi anche il prodotto dei denominatori. Moltiplicandolo per il prodotto che dà $L(s)$ si ottiene $1$. Ciò esclude zeri di $L$ e di $\Lambda$ a destra della striscia. Per simmetria $\Lambda$ non si annulla neppure a sinistra.
+
+\begin{center}
+\begin{tikzpicture}[x=3.45cm,y=1cm]
+\fill[mint] (0,-1.34) rectangle (1,1.34);
+\draw[green,thin] (0,-1.34)--(0,1.34) (1,-1.34)--(1,1.34);
+\draw[orange,densely dashed,thick](.5,-1.34)--(.5,1.34);
+\draw[gray,-{Stealth[length=2mm]}](-1.6,0)--(2.56,0) node[below,gray,font=\small]{$\sigma$};
+\foreach \x/\lab in {0/0,0.5/{\frac12},1/1}{\node[fill=white,inner sep=2pt,text=blue,below=2pt] at (\x,0){$\lab$};}
+\node[gray,font=\small\sffamily] at (-.83,.76) {Nessuno zero di $\Lambda$};
+\node[gray,font=\small\sffamily] at (1.78,.76) {Nessuno zero di $\Lambda$};
+\node[gray,font=\small] at (-.83,-.72) {$\sigma<0$};
+\node[gray,font=\small] at (1.78,-.72) {$\sigma>1$};
+\node[green,fill=mint,inner sep=2pt,font=\small\sffamily\bfseries] at (.5,.76) {Striscia};
+\end{tikzpicture}
+\end{center}
+\captext{A questo punto sappiamo che gli zeri di $\Lambda$ si trovano nella fascia verde, bordi inclusi. Nelle prossime due pagine restringeremo la ricerca alla retta tratteggiata $\sigma=1/2$.}
+
+\sub{Gli zeri che compaiono togliendo il fattore gamma}
+Il reciproco di $\Gamma$ ha zeri semplici in $0,-1,-2,\ldots$ Per $n\ge1$, la simmetria dà $\Lambda(-n)=\Lambda(1+n)\ne0$. Prolungando $L$ come a pagina 9 si ottiene così uno zero semplice in ciascun $-n$, ossia uno zero con derivata diversa da zero.
+
+Per decidere il caso $n=0$, torniamo agli ideali. Per $\sigma>1$ moltiplicare due serie di Dirichlet equivale a sommare sui divisori gli opportuni prodotti dei coefficienti. Dalla pagina 8 segue
+\[
+ \zeta_E(s)=\sum_{n\ge1}\frac{A(n)}{n^s}=\zeta(s)L(s),
+ \qquad \zeta(s)=\sum_{n\ge1}\frac1{n^s}.
+\]
+Il prodotto a destra continua la zeta del campo. Il limite di $(s-1)\zeta_E(s)$ per $s\to1$ vale $L(1)$ perché $(s-1)\zeta(s)\to1$. La formula analitica del numero di classi garantisce che questo limite è diverso da zero. Ne segue $L'(0)=bL(1)\ne0$.
+
+\boxnote[sand]{\pA{\textbf{Attenzione al punto zero.}}\quad $L(0)=0$ e $L'(0)\ne0$, mentre $\Lambda(0)=\Lambda(1)=bL(1)\ne0$. La funzione completata e quella di partenza hanno zeri diversi. Sui bordi della striscia vogliamo escludere gli zeri della funzione \emph{completata}.}
+\lean{\lcode{CubicContinuation.lean}\enspace\lcode{SpecialValues.lean}\enspace\lcode{ZeroLocation.lean}}{\S\S\,18--19}
+
+\chap{11}{I bordi della striscia}{Perché entrano in gioco i numeri 3, 4 e 1}
+\lead{Supponiamo che ci sia uno zero proprio sulla retta $\sigma=1$. Per escluderlo basta confrontare la zeta del campo a tre altezze diverse.}
+
+Chiamiamo $Z_E$ la continuazione di $\zeta_E$ ottenuta a \toPage{10}{pagina 10}. Per $\sigma>1$ ogni suo fattore locale è un prodotto di serie geometriche $G(p^{-ds})$, con $G(u)=1/(1-u)$. Il numero $d$ è il grado residuo di un ideale primo. Per $p=13$ si ha $G(13^{-3s})$, per $p=59$ si ha $G(59^{-s})^3$.
+
+\sub{Una somma che non diventa negativa}
+Poniamo $a=p^{-d\sigma}$ e $\theta=dt\log p$. Nello sviluppo di $\log|G(ae^{-i\theta})|$ il termine di ordine $n$ è $a^n\cos(n\theta)/n$. Le altezze $0,t,2t$ danno quindi i tre coseni $1,\cos(n\theta),\cos(2n\theta)$. Scegliamo i pesi $3,4,1$ perché per ogni angolo $x$ vale
+\[
+ 3+4\cos x+\cos(2x)=2(1+\cos x)^2\ge0.
+\]
+\begin{center}
+\begin{tikzpicture}[x=1.77cm,y=.285cm]
+\draw[gray,-{Stealth[length=2mm]}] (-.15,0)--(6.7,0) node[below]{$x$};
+\draw[gray,-{Stealth[length=2mm]}] (0,-1.62)--(0,8.94);
+\foreach \x/\vl in {0/0,1.5708/{\pi/2},3.14159/\pi,4.71239/{3\pi/2},6.28318/{2\pi}}{
+\draw[linegray] (\x,0)--(\x,8);
+\node[gray,font=\small] at (\x,-2.14) {$\vl$};}
+\foreach \y in {2,4,6,8}{\draw[linegray] (0,\y)--(6.2832,\y);\node[gray,left,font=\small] at (0,\y){$\y$};}
+\draw[orange,semithick,dashed,domain=0:6.28318,samples=121] plot (\x,{3+4*cos(deg(\x))});
+\draw[green,very thick,domain=0:6.28318,samples=121] plot (\x,{2*(1+cos(deg(\x)))^2});
+\fill[green] (3.14159,0) circle(2.4pt);
+\fill[orange] (3.14159,-1) circle(2.4pt);
+\node[fill=white,text=green,font=\small] at (3.14159,7.63) {$3+4\cos x+\cos(2x)$};
+\node[fill=white,text=orange,font=\small] at (3.14159,5.51) {$3+4\cos x$};
+\end{tikzpicture}
+\end{center}
+\captext{In $x=\pi$ la somma dei primi due termini vale $-1$. Il terzo la riporta a zero. La curva verde tocca l'asse senza attraversarlo.}
+
+Sommando sugli $n$ e sui fattori locali si ottiene un logaritmo non negativo. Passando dal logaritmo al prodotto si trova
+\boxnote{\centering $\displaystyle
+  \big|Z_E(\sigma)^3 Z_E(\sigma+it)^4 Z_E(\sigma+2it)\big|\ge1.$}
+
+\sub{Perché il polo non può compensare lo zero}
+Se $t\ne0$ e $Z_E(1+it)=0$, poniamo $\sigma=1+u$ con $u>0$ piccolo. Il polo semplice in $1$ rende il primo fattore dell'ordine di $u^{-3}$. Uno zero in $1+it$ rende il secondo al più dell'ordine di $u^4$. Il terzo resta limitato perché $1+2it\ne1$. Il prodotto tenderebbe quindi a zero, contro la disuguaglianza.
+
+Quindi $L$ non si annulla sul bordo destro, neppure in $1$ per il calcolo di pagina 10. Lo stesso vale per $\Lambda$. Per simmetria anche il bordo sinistro è libero da zeri di $\Lambda$.
+\lean{\lcode{CubicBoundary.lean}\enspace\lcode{completedL\_zero\_in\_open\_strip}}{\S\,20}
+
+\chap{12}{La retta critica}{Dalla zeta del campo agli zeri di Artin}
+\lead{Le pagine precedenti hanno lasciato aperta una sola regione per gli zeri di $\Lambda$. Ora possiamo applicare un teorema sulla zeta di Dedekind.}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \j/\tx in {0/{Striscia chiusa},1/{Striscia aperta},2/{Retta critica}}{
+\begin{scope}[xshift=\j*5.25cm]
+\node[blue,font=\sffamily\small\bfseries] at (0,1.93) {\tx};
+\ifnum\j<2
+\fill[mint] (-.93,-1.08) rectangle (.93,1.41);
+\fi
+\draw[gray!65,-{Stealth[length=1.5mm]}] (-2.03,0)--(2.03,0);
+\draw[gray!65,-{Stealth[length=1.5mm]}] (-.93,-1.18)--(-.93,1.61);
+\ifnum\j=0
+\draw[green,thick] (-.93,-1.08)--(-.93,1.41) (.93,-1.08)--(.93,1.41);
+\else
+\draw[orange,dashed,semithick] (-.93,-1.08)--(-.93,1.41) (.93,-1.08)--(.93,1.41);
+\fi
+\ifnum\j=2
+\draw[green,very thick](0,-1.08)--(0,1.41);
+\fi
+\foreach \x/\value in {-.93/0,0/{\tfrac12},.93/1}{\node[text=gray,below,font=\small] at (\x,-1.12) {$\value$};}
+\end{scope}}
+\foreach \x in {2.625,7.875}{\draw[green,thick,-{Stealth[length=2.2mm]}] (\x-.37,.69)--(\x+.37,.69);}
+\end{tikzpicture}
+\end{center}
+\captext{Il verde indica dove potrebbero trovarsi gli zeri dopo ciascun passaggio. L'asse orizzontale misura la parte reale, quello verticale l'immaginaria. Le rette tratteggiate sono escluse.}
+
+\sub{Il passaggio dimostrato nel progetto}
+Se $\Lambda(s)=0$, sappiamo che $0<\re(s)<1$. In questa striscia $L(s)=b^{-s}\Lambda(s)/\Gamma(s)$, mentre $Z_E(s)=\zeta(s)L(s)$. La funzione $\zeta$ è regolare qui. Dunque
+\[
+ \Lambda(s)=0\quad\Longrightarrow\quad L(s)=0
+ \quad\Longrightarrow\quad Z_E(s)=0.
+\]
+Anche se $\zeta(s)$ si annullasse nello stesso punto, il ragionamento funzionerebbe. Usiamo soltanto la moltiplicazione.
+
+\sub{Il teorema esterno e la sua applicazione}
+Gli autori di \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean}{\lcode{openai/math}, famiglia 384}, hanno dimostrato in Lean l'ipotesi di Riemann estesa per i campi di numeri. Il loro enunciato riguarda gli zeri nella striscia \emph{aperta}. Ecco perché serviva la pagina 11.
+
+Applichiamo il teorema a $E=\Q(\alpha)$, con $\alpha^3-\alpha-1=0$. Lean verifica che $Z_E$ è olomorfa fuori da $1$ e coincide con la serie degli ideali per $\re(s)>1$. È quindi una continuazione ammessa dal teorema esterno. Per ogni suo zero nella striscia aperta si ha $\re(s)=1/2$.
+\boxnote{\lab{PER LA CUBICA DI DISCRIMINANTE $-23$}\qquad
+ $\displaystyle\Lambda(s)=0\ \Longrightarrow\ \re(s)=\tfrac12.$\par\smallskip
+La funzione completata di Artin è $2\Lambda$ e ha gli stessi zeri. Per $L$ si aggiungono gli zeri semplici in $0,-1,-2,\ldots$ La prova non stabilisce la molteplicità degli zeri sulla retta.}
+
+In Lean, \lcode{completedL\_critical\_line\_of\_ERH} richiede la proprietà degli zeri di $Z_E$ come ipotesi. La prova \lcode{cubic\_ERH} la soddisfa. L'enunciato finale richiede solo che $\Lambda(s)=0$.
+\lean{\lcode{CriticalLine.lean}\enspace\lcode{erh/Full.lean}\enspace\lcode{completedL\_critical\_line}}{\S\S\,21--22}
+
+\chap{13}{Controllare la dimostrazione}{Dal calcolo a mano al teorema Lean}
+\lead{Che differenza c'è fra un milione di risposte giuste e una dimostrazione per ogni indice? Proviamo prima a produrre tre risposte con le regole della guida.}
+
+\sub{Tre esercizi con soluzione}
+\textbf{1.\enspace Quante radici ci sono modulo 5?}\quad Provando $0,1,2,3,4$ si ottengono i resti $4,4,0,3,4$. Solo $2$ è una radice. Quindi $a_5=0$. Dalla seconda riga della tabella di pagina 7 ricaviamo $a_{25}=1$. Il coefficiente di una potenza può essere diverso dalla potenza del coefficiente.
+
+\textbf{2.\enspace Quanto valgono $a_{13^2}$ e $A(13^2)$?}\quad La riga di 13 comincia con $1,-1,0$. Perciò $a_{13^2}=0$ e anche $A(13^2)=1-1+0=0$. L'unico ideale primo sopra 13 ha norma $13^3$, coerentemente con l'assenza di radici della cubica modulo 13.
+
+\textbf{3.\enspace E se moltiplichiamo 59 per 23?}\quad I due primi sono distinti. Si ottiene $a_{1357}=2\cdot1=2$. Per gli ideali dobbiamo sommare i quattro contributi dei divisori $1,23,59,1357$. Pertanto $A(1357)=1+1+2+2=6$.
+
+\sub{Come leggere l'audit}
+In Lean, \lcode{e p} è un coefficiente intero del prodotto finito stabilizzato. Il teorema \lcode{eta\_series} lo identifica con il coefficiente analitico. Il termine \lcode{rootCount p} conta le radici distinte nel campo dei resti. La conversione a intero precede la sottrazione, perciò zero radici dà davvero $-1$.
+
+\boxnote[fog]{\lab{LA VERIFICA UNIVERSALE}\quad \lcode{Level23.all\_primes} richiede la sola primalità di $p$. Il teorema \lcode{Level23.all\_positive} richiede soltanto $n>0$. Il nucleo di Lean verifica le dimostrazioni che stabiliscono questi enunciati per ogni valore ammesso.}
+
+\sub{Riprodurre i controlli}
+Nella cartella \lcode{level23} della \href{\releaseURL}{release v1.9.0} usare Lean 4.35.0 e Python 3.9 o successivo.
+\begin{center}
+\ttfamily\small lake exe cache get\qquad lake build\qquad python3 verify\_release.py
+\end{center}
+L'audit di base copre 222 dichiarazioni. I test finiti includono i 78\,498 primi e tutti gli indici positivi fino a un milione. La guida offre anche i calcoli di \lcode{esempi.py}.
+
+Eseguire poi \lcode{python3 verify\_erh.py}. Servono anche \lcode{curl}, \lcode{zstd} e diversi gigabyte liberi. Lo script scarica la prova esterna e ne verifica l'impronta. Nel passaggio da Lean 4.34.1 a 4.35.0 il nucleo ha accettato 21\,826 dichiarazioni, contando insieme ciascuna famiglia induttiva e i suoi elementi generati.
+
+L'audit finale riguarda il teorema esterno e cinque applicazioni. Come nell'audit di base, gli unici assiomi segnalati sono \lcode{propext}, \lcode{Classical.choice} e \lcode{Quot.sound}.
+\lean{\lcode{Audit.lean}\enspace\lcode{erh/Replay.lean}\enspace\lcode{erh/audit.txt}}{\S\S\,22--24}
+
+\chap{14}{Contesto e fonti}{In che senso è un esempio di reciprocità?}
+\lead{Le due strade iniziano con oggetti diversi. Una parte dalle simmetrie di un'equazione polinomiale, l'altra da una funzione della variabile complessa.}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[fill=fog,align=center,text=blue,minimum height=1.5cm,minimum width=5.1cm] (g) at (0,0) {\textsf{\textbf{Galois}}\\[-1pt] $x^3-x-1$};
+\node[fill=mint,align=center,text=green,minimum height=1.5cm,minimum width=3.55cm] (m) at (5.16,0) {\textsf{\textbf{Fattori comuni}}\\[-1pt] $P_p(T)$};
+\node[fill=fog,align=center,text=blue,minimum height=1.5cm,minimum width=5.1cm] (f) at (10.32,0) {\textsf{\textbf{Forma modulare}}\\[-1pt] $\eta(z)\eta(23z)$};
+\draw[green,thick,-{Stealth[length=2mm]}] (g.east)--(m.west);
+\draw[green,thick,-{Stealth[length=2mm]}] (f.west)--(m.east);
+\end{tikzpicture}
+\end{center}
+
+Il programma di Langlands cerca corrispondenze tra rappresentazioni di Galois e oggetti automorfi. In questa guida, al piano di dimensione due corrisponde una forma modulare classica di peso uno. L'accordo dei polinomi in ogni primo produce la stessa funzione $L$. La v1.9.0 non calcola il conduttore di Artin a partire dai gruppi di ramificazione. La reciprocità generale resta fuori dal suo ambito.
+
+\sub{Un confronto con il progetto anonimo GL\textsubscript{n}}
+Nel progetto \href{https://github.com/constantterm/gln}{\lcode{constantterm/gln}} il file \href{\gln/GaussianModel/QuaternionForms/ModularCurves/CuspForms/DedekindEta.lean\#L138-L191}{\lcode{DedekindEta.lean}} definisce esattamente lo stesso prodotto e ne dimostra una trasformazione di Fricke. Il file \href{\gln/GaussianModel/QuaternionForms/ModularCurves/CuspForms/EtaProduct.lean\#L12-L78}{\lcode{EtaProduct.lean}} costruisce poi $F(z)F(pz)$. Nei sorgenti esaminati non è emerso il confronto esplicito tra $a_p$ e le radici della cubica. Questa osservazione non stabilisce alcuna priorità.
+
+Il \href{\gln/Challenge.lean\#L22706-L22724}{loro enunciato generale sulle funzioni di Artin} include una previsione sugli zeri. Per trasportarlo qui occorrerebbe collegare le definizioni delle due librerie. Il \href{https://math.mit.edu/\string~drew/gln/}{rapporto di Andrew Sutherland} distingue il controllo formale dall'esame del significato matematico. La v1.9.0 usa per gli zeri il risultato separato di \lcode{openai/math}.
+
+\sub{Per approfondire}
+\textbf{La cubica.}\quad J.-P. Serre, \href{https://doi.org/10.1090/S0273-0979-03-00992-3}{\emph{On a theorem of Jordan}} (2003), \S\,5.3 e nota 5.3. Per la connessione con le serie theta, D. Zagier, \href{https://doi.org/10.1007/978-3-540-74119-0_1}{\emph{Elliptic modular forms and their applications}} (2008), \S\,4.3.
+
+\textbf{La retta critica.}\quad Per la prova di \toPage{12}{pagina 12} si veda \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean}{\lcode{openai/math}, famiglia 384}. Andrew Sutherland ospita al MIT il \href{https://math.mit.edu/\string~drew/erh/\#ExtendedRiemannHypothesis}{resoconto della verifica e i termini della dimostrazione}. Il progetto ricontrolla le dipendenze del teorema utilizzato.
+
+\textbf{La formalizzazione.}\quad \href{\paperURL}{\pre}, \href{\releaseURL}{release v1.9.0}. I rimandi a piè di pagina indicano i moduli Lean e le sezioni del preprint. La documentazione include i crediti degli adattamenti da \href{https://github.com/lefttosolve2/open-math-agents/tree/a74eded11052131fba9681aeb9f07fbc0541e908}{Left to Solve}, con licenza Apache 2.0.
+
+\boxnote{Claudio Mattioni ha proposto e diretto il progetto dopo la lettura di \href{https://johncarlosbaez.wordpress.com/2026/12/25/post-millennium-problem-1/}{John Baez}. OpenAI Codex ha sviluppato gli argomenti aggiuntivi, adattato le fonti e redatto questa guida. L'identità è classica. Il progetto attende una revisione matematica umana indipendente.}
+\end{document}
