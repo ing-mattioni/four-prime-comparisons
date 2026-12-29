@@ -1,10 +1,16 @@
 # Frobenius comparisons and prime tests
 
-**Research drafts · 28 December 2026 · [ing-mattioni](https://github.com/ing-mattioni)**
+**Research drafts · 29 December 2026 · [ing-mattioni](https://github.com/ing-mattioni)**
 
 How often can distinct automorphic forms have the same trace at a prime? How many coefficients determine a form, even when some entries are wrong? The eight papers here study these questions and related comparisons at levels 23 and 25.
 
 These are research drafts. Independent mathematical review is pending and priority is unconfirmed. Claudio Mattioni proposed the original cubic comparison and directed the project. OpenAI Codex developed the mathematical arguments, exposition, programs, checks and Lean companions.
+
+## Level 23 in Lean
+
+[Proofs, audit and remaining arithmetic step](level23/) · [Standalone Left to Solve Wiki contributions](left-to-solve/)
+
+The development verifies the theta–eta identity, the Hecke action and five coefficient rows in the image paper. For the cubic X³ − X − 1 it proves the exact prime coefficient comparison at nonsquare discriminant and at 23, and agreement modulo 3 at every prime. Full equality reduces to a precise splitting criterion, still unproved here.
 
 ## Isolated symmetric power lifts in a fourth-power fibre
 
@@ -93,7 +99,7 @@ The quick mode uses reduced bounds for the secondary computations. The full comm
 
 On systems with GNU Coreutils, run `sha256sum -c SHA256SUMS` from the repository root to verify the published files.
 
-The programs verify the computations appearing in the arguments. They cannot certify mathematical inputs such as Eichler–Shimura, the cohomology comparison and specialization, residual-image theorems, class field theory, or the proofs of the infinite lifting and density statements. The three original papers have no accompanying Lean formalization.
+The programs verify the computations appearing in the arguments. They cannot certify mathematical inputs such as Eichler–Shimura, the cohomology comparison and specialization, residual-image theorems, class field theory, or the proofs of the infinite lifting and density statements. The [level-23 development](level23/) verifies selected inputs to the first paper. The full arguments of these three papers remain outside Lean.
 
 ### Rebuild the three original papers
 
