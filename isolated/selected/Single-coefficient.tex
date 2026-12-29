@@ -1,0 +1,223 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\definecolor{navy}{HTML}{133652}
+\definecolor{teal}{HTML}{086668}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Testing a symmetric power with a single Euler coefficient},pdfauthor={Claudio Mattioni project with OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}Symmetric powers \quad / \quad Local comparison}
+\fancyhead[R]{\small\sffamily\color{teal}Research draft}
+\fancyfoot[L]{\small\sffamily\color{navy}Mattioni project \quad / \quad December 2026}
+\fancyfoot[R]{\sffamily\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Ad}{\mathrm{Ad}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Fr}{\mathrm{Frob}}
+\newcommand{\ld}{\underline d}
+\newcommand{\wt}{\widetilde}
+\newcommand{\PP}{\mathbb P}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\allowdisplaybreaks
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\color{teal}\bfseries AUTOMORPHIC FORMS\quad / \quad LOCAL COMPARISON \hfill 29 DECEMBER 2026\par}
+\vspace{5mm}
+\noindent{\sffamily\color{navy}\Huge\bfseries Testing a symmetric power with\\[3pt] a single Euler coefficient\par}
+\vspace{4mm}
+\noindent{\sffamily Claudio Mattioni project \enspace$\cdot$\enspace Mathematics and text by OpenAI Codex\par}
+\noindent{\color{teal}\rule{\linewidth}{0.7pt}}
+\paragraph{Abstract.}
+In the affine $E_8$ comparison of \cite{local}, two initial Euler coefficients always suffice. What can one do with just the quadratic coefficient, without knowing the trace? We give an exact classification for every degree. The successful even degrees end at $408$, with different cutoffs in the two relevant residue classes. The successful odd degrees form an infinite progression. We also show that degree $16$ defeats every individual coefficient. The results are local and concern a prescribed candidate.
+
+\section*{1. The test}
+Let $D=(a,a^{-1})$ and $D'=(b,b^{-1})$ have real traces $x,z$ respectively, with $a,b\in\C^\times$. Assume $x=z$ or both $xz=-1$ and $x^2+z^2=3$. Write $S_m(D)$ for the multiset of $a^{m-2i}$ for $0\le i\le m$. A tensor product lists all pairwise products. Number the following blocks from $0$ to $8$ in order.
+\[
+ 1,\ D,\ S_2(D),\ S_3(D),\ S_4(D),\
+ D\otimes S_2(D'),\ D\otimes D',\ D',\ S_2(D').
+\]
+Here $1$ is a singleton. Let $M$ be the adjacency matrix for the path from 0 to 7, with one extra edge joining 5 to 8. Starting with the coordinate vectors $v_0=\mathbf e_0$ and $v_1=\mathbf e_1$, put $v_{m+2}=Mv_{m+1}-v_m$. Form $C_m$ by taking $(v_m)_i$ copies of block $i$. These multiplicities are nonnegative and $|C_m|=m+1$ by \cite{local}.
+
+For a multiset $L$, write $P_L(X)=\prod_{\alpha\in L}(1-\alpha X)$. Call an index $j$ \emph{sufficient} in degree $m$ if, for all the pairs above, equality of $[X^j]P_{S_m(D)}$ and $[X^j]P_{C_m}$ implies $P_{S_m(D)}=P_{C_m}$.
+
+\begin{thm}\label{main}
+For $m\ge5$, index $2$ is sufficient exactly in the following three disjoint sets.
+\[
+\begin{array}{ll}
+ m=6q+1 & q\ge 1,\\
+ m=6q & q\text{ odd},\quad 1\le q\le 63,\\
+ m=6q & q\text{ even},\quad 2\le q\le68.
+\end{array}
+\]
+Every failure has a witness with $a=b$ on the unit circle.
+\end{thm}
+
+In degree $12$ the linear coefficient fails \cite{local}, but the quadratic one works. At $390$ the quadratic test fails, at $396$ it succeeds, at $402$ it fails and at $408$ it succeeds for the last time in even degree.
+\newpage
+\section*{2. Reduction and the successful odd degrees}
+We use two results from \cite{local}. Off the diagonal the polynomials always agree. On the diagonal, for $m\ge5$, putting $t=x^2$ gives full equality exactly for
+\[
+ t\in\{0,1,4\},\qquad\text{or}\qquad t=2,\quad m\in\{8,9,10,16\}.
+\]
+Thus every spurious root in $(0,4)$ gives a tempered example by taking $a=b=e^{i\theta}$ with $2\cos\theta=\sqrt t$. On the diagonal all the lists consist of powers of the same $a$. The trace of the candidate has the form $T(t)$ in even degree and $xW(t)$ in odd degree, with $\deg T\le2$, $\deg W\le1$, by the weights in the blocks. The values at $0,1,4$ determine $T$, and those at $1,4$ determine $W$.
+
+Write $D_m(t)$ for the quadratic coefficient of the true symmetric power minus that of the candidate. Put $g(t)=(t-2)^2$. Squaring all entries changes the basic trace to $t-2$. Newton's identity therefore gives the quadratic coefficients associated to $T$ and $xW$ as
+\[
+ E(T)=\frac{T(t)^2-T(g(t))}{2},\qquad
+ O(W)=\frac{tW(t)^2-(t-2)W(g(t))}{2}.
+\]
+These formulas apply to the true trace as well. In particular for $a=e^{i\theta}$, summing the geometric series gives the true quadratic coefficient
+\[
+ A_m(t)=\frac{\sin((m+1)\theta)\sin(m\theta)}{\sin\theta\sin(2\theta)}.
+\]
+At singular angles we use polynomial continuation.
+
+\paragraph{The progression $m=6q+1$.}
+Interpolation gives $W(t)=1+q(t-1)$. Write $F$ for the quadratic coefficient of $S_{2q}$ evaluated at the pair $(a^3,a^{-3})$. Then
+\[
+ D_m(t)=(t-1)^2\left((t-3)F-\frac{q}{2}\bigl(6+(q-1)t\bigr)\right).
+\]
+Indeed, subtracting 1 from $A_m$ replaces its numerator by $\sin((6q+3)\theta)\sin(6q\theta)$. The ratio of the two denominators is $\sin(3\theta)\sin(6\theta)/(\sin\theta\sin(2\theta))=(t-1)^2(t-3)$. This polynomial identity extends to all real $t$.
+
+For $0\le t\le4$ the list for $F$ is 1 and $q$ reciprocal pairs of traces $s_i\in[-2,2]$. Thus $F=q+\sum_i s_i+\sum_{i<j}s_i s_j$. Extremes occur at vertices of the box by separate affinity. There $2F=(1+\sum_i s_i)^2-(2q+1)$, giving $-q\le F\le q(2q+1)$.
+
+For $0<t<3$, $(t-3)F\le(3-t)q<3q$. For $3\le t<4$, using the upper bound for $F$ leaves a gap $3q(q+1)(4-t)/2>0$. For $t>4$ all entries defining $F$ are positive and their pairwise products have geometric mean one. Hence $F\ge q(2q+1)$ and the inequality reverses strictly. Only the allowed roots remain.
+\newpage
+\section*{3. Four families of counterexamples}
+The sign computations below use $U_k(\cos u)=\sin((k+1)u)/\sin u$, the Chebyshev polynomial of the second kind. For clarity we give the derivative data used in each computation.
+
+\paragraph{Odd degrees $m=6q+3,6q+5$.}
+Write $m=2k+1$. The true trace is $xV(t)$ with $V(t)=U_k((t-2)/2)$ by the sine quotient. For $r=m-6q$, its values and derivatives are
+\[
+\begin{array}{c|ccc}
+r& V(1)& V'(1)& V(4)\\\hline
+3 &-1&q+1&3q+2\\
+5 & 0&-2q-2&3q+3
+\end{array}
+\qquad
+3V''(1)=-3V'(1)-k(k+2)V(1).
+\]
+The table follows by differentiation at $u=2\pi/3$. The last equation follows by differentiating the sine quotient twice, or using the Chebyshev differential equation. Substitute $W=V(1)+(t-1)(V(4)-V(1))/3$ in $D_m=O(V)-O(W)$. Using $g'(1)=-2$, $g''(1)=2$ and $\theta=\pi/6$ at $t=3$ gives
+\[
+\begin{array}{c|ccc}
+r&D'_m(1)&D''_m(1)&D_m(3)\\\hline
+3&0&3q(q+1)&-6q(q+1)\\
+5&3(q+1)&(q+1)(3q-2)&-6(q+1)^2 .
+\end{array}
+\]
+Thus $D_m$ is positive just to the right of one and negative at three. The intervening root is spurious except possibly for $m=9$, where $t=2$ is allowed. In that case direct expansion gives
+\[
+ D_9=t(t-1)^2(t-2)(t-4)(t^3-7t^2+15t-8).
+\]
+The last factor takes the endpoint values $-8$ and $1$, so there is also a root in $(0,1)$.
+
+\paragraph{Even degrees $m=6q+2,6q+4$.}
+Here $q\ge1$. Write $m=2k$, $k=3q+r$ with $r=1,2$. The true trace $P_k(t)$ equals $\sum_{i=0}^k(-1)^{k-i}\binom{k+i}{2i}t^i$ by the symmetric power recurrence. Set $B=P_k(1)$. Differentiating $U_{2k}(\sqrt t/2)$ gives
+\[
+ (B,P_k'(1))=\begin{cases}(0,2q+1)&r=1,\\(-1,-q-1)&r=2,\end{cases}
+ \quad P_k''(1)=-k(k+1)B/3 .
+\]
+Also $E(P_k)'(0)=k(k+1)(4k-1)/6$ by the binomial formula at zero and $P_k'(4)=(2k+1)k(k+1)/6$ from the sine quotient. Use the quadratic $T$ taking the values $(-1)^k,B,2k+1$ at $0,1,4$. For either $L=P_k,T$,
+\[
+ E(L)'(1)=(B+1)L'(1),\qquad
+ E(L)''(1)=L'(1)^2+(B-2)L''(1)-L'(1).
+\]
+\newpage
+\section*{4. Even degrees and the cutoff}
+Substitution in $D_m=E(P_k)-E(T)$ gives the following signs and values. The last column is needed only for $r=2$.
+\[
+\begin{array}{cc|ccc}
+ r&q&2D_m'(0)&2D_m'(1)&4D_m''(1)\\\hline
+ 1&\text{even}&q(36q^2+45q+2)&3q&\\
+ 1&\text{odd}&(q+1)(36q^2+9q-5)&3(q+1)&\\
+ 2&\text{even}&q(36q^2+81q+46)&0&-3q(11q+10)\\
+ 2&\text{odd}&(q+1)(36q^2+45q-1)&0&-3(q+1)(11q+1)
+\end{array}
+\]
+Consequently $D_m$ is positive just to the right of zero and negative just to the left of one. A root in $(0,1)$ gives the desired counterexample in all four rows.
+
+\paragraph{Multiples of six.}
+Now $m=6q$, $k=3q$, $\delta=q\bmod 2$. Interpolation gives
+\[
+ T(t)=1+\frac q2 t(t-1)-\frac{\delta}{2}(t-1)(t-4).
+\]
+Here $P_k(1)=1$ and $P_k'(1)=-q$, so $D_m'(1)=-3(q+\delta)$. The difference is positive just to the left of one. At $t=3/4$, product-to-sum gives
+\[
+ A_m(3/4)\le\frac{1+\cos\theta}{2\sin\theta\sin(2\theta)}
+ =\frac{1}{\sqrt3-3/4}<\frac{21}{20},
+\quad
+ E(T)(3/4)=\begin{cases}
+ 3q(3q-214)/2048 & \delta=0,\\
+ 3(q-65)(3q+7)/2048 & \delta=1 .
+ \end{cases}
+\]
+The latter expressions exceed $21/20$ for even $q\ge76$ and odd $q\ge69$, respectively. This supplies a spurious root in $(3/4,1)$. For the five further failures, exact integer substitution gives $D_{6q}(b/256)<0$ at the following points.
+\[
+\begin{array}{c|rrrrr}
+q&65&67&70&72&74\\\hline
+b&176&172&188&178&174
+\end{array}
+\]
+\paragraph{The finite positivity check.}
+For each of the 66 remaining $q$ we prove positivity of $H=D_{6q}/(t(t-1)(t-4))$ on $[0,\infty)$. The recurrence $P_0=1$, $P_1=t-1$, $P_{i+1}=(t-2)P_i-P_{i-1}$ gives the input for Newton's formula. All coefficients of $H(4+4y)$ are positive. On $[u,v]$ use the coefficients of $(1+y)^n H((u+vy)/(1+y))$ for $n=\deg H$. Strict positivity of all coefficients includes both endpoints. Start at $[0,4]$ and bisect until all tests pass.
+
+The integer verification in \texttt{multiple6.py} checks exact division and all 890 terminal intervals, to depth at most seven. A second implementation, \texttt{crosscheck.py}, forms pair products directly from the graph and uses de Casteljau subdivision. Both reproduce the same count. This finishes the proof of Theorem~\ref{main}.\hfill$\square$
+\newpage
+\section*{5. Choosing any one index}
+\begin{prop}
+In degree $16$, no individual Euler coefficient is sufficient. There is a tempered diagonal counterexample for each index.
+\end{prop}
+\begin{proof}
+Both lists are invariant under inversion and have product one. Thus indices $j$ and $17-j$ have equivalent tests, and the two outside coefficients always match. For $1\le j\le8$ let $d_j(t)$ be the difference of the elementary symmetric functions. To reproduce it, start with the true exponents $-16,-14,\ldots,16$. The graph in Section 1 gives the candidate exponents. For each pair $k,-k$ use the factor
+\[
+ 1+R_k(x)Y+Y^2,\qquad
+ R_0=2,\quad R_1=x,\quad R_{k+2}=xR_{k+1}-R_k.
+\]
+Use $1+Y$ for each zero. Subtract the two products and take the coefficient of $Y^j$. The even exponents ensure this is a polynomial in $t$. The following intervals have opposite signs at their two endpoints by integer arithmetic after clearing denominators.
+\[
+\begin{array}{c|c@{\qquad}c|c}
+ j& (l,r) & j & (l,r)\\\hline
+ 1&(1/4,1/2)&5&(5/2,3)\\
+ 2&(1/2,3/4)&6&(1/4,1/2)\\
+ 3&(1/4,1/2)&7&(33/32,17/16)\\
+ 4&(1/4,1/2)&8&(15/8,31/16)
+\end{array}
+\]
+The script \texttt{verify.py} checks $d_j(l)d_j(r)<0$ in each row. None of the intervals contains $0,1,2$ or $4$. Each root obtained this way is therefore spurious.
+\end{proof}
+
+For comparison, exact real-root isolation yields the following sufficient indices up to reflection $j\leftrightarrow m+1-j$. For each difference, remove a possible factor $x$ by parity, pass to $t$, and divide out every allowed root with its full multiplicity. A nonzero remainder with no positive root certifies sufficiency.
+\[
+\begin{array}{c|cccccccccc}
+m&11&12&13&14&15&16&17&18&19&20\\\hline
+j&6&2&2,6&3&6&\varnothing&1,6,7&2,5&2,6,8&9
+\end{array}
+\]
+
+\paragraph{Open question.}
+Are there infinitely many degrees $m\ge5$ for which no single coefficient is sufficient? More generally, find a uniform description of all sufficient pairs $(m,j)$. Root isolation decides each fixed pair but gives no immediate answer to the infinitude question.
+
+\paragraph{Scope and credit.}
+Claudio Mattioni proposed the original cubic comparison and directed the project. OpenAI Codex developed the arguments, exposition, code and checks. This draft uses the earlier local classification. The new results have not been formalized in Lean or independently peer reviewed. Priority is unconfirmed.
+\begingroup\small
+\begin{thebibliography}{1}
+\bibitem{local} C.~Mattioni project, \href{https://github.com/ing-mattioni/four-prime-comparisons/tree/v1.4.0/isolated}{\emph{Isolated symmetric power lifts in a fourth-power fibre}}, v1.4.0, 28 December 2026, Sections 5--6, accompanying local note and Lean files \texttt{Fusion}, \texttt{Candidate}, \texttt{Optimal}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

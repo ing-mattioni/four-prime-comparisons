@@ -17,7 +17,7 @@ Theorem 6.3 determines the shortest initial segment of the nonconstant coefficie
 | m ≥ 11 and m ≡ 5 modulo 12 | 1 | 17, 29, 41, 53 |
 | Every other m ≥ 11 | 2 | 11, 12, 16, 18 |
 
-The [Lean proof](lean/Isolated/Optimal.lean) gives tempered diagonal examples in every degree requiring two coefficients. The theorem concerns the prescribed candidate and initial coefficients. It leaves open tests using a selected higher coefficient. The examples establish local sharpness only.
+The [Lean proof](lean/Isolated/Optimal.lean) gives tempered diagonal examples in every degree requiring two coefficients. The theorem concerns the prescribed candidate and initial coefficients. The [December 29 follow-up](selected/) classifies the quadratic coefficient alone and studies other individual indices. The examples establish local sharpness only.
 
 ## From local data to global lifts
 

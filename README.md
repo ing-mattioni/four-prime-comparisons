@@ -2,7 +2,7 @@
 
 **Research drafts · 29 December 2026 · [ing-mattioni](https://github.com/ing-mattioni)**
 
-How often can distinct automorphic forms have the same trace at a prime? How many coefficients determine a form, even when some entries are wrong? The eight papers here study these questions and related comparisons at levels 23 and 25.
+How often can distinct automorphic forms have the same trace at a prime? How many coefficients determine a form, even when some entries are wrong? The papers here study these questions and related comparisons at levels 23 and 25.
 
 These are research drafts. Independent mathematical review is pending and priority is unconfirmed. Claudio Mattioni proposed the original cubic comparison and directed the project. OpenAI Codex developed the mathematical arguments, exposition, programs, checks and Lean companions.
 
@@ -11,6 +11,12 @@ These are research drafts. Independent mathematical review is pending and priori
 [Proofs, audit and remaining arithmetic step](level23/) · [Standalone Left to Solve Wiki contributions](left-to-solve/)
 
 The development verifies the theta–eta identity, the Hecke action and five coefficient rows in the image paper. For the cubic X³ − X − 1 it proves the exact prime coefficient comparison at nonsquare discriminant and at 23, and agreement modulo 3 at every prime. Full equality reduces to a precise splitting criterion, still unproved here.
+
+## Testing a symmetric power with a single Euler coefficient
+
+[New research draft](isolated/selected/Single-coefficient.pdf) · [Proof and exact checks](isolated/selected/) · [Open question](isolated/selected/question.md)
+
+We classify the degrees where the quadratic Euler coefficient alone forces equality. Degree 12 works. In degree 16 every individual coefficient can give a false match. Among even degrees, the quadratic test succeeds for the last time at 408. These results concern the prescribed local candidate.
 
 ## Isolated symmetric power lifts in a fourth-power fibre
 
