@@ -1,0 +1,92 @@
+Reciprocità di Artin–Tate, caratteri e sottoquozienti · v1.26.0–v1.30.0
+Ricerca privata. Base v1.25.0 (7beece57b4885008f75e9d8af6b5cd881498e55d).
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+I manifesti della base v1.25.0 sono stati ricontrollati. Sono state riutilizzate le dipendenze compilate della base.
+
+python3 -B bridge130/verify.py --jobs 3
+Compiled Level23.Rank127Analytic
+Compiled Level23.Check126Cubic
+Compiled Level23.Rank127Conductor
+Compiled Level23.Rec130Bounds
+Compiled Level23.Rec130Gram
+Compiled Level23.Check126Convention
+Compiled Level23.Rank127Local
+Compiled Level23.Rec130Moments
+Compiled Level23.Rec130Shift
+Compiled Level23.Simple129Category
+Compiled Level23.Simple129Lattice
+Compiled Level23.Rank127Input
+Compiled Level23.Simple129Rep
+Compiled Level23.Rec130Fibre
+Compiled Level23.Simple129Spaces
+Compiled Level23.Rank127Tower
+Compiled Level23.Simple129Tensor
+Compiled Level23.Rec130Selection
+Compiled Level23.Simple129Absolute
+Compiled Level23.Rec130Burnside
+Compiled Level23.Span128Density
+Compiled Level23.Rank127Reduction
+Compiled Level23.Simple129Descent
+Compiled Level23.Rec130Rigidity
+Compiled Level23.Span128Laurent
+Compiled Level23.Simple129Schur
+Compiled Level23.Span128Coefficient
+Compiled Level23.Rank127Theorem
+Compiled Level23.Simple129Adic
+Compiled Level23.Span128Cyclo
+Compiled Level23.Span128Subquotients
+Compiled Level23.Rank127Cubic
+Compiled Level23.Simple129Regular
+Compiled Level23.Span128Weights
+Compiled Level23.Span128Simple
+Compiled Level23.Span128Graded
+Compiled Level23.Span128Realization
+Compiled Level23.Rec130Realization
+Compiled Level23.Rec130Signed
+Compiled Level23.Span128Effective
+Compiled Level23.Rec130Blocks
+Compiled Level23.Span128Theorem
+Compiled Level23.Rec130Cubic
+Compiled Level23.Rec130Characters
+Compiled Level23.Rec130Quotient
+Compiled Level23.Rec130Conclusion
+Compiled Level23Reciprocity130
+Verified 386 named declarations in 46 modules.
+Distinct names in the report: 386
+Kernel replay passed for 577 distinct constants from 46 modules.
+Exact moment and determinant checks: 1920 (sizes 0..5 with zero padding, j = -2..2).
+8 negative controls: the first d-1 traces do not suffice in general.
+36 products in the cubic character mod 7. Frobenius at 2 has exponent 1, inverse 2.
+147 checks on the squared conductor terms at level 23.
+
+python3 -B bridge130/verify_external.py --uniform /tmp/compiled120 --family /tmp/compiled119 --cft /tmp/family119cft --ha /tmp/ha112 --geometric /tmp/compiled121
++ lean -DwarningAsError=true -o RankFamily.olean RankFamily.lean
++ lean -DwarningAsError=true -o SignedFamily.olean SignedFamily.lean
++ lean -DwarningAsError=true AuditExternal.lean
+RankFamily Level23.Artin.CubicFamily.cubic_zero127 [propext, Classical.choice, Quot.sound]
+RankFamily Level23.Artin.CubicFamily.cubic_tower127 [propext, Classical.choice, Quot.sound]
+SignedFamily Level23.Artin.CubicFamily.subquotient130 [propext, Classical.choice, Quot.sound]
+SignedFamily Level23.Artin.CubicFamily.signed130 [propext, Classical.choice, Quot.sound]
+Verified 4 named declarations in 2 modules.
+'Level23.Artin.CubicFamily.cubic_zero127' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.cubic_tower127' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.signed130' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.subquotient130' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v RankFamily SignedFamily
+replaying SignedFamily
+replaying RankFamily
+Final Artin-Tate family verification complete.
+
+390 nomi distinti in 48 moduli matematici. I 577 elementi del replay del kernel riguardano il gruppo di 46 moduli principali e comprendono costanti ausiliarie.
+Le ipotesi dei teoremi condizionali restano esplicite negli enunciati. Non è certificata la prima parte generale del problema di Baez.
+
+Controllo esterno separato · OpenAI Math 389
+Revision a2bbc6fd79ca59f967fa6599169d1e688ca75185
+Lean leanprover/lean4:v4.34.1
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+11-combined 53886 6275034 238850007 a5e4c26e0eaf614e435cab658cae79ecb77768fcbc36551b8a9e86fc4f98503c missing project imports 0 flags {'admit': 83}
+Scanned file count 350086
+11 signatures and configurations OK. Static scan only. No kernel verdict.
+Prova di importazione nel progetto locale, separata dai controlli superati sopra
+Audit389.lean:1:0: error: unknown module prefix 'OAI'
+La verifica nativa di 389 resta aperta. Nessuna dichiarazione OAI è usata come assioma o importata nelle dimostrazioni locali.

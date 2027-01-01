@@ -1,0 +1,52 @@
+OpenAI Math a2bbc6fd79ca59f967fa6599169d1e688ca75185, lean/ directory
+Line numbers of the 83 occurrences of the word "admit" in the 47 modules flagged in sources.txt.
+Repeated numbers indicate multiple occurrences on one line. In context they appear to be
+identifiers (including projections, binders and section names). This is a source review only.
+
+OAI.NumberTheory.Langlands.AR.Series 86 106 110
+OAI.NumberTheory.Langlands.AR.Series.SeriesDegree 66
+OAI.NumberTheory.Langlands.AR.UltraClosure 35 37 57
+OAI.NumberTheory.Langlands.ArithmeticIntersections.Measurements.Entropy.Desk.StageBase 46
+OAI.NumberTheory.Langlands.ArithmeticIntersections.Measurements.Entropy.Desk.Start 69
+OAI.NumberTheory.Langlands.ArithmeticIntersections.Measurements.Entropy.Literal.Treasury 37
+OAI.NumberTheory.Langlands.ArithmeticShtukas.Alps.CrosswindLift 91
+OAI.NumberTheory.Langlands.ArithmeticShtukas.Gov.Matinee 57
+OAI.NumberTheory.Langlands.ArithmeticShtukas.Gov.Radiant.Pride 57
+OAI.NumberTheory.Langlands.ArithmeticShtukas.Podium.Vernier 55
+OAI.NumberTheory.Langlands.ArithmeticShtukas.Service.Admission 46
+OAI.NumberTheory.Langlands.ArithmeticShtukas.Till.Playbill 196
+OAI.NumberTheory.Langlands.ArithmeticShtukas.Vice.PayLaw.PayClosure 22
+OAI.NumberTheory.Langlands.BlochKato.TP.CMP.Cello.Terrain 118 154 162
+OAI.NumberTheory.Langlands.BlochKato.TP.SlotProof 51 52
+OAI.NumberTheory.Langlands.FundamentalCurve.Toric.EchoPack 62
+OAI.NumberTheory.Langlands.FundamentalCurve.Toric.Shift.Funds 64
+OAI.NumberTheory.Langlands.LMS.ScreenProof.Camera.Film 127 128 132
+OAI.NumberTheory.Langlands.LatticeModifications.Author.Album.Reel 46
+OAI.NumberTheory.Langlands.LatticeModifications.Author.Album.Snap.Photo.Shoot 42
+OAI.NumberTheory.Langlands.LatticeModifications.Author.ClerkProof 84
+OAI.NumberTheory.Langlands.LatticeModifications.Author.PrintProof 77
+OAI.NumberTheory.Langlands.LatticeModifications.Crest.Arrival 50 104 104 117 135
+OAI.NumberTheory.Langlands.LatticeModifications.Cuisine.Flight.Valid.Arm 85 103
+OAI.NumberTheory.Langlands.LatticeModifications.Cuisine.Hiring 73 74
+OAI.NumberTheory.Langlands.LatticeModifications.Cuisine.Quest.Belt 96 111
+OAI.NumberTheory.Langlands.LatticeModifications.Cuisine.Quest.Sheath 75 82 87
+OAI.NumberTheory.Langlands.LatticeModifications.Cuisine.Wage.Issue 49 53
+OAI.NumberTheory.Langlands.LatticeModifications.Emission.BareBase 33
+OAI.NumberTheory.Langlands.LatticeModifications.Emission.Hem 85 88
+OAI.NumberTheory.Langlands.LatticeModifications.Emission.Landing 33
+OAI.NumberTheory.Langlands.LatticeModifications.Emission.Lot 86 124
+OAI.NumberTheory.Langlands.LatticeModifications.Emission.Proud 36 70 100
+OAI.NumberTheory.Langlands.LatticeModifications.Emission.Years.Age.RotateId 24
+OAI.NumberTheory.Langlands.LatticeModifications.Evenfall 44
+OAI.NumberTheory.Langlands.LatticeModifications.Pin.Recital 42 77 78 130
+OAI.NumberTheory.Langlands.LatticeModifications.Point.Antenna.Ballet 134 145 148 151
+OAI.NumberTheory.Langlands.LatticeModifications.TackPackMotor 73
+OAI.NumberTheory.Langlands.LatticeModifications.Theme.Show.Welcome 29
+OAI.NumberTheory.Langlands.LatticeModifications.Tiny.Encore 111 124 128
+OAI.NumberTheory.Langlands.LatticeModifications.Tiny.Queue 42
+OAI.NumberTheory.Langlands.LatticeModifications.Tiny.Theorem 31
+OAI.NumberTheory.Langlands.LatticeModifications.Trundle 72
+OAI.NumberTheory.Langlands.Space 100
+OAI.NumberTheory.Langlands.WeightMonodromy.Restr.Packet.Capacity 198 199
+OAI.NumberTheory.Langlands.WeightMonodromy.Restr.Packet.Sweep 79 86 107 107
+OAI.NumberTheory.Langlands.WeightMonodromy.Restr.Packet.Sweep.SweepDigits 51 131

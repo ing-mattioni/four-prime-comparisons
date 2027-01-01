@@ -1,0 +1,1 @@
+Kernel replay passed for 1436 distinct constants from 102 modules (7 repeated entries with identical types and values).

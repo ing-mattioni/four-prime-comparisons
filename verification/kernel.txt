@@ -1,0 +1,5 @@
+Excluded from kernel replay: OMA.Mo131814.etaWork._unsafe_rec
+Excluded 1 unsafe or partial declarations.
+Merged 14 structurally identical theorem declarations.
+Checking 12214 constants from 690 modules.
+Kernel replay passed for 12214 distinct constants from 690 modules.

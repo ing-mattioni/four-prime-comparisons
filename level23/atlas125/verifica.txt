@@ -1,0 +1,207 @@
+VERIFICA PRIVATA · v1.23.0, v1.24.0 e v1.25.0
+Reciprocità di Artin–Tate e spazi proiettivi
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+Base v1.22.0  778ed3d865d74a0b499006e3319354ef0f5b093a
+     v1.23.0  8fdd914599245abdf868b2c7a09d0fb90f21f59f
+     v1.24.0  147cf1359657b3201209a61fb4643b18839588d4
+Per v1.25.0 vedere il commit in LEGGIMI.md nell'archivio e il manifesto atlas125/SHA256SUMS.
+
+v1.23.0     6 moduli     78 dichiarazioni    +  2 in 1 modulo conclusivo     80 in totale
+v1.24.0    20 moduli    166 dichiarazioni    +  1 in 1 modulo conclusivo    167 in totale
+v1.25.0    31 moduli    207 dichiarazioni    + 10 in 3 moduli conclusivi    217 in totale
+
+Le 464 dichiarazioni con nome comprendono definizioni, lemmi, teoremi e
+dichiarazioni generate da Lean. I due elenchi hanno 451 e 13 nomi distinti
+e sono disgiunti. Gli unici assiomi rilevati sono propext, Classical.choice
+e Quot.sound. Gli script controllano anche la presenza di sorry, admit, axiom,
+native_decide e unsafe nei sorgenti matematici. Gli avvisi bloccano la compilazione.
+
+Il kernel ha riesaminato insieme le 732 costanti dei 57 moduli, comprese
+quelle private e ausiliarie. Questo conteggio si sovrappone al primo audit.
+Per i cinque moduli conclusivi, ricompilati separatamente, è stato eseguito
+leanchecker. La verifica registrata usa la base già costruita fino alla
+v1.22.0 e le prove di teoria dei campi di classe già verificate con HeckeArtin.
+Sono stati ricontrollati 767 hash della base e 12 moduli con leanchecker.
+Le istruzioni di ricostruzione dalla base sorgente sono in atlas125/README.md.
+
+I test aritmetici esatti sono controlli campionari aggiuntivi. La formula
+delle tracce in Lean riguarda ogni m positivo dispari, r >= 0, n >= 1 e
+ogni primo p diverso da quello ausiliario, compresi i primi ramificati.
+Si usa il modello esplicito di Artin–Tate. L'identificazione coomologica
+generale, il caso cristallino p = ℓ e l'automorfia in rango arbitrario
+restano aperti. Queste prove sono indipendenti dall'importazione nativa
+di gln. Revisione matematica umana indipendente in attesa.
+
+1. Ricontrollo della base e delle dipendenze
+. 108 OK
+research 55 OK
+private23 71 OK
+unitary23 113 OK
+principal23 61 OK
+hzero23 47 OK
+family119 109 OK
+uniform120 70 OK
+geometric121 53 OK
+splitting122 80 OK
+Verified 627 named declarations in 63 modules.
+Distinct names in the report: 627
+Kernel replay passed for 922 distinct constants from 63 modules.
+23 splitting fields, 2242 sextic factors (p <= 509 and all polynomial discriminant divisors)
+5888 Dirichlet coefficient comparisons, 1 <= n <= 256
+All exact checks passed.
+replaying FamilyTransfer
+replaying FamilyReciprocity
+replaying AutomorphicFamily
+replaying GeometricFamily
+replaying SplittingFamily
+replaying IdelicResults
+replaying HeckeStrip
+replaying ClassTransfer
+replaying FrobeniusCFT
+replaying IdealCFT
+replaying LocalCFT
+replaying GlobalCFT
+OK
+
+2. Ricompilazione tramite atlas125.verify.rebuild, audit e riesame nel kernel
+Compiled Level23.CellArtCyclotomic
+Compiled Level23.UniqArtScalar
+Compiled Level23.CellArtDet
+Compiled Level23.CellArtFinite
+Compiled Level23.CellShift
+Compiled Level23.UniqArtRegular
+Compiled Level23.CellTwistSimple
+Compiled Level23.UniqArtClass
+Compiled Level23.CellArtCompact
+Compiled Level23.CellDirectPolynomial
+Compiled Level23.UniqArtMatch
+Compiled Level23.CellArtAbsolute
+Compiled Level23.CellDirectProduct
+Compiled Level23.UniqArtTrace
+Compiled Level23.UniqArtPermutation
+Compiled Level23.CellProjCount
+Compiled Level23.CellArtGeneral
+Compiled Level23.CellProjSeries
+Compiled Level23.CellComparison
+Compiled Level23.CellProjZeta
+Compiled Level23.CellProjProduct
+Compiled Level23.CellArtLifts
+Compiled Level23.CellScalar
+Compiled Level23.CellDirectTraceResolvent
+Compiled Level23.CellArtTwist
+Compiled Level23.CellProjRecover
+Compiled Level23.CellDirectTraceDerivative
+Compiled Level23.CellArtExponent
+Compiled Level23.CellAdic
+Compiled Level23.CellDirectTrace
+Compiled Level23.CellGraded
+Compiled Level23.CellArtPackage
+Compiled Level23.CellResidue
+Compiled Level23.CellGradedSimple
+Compiled Level23.CellArtArch
+Compiled Level23.CellPoints
+Compiled Level23.CellGradedSplit
+Compiled Level23.CellGeneral
+Compiled Level23.CellArtTheorem
+Compiled Level23.CellLocal
+Compiled Level23.CellRecovery
+Compiled Level23.CellArtContinuous
+Compiled Level23.CellConductor
+Compiled Level23.CellDirectGraded
+Compiled Level23.CellProduct
+Compiled Level23.CellUniform
+Compiled Level23.CellPolesBase
+Compiled Level23.CellGlobal
+Compiled Level23.CellTransport
+Compiled Level23.CellPoles
+Compiled Level23.CellPolesResidue
+Compiled Level23.CellRegularProd
+Compiled Level23.CellUnified
+Compiled Level23.CellPolesInterior
+Compiled Level23.CellRegular
+Compiled Level23.CellPurity
+Compiled Level23.CellFibre
+Compiled Level23ArtinTate
+Calculating audit and kernel replay
+Verified 451 named declarations in 57 modules.
+Kernel replay passed for 732 distinct constants from 57 modules.
+
+3. Secondo controllo tramite python3 -B atlas125/verify.py --audit-only
+Verified 451 named declarations in 57 modules.
+Distinct names in the report: 451
+Kernel replay passed for 732 distinct constants from 57 modules.
+Direct enumeration of points of projective spaces: 16 cases passed
+m=    1 D=     -23 index=  1 primes=14 passed
+m=    3 D=    -239 index=  1 primes=15 passed
+m=    5 D=    -671 index=  1 primes=15 passed
+m=    7 D=   -1319 index=  1 primes=15 passed
+m=    9 D=   -2183 index=  1 primes=15 passed
+m=   11 D=   -3263 index=  1 primes=15 passed
+m=   13 D=   -4559 index=  1 primes=16 passed
+m=   15 D=   -6071 index=  1 primes=15 passed
+m=   17 D=   -7799 index=  1 primes=15 passed
+m=   19 D=   -9743 index=  1 primes=15 passed
+m=   21 D=  -11903 index=  1 primes=15 passed
+m=   23 D=  -14279 index=  1 primes=16 passed
+m=   25 D=  -16871 index=  1 primes=15 passed
+m=   27 D=  -19679 index=  1 primes=15 passed
+m=   29 D=  -22703 index=  1 primes=16 passed
+m=   31 D=  -25943 index=  1 primes=15 passed
+m=  115 D=   -2951 index= 11 primes=15 passed
+m=  127 D=   -3599 index= 11 primes=16 passed
+m=  193 D=   -5951 index= 13 primes=15 passed
+m=  461 D=  -10847 index= 23 primes=15 passed
+Simultaneous ramification and index divisor: m=483, p=13
+m=  483 D=  -37271 index= 13 primes=16 passed
+m= 7629 D=  -76847 index=143 primes=15 passed
+m=13921 D= -357383 index=121 primes=15 passed
+349 pairs (m,p), p <= 43 or dividing the polynomial discriminant
+Ramified=39, index=8, both=1
+Fields E,F,L, projective dimensions (0, 1, 2, 4), extension degrees 1..32
+4188 recoveries, Euler products and Tate compositions each
+134016 projective point counts and formal zeta coefficient checks each
+1396 projective Brauer identities
+All exact checks passed.
+
+4. Chiusura dei teoremi della famiglia tramite atlas125/verify_external.py
++ lean -DwarningAsError=true -o UniversalFamily.olean UniversalFamily.lean
++ lean -DwarningAsError=true -o TateFamily.olean TateFamily.lean
++ lean -DwarningAsError=true -o ProjectiveFamily.olean ProjectiveFamily.lean
++ lean -DwarningAsError=true -o FibreFamily.olean FibreFamily.lean
++ lean -DwarningAsError=true -o TraceFamily.olean TraceFamily.lean
++ lean -DwarningAsError=true AuditExternal.lean
+UniversalFamily Level23.Artin.CubicFamily.finite_set123 [propext, Classical.choice, Quot.sound]
+UniversalFamily Level23.Artin.CubicFamily.universal123 [propext, Classical.choice, Quot.sound]
+TateFamily Level23.Artin.CubicFamily.tate124 [propext, Classical.choice, Quot.sound]
+ProjectiveFamily Level23.Artin.CubicFamily.poles125 [propext, Classical.choice, Quot.sound]
+ProjectiveFamily Level23.Artin.CubicFamily.product125 [propext, Classical.choice, Quot.sound]
+ProjectiveFamily Level23.Artin.CubicFamily.graded125 [propext, Classical.choice, Quot.sound]
+ProjectiveFamily Level23.Artin.CubicFamily.double_poles125 [propext, Classical.choice, Quot.sound]
+ProjectiveFamily Level23.Artin.CubicFamily.zeta125 [propext, Classical.choice, Quot.sound]
+ProjectiveFamily Level23.Artin.CubicFamily.projective125 [propext, Classical.choice, Quot.sound]
+FibreFamily Level23.Artin.CubicFamily.all_places125 [propext, Classical.choice, Quot.sound]
+FibreFamily Level23.Artin.CubicFamily.point_determinant125 [propext, Classical.choice, Quot.sound]
+FibreFamily Level23.Artin.CubicFamily.pure125 [propext, Classical.choice, Quot.sound]
+TraceFamily Level23.Artin.CubicFamily.point_trace125 [propext, Classical.choice, Quot.sound]
+Verified 13 named declarations in 5 modules.
+'Level23.Artin.CubicFamily.universal123' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.finite_set123' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.tate124' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.graded125' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.projective125' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.zeta125' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.product125' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.poles125' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.double_poles125' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.all_places125' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.point_determinant125' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.pure125' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.point_trace125' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v UniversalFamily TateFamily ProjectiveFamily FibreFamily TraceFamily
+replaying TraceFamily
+replaying FibreFamily
+replaying ProjectiveFamily
+replaying TateFamily
+replaying UniversalFamily
+Final projective family verification complete.

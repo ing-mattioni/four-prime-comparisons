@@ -1,0 +1,6 @@
+Good primes 1228 bound 10000 by root count [(0, 408), (1, 627), (3, 193)]
+Unramified compact averages, both orderings 58944
+Unramified explicit projective quotients 1310 rows enumerated 6703361
+At 23, rows with ordering 610560 exponents 0 to 3
+Both masses 1/24, scaled diagonal coefficients 1, Weyl coefficients 0
+Discrepancies 0

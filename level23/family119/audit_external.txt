@@ -1,0 +1,7 @@
+FamilyTransfer Level23.Artin.CubicFamily.family_system [propext, Classical.choice, Quot.sound]
+FamilyTransfer Level23.Artin.CubicFamily.transfer [propext, Classical.choice, Quot.sound]
+FamilyReciprocity Level23.Artin.CubicFamily.theta_reciprocity [propext, Classical.choice, Quot.sound]
+FamilyReciprocity Level23.Artin.CubicFamily.infinite_reciprocity [propext, Classical.choice, Quot.sound]
+FamilyReciprocity Level23.Artin.CubicFamily.family119 [propext, Classical.choice, Quot.sound]
+Verified 5 named declarations in 2 modules.
+'Level23.Artin.CubicFamily.family119' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,32 @@
+Direct enumeration of points of projective spaces: 16 cases passed
+m=    1 D=     -23 index=  1 primes=14 passed
+m=    3 D=    -239 index=  1 primes=15 passed
+m=    5 D=    -671 index=  1 primes=15 passed
+m=    7 D=   -1319 index=  1 primes=15 passed
+m=    9 D=   -2183 index=  1 primes=15 passed
+m=   11 D=   -3263 index=  1 primes=15 passed
+m=   13 D=   -4559 index=  1 primes=16 passed
+m=   15 D=   -6071 index=  1 primes=15 passed
+m=   17 D=   -7799 index=  1 primes=15 passed
+m=   19 D=   -9743 index=  1 primes=15 passed
+m=   21 D=  -11903 index=  1 primes=15 passed
+m=   23 D=  -14279 index=  1 primes=16 passed
+m=   25 D=  -16871 index=  1 primes=15 passed
+m=   27 D=  -19679 index=  1 primes=15 passed
+m=   29 D=  -22703 index=  1 primes=16 passed
+m=   31 D=  -25943 index=  1 primes=15 passed
+m=  115 D=   -2951 index= 11 primes=15 passed
+m=  127 D=   -3599 index= 11 primes=16 passed
+m=  193 D=   -5951 index= 13 primes=15 passed
+m=  461 D=  -10847 index= 23 primes=15 passed
+Simultaneous ramification and index divisor: m=483, p=13
+m=  483 D=  -37271 index= 13 primes=16 passed
+m= 7629 D=  -76847 index=143 primes=15 passed
+m=13921 D= -357383 index=121 primes=15 passed
+349 pairs (m,p), p <= 43 or dividing the polynomial discriminant
+Ramified=39, index=8, both=1
+Fields E,F,L, projective dimensions (0, 1, 2, 4), extension degrees 1..32
+4188 recoveries, Euler products and Tate compositions each
+134016 projective point counts and formal zeta coefficient checks each
+1396 projective Brauer identities
+All exact checks passed.

@@ -1,0 +1,32 @@
+import OAI.NumberTheory.Langlands.Challenges.HeckeRiemannHypothesis
+import OAI.NumberTheory.Langlands.Challenges.UnramifiedFontaineMazur
+import OAI.NumberTheory.Langlands.Challenges.GeneralizedRamanujan
+import OAI.NumberTheory.Langlands.Challenges.GrandRiemannHypothesis
+import OAI.NumberTheory.Langlands.Challenges.StrongArtin
+import OAI.NumberTheory.Langlands.Challenges.LanglandsFunctoriality
+import OAI.NumberTheory.Langlands.Challenges.GlobalLanglandsGroup
+import OAI.NumberTheory.Langlands.Challenges.WeightMonodromy
+import OAI.NumberTheory.Langlands.Challenges.GaloisReciprocity
+import OAI.NumberTheory.Langlands.Challenges.HasseWeil
+import OAI.NumberTheory.Langlands.Challenges.BlochKato
+import OAI.NumberTheory.Langlands.GlobalLanglandsGroup.Fun.Functoriality
+import OAI.NumberTheory.Langlands.GlobalLanglandsGroup.Closure.CompletedFunctions
+import OAI.NumberTheory.Langlands.GaloisReciprocity.Reciprocity
+import OAI.NumberTheory.Langlands.GaloisReciprocity.Hasse.HasseWeil
+
+/- Diagnostic template for OpenAI Math 389, unverified, outside the local Lean project. -/
+#print axioms OAI.NumberTheory.Langlands.HeckeLFunctions.HeckeFront.heckeRiemannHypothesis
+#print axioms OAI.NumberTheory.Langlands.WeightMonodromy.finiteImageOfUnramifiedAtP
+#print axioms OAI.NumberTheory.Langlands.Challenges.generalizedRamanujan
+#print axioms OAI.NumberTheory.Langlands.Challenges.grandRiemannHypothesis
+#print axioms OAI.NumberTheory.Langlands.Challenges.strongArtin
+#print axioms OAI.NumberTheory.Langlands.Challenges.langlandsFunctoriality
+#print axioms OAI.NumberTheory.Langlands.Challenges.globalLanglandsGroup
+#print axioms OAI.NumberTheory.Langlands.Challenges.GaloisTheory.weightMonodromy
+#print axioms OAI.NumberTheory.Langlands.Challenges.GaloisTheory.galoisReciprocity
+#print axioms OAI.NumberTheory.Langlands.Challenges.Hasse.hasseWeil
+#print axioms OAI.NumberTheory.Langlands.Challenges.GaloisTheory.blochKato
+#print axioms OAI.NumberTheory.Langlands.GlobalLanglandsGroup.Fun.result
+#print axioms OAI.NumberTheory.Langlands.GlobalLanglandsGroup.Closure.ze
+#print axioms OAI.NumberTheory.Langlands.GaloisReciprocity.coreResult
+#print axioms OAI.NumberTheory.Langlands.GaloisReciprocity.Hasse.hasseTheorem

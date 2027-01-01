@@ -1,0 +1,198 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=25mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[breaklinks,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{16344A}
+\definecolor{sea}{HTML}{006964}
+\definecolor{note}{HTML}{475F6E}
+\definecolor{wash}{HTML}{ECF5F3}
+\hypersetup{linkcolor=sea,citecolor=sea,urlcolor=sea,pdftitle={Dal livello 23 a famiglie di rappresentazioni di Artin},pdfauthor={Progetto di Claudio Mattioni con OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{note}Teoria dei numeri \enspace / \enspace Formalizzazione in Lean}
+\fancyhead[R]{\small\sffamily\color{sea}Quaderno di ricerca privato}
+\fancyfoot[L]{\small\sffamily\color{note}Progetto Mattioni \enspace / \enspace Sviluppi successivi alla v1.9.0}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\heading}[2]{\clearpage\pdfbookmark[1]{#2}{sec\thepage}%
+\noindent{\small\sffamily\bfseries\color{sea}#1\par}\vspace{4pt}
+\noindent{\LARGE\bfseries\sffamily\color{ink}#2\par}\vspace{8pt}}
+\newcommand{\sub}[1]{\par\addvspace{8pt}\noindent{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\point}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}%
+\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par\medskip}
+\newcommand{\files}[1]{\par\vfill\noindent{\color{sea}\rule{\linewidth}{0.35pt}}\par
+\noindent{\raggedright\small\sffamily\color{note}In Lean\quad #1\par}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathfrak H}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\lean}[1]{{\footnotesize\ttfamily\color{sea}\detokenize{#1}}}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\pdfbookmark[1]{Risultati e limiti}{start}
+{\sffamily\small\bfseries\color{sea}NOTA TECNICA \enspace / \enspace v1.10.0, v1.11.0 e v1.12.0\par}
+\vspace{8pt}
+{\sffamily\bfseries\color{ink}\huge Dal livello 23 a famiglie di\\[3pt] rappresentazioni di Artin\par}
+\vspace{9pt}
+{\large\color{note}Una costruzione esplicita, dai campi cubici alle dimensioni illimitate\par}
+\medskip
+\noindent Il punto di partenza è la formula di livello 23. Scriviamo
+\[
+ f(z)=\eta(z)\eta(23z)=\sum_{n\geq 1}a_n e^{2\pi i n z},
+ \qquad a_p=\#\{x\in\F_p:x^3-x-1=0\}-1 .
+\]
+La seconda uguaglianza vale a ogni primo. L'idea che guida queste pagine è capire quale parte della dimostrazione si possa riutilizzare cambiando il campo e poi la dimensione.
+\point{\textbf{Risultato aritmetico.} Per ogni intero positivo dispari $m$, il campo di spezzamento di $X^3-X-m$ determina una rappresentazione di Artin irriducibile dispari. Posto $4-27m^2=a^2D$ con $D$ privo di fattori quadrati, il suo conduttore è $|D|$. Questi conduttori sono illimitati.}
+\sub{Livello 23}La costruzione del motivo di Artin usa le tre immersioni effettive del campo cubico. La sua realizzazione complessa è indotta da un carattere di ordine tre. La forma classica corrispondente è nuova, ha peso uno e segno $+1$.
+\sub{Famiglie}Un enunciato distinto riguarda tutte le cubiche moniche a coefficienti interi irriducibili su $\Q$ di discriminante negativo. In rango superiore si costruiscono matrici e fattori locali per rappresentazioni monomiali. Le condizioni analitiche vengono verificate tramite un risultato esterno con termini di prova ricontrollati.
+\sub{Fin dove arriva la verifica}Il passaggio dalla forma classica a una rappresentazione cuspidale adelica con i parametri locali prescritti rimane aperto nel progetto. Per le famiglie resta da costruire il corrispondente automorfo. La reciprocità motivica generale comprende anche motivi di peso positivo. Qui il modello motivico è di grado zero.
+\files{Il codice parte dalla \href{https://github.com/ing-mattioni/four-prime-comparisons/releases/tag/v1.9.0}{v1.9.0 pubblicata}. Le tre sigle identificano tappe della ricerca privata. Revisione matematica indipendente in attesa.}
+
+\heading{01 \enspace / \enspace v1.10.0}{Il motivo e il conduttore 23}
+\noindent Siano $E=\Q[t]/(t^3-t-1)$, $K$ il campo di spezzamento e $X$ l'insieme delle immersioni di $E$ in $\overline{\Q}$. Sullo spazio delle funzioni $X\to\Q$ il gruppo di Galois agisce per permutazione. Il sottospazio delle costanti si separa con il proiettore
+\[
+ P_{xy}=\delta_{xy}-\tfrac13,\qquad
+ (Pu)(x)=u(x)-\tfrac13\sum_{y\in X}u(y).
+\]
+Il calcolo $P^2=P$ è equivariante per l'azione di Galois. La sua immagine è il nucleo della somma, di dimensione due. Le coordinate sulle prime due immersioni identificano la realizzazione complessa con la rappresentazione standard $\rho$ già usata per i fattori locali. Le funzioni sulle tre immersioni realizzano quindi $\mathbf1\oplus\rho$.
+\sub{L'induzione}Il prodotto di Vandermonde delle tre radici ha quadrato $-23$. Il suo stabilizzatore è $A_3$, corrispondente al sottocampo $D_0=\Q(\sqrt{-23})$. Nella base delle due coordinate, una retta propria di un generatore è rappresentata dal vettore $(1,\zeta_3^2)$. Una trasposizione fornisce la seconda retta. Il carattere $\psi$ della prima ha ordine tre e
+\[
+ \rho\simeq\Ind_{\Gal(K/D_0)}^{\Gal(K/\Q)}\psi .
+\]
+La costruzione dà un'equivalenza con l'induzione di Mathlib, definita tramite coinvarianti. L'equivalenza vale anche dopo inflazione al gruppo di Galois assoluto. L'estensione $K/D_0$ è ciclica di grado tre, ovunque non ramificata.
+\sub{Conduttore calcolato dall'inerzia}Per un primo $Q$ sopra $p$ si usano i gruppi inferiori $G_j$ definiti dalla congruenza dell'azione modulo $Q^{j+1}$. Il calcolo è
+\[
+ a_p(\rho)=\operatorname{codim}V^{G_0}+
+ \sum_{j\geq1}\frac{|G_j|}{|G_0|}\operatorname{codim}V^{G_j}.
+\]
+Qui $a_p(\rho)$ indica l'esponente del conduttore. L'inerzia è banale fuori da 23. A 23 una trasposizione fissa una retta e $G_1$ è banale. La somma di Swan è dunque zero e il solo esponente non nullo è uno.
+\files{\lean{ArtinMotive.cubic_equivalence}, \lean{CubicInduction.absoluteInduced}, \lean{Artin.conductor_iff} e \lean{Artin.matrixExponent_rho}.}
+
+\heading{02 \enspace / \enspace v1.10.0}{La forma nuova e la funzione completata}
+\noindent La serie theta già identificata con $f$ fornisce una forma cuspidale per $\Gamma_1(23)$. Sia $\chi$ il carattere quadratico modulo 23, esteso per zero sui non invertibili. Per $\gamma=\left(\begin{smallmatrix}a&b\\ c&d\end{smallmatrix}\right)\in\Gamma_0(23)$ e $z\in\HH$ si verifica
+\[
+ f(\gamma z)=\chi(d)(cz+d)f(z).
+\]
+La prova usa $ad\equiv1\bmod 23$ per passare dal coefficiente in alto a sinistra a quello in basso a destra. Per ogni primo $p$, compreso il primo del livello,
+\[
+ \chi(p) f(pz)+\frac1p\sum_{j=0}^{p-1}f\left(\frac{z+j}p\right)=a_p f(z).
+\]
+\sub{Perché è nuova}Una forma vecchia proviene da un livello proprio $M$ con $Md\mid23$. Necessariamente $M=1$. In peso uno, la trasformazione tramite $-I$ obbliga la forma sorgente ad annullarsi. Ne consegue l'ortogonalità per il prodotto di Petersson. Questo argomento vale per ogni livello primo.
+\sub{Espansione e simmetrie}Per $n>0$ si prende $c_n=a_n/\sqrt n$ e si pone $c_n=0$ per $n\leq0$. L'accoppiamento dei divisori $d$ e $n/d$ dà $|c_n|\leq2$. Con $W(y)=\sqrt y\,e^{-2\pi y}$ la serie su $\Z$ converge a $\sqrt{\Im z}\,f(z)$. La riflessione è $Jz=-\bar z$. Su tutto il semipiano superiore si ha
+\[
+ f(Jz)=\overline{f(z)},\qquad f\left(-\frac1{23z}\right)=-i\sqrt{23}\,z\,\overline{f(Jz)}.
+\]
+\sub{I fattori locali}Le radici non nulle di $X^2-a_pX+\chi(p)$, contate con molteplicità, sono radici seste dell'unità. A 23 rimane la sola radice 1. Con $\Gamma_\R(s)=\pi^{-s/2}\Gamma(s/2)$ la funzione
+\[
+ \Lambda_A(s)=23^{s/2}\Gamma_\R(s)\Gamma_\R(s+1)L(s)
+\]
+è intera, ha segno $+1$ e soddisfa $\Lambda_A(s)=\overline{\Lambda_A(1-\bar s)}$. Il prodotto converge per $\Re s>1$. La normalizzazione vale il doppio dell'integrale di Mellin usato nel preprint.
+\files{\lean{Classical.level23} riunisce normalizzazione, completamento, conduttore, induzione e radici locali. \lean{Classical.normal} specializza le condizioni classiche di peso uno.}
+
+\heading{03 \enspace / \enspace v1.11.0}{Dalla singola cubica a infinite torri}
+\noindent Per ogni cubica monica $F\in\Z[X]$, irriducibile su $\Q$ e con discriminante $\Delta<0$, la permutazione delle radici ha immagine $S_3$. Nel campo di spezzamento il prodotto di Vandermonde genera $\Q(\sqrt{\Delta})$. La rappresentazione standard è irriducibile e dispari. È indotta da un carattere fedele di ordine tre dello stabilizzatore di questo campo. Se $\Delta$ è privo di fattori quadrati, il conduttore è $|\Delta|$ e l'estensione ciclica cubica è ovunque non ramificata.
+\sub{Una famiglia che consente di andare oltre}Per ogni $m$ naturale dispari consideriamo
+\[
+ F_m(X)=X^3-X-m,\quad \Delta_m=4-27m^2,\quad
+ E_m=\Q(\sqrt{\Delta_m}),\quad L_m=\mathrm{Spl}_{\Q}(F_m).
+\]
+Una radice razionale sarebbe intera, mentre $x^3-x$ è pari per ogni intero. Il discriminante è negativo. Le relazioni tra le tre radici escludono una collisione tripla in ogni caratteristica residua. Ogni inerzia fissa quindi almeno una lettera, e la sua intersezione con $A_3$ è banale. Ne segue che $L_m/E_m$ è ovunque non ramificata.
+\sub{Il conduttore effettivo}Scriviamo $\Delta_m=a^2D$ con $D$ privo di fattori quadrati. Per la radice di Vandermonde $\delta$, l'elemento $x=\delta/a$ soddisfa $x^2=D$. Poiché $D\equiv1\bmod4$, $(1+x)/2$ è intero algebrico. Una trasposizione lo sposta di $-x$. Questo permette di distinguere i primi ramificati anche in caratteristica due. Il conduttore è $|D|$.
+\point{\textbf{Il caso $m=115$.} Il discriminante è $-357071=11^2(-2951)$. La radice $9$ è doppia modulo 11. Eppure l'inerzia a 11 è banale e il conduttore è $2951=13\cdot227$. Poiché $-2951$ non è un quadrato modulo 11, il denominatore è $1-T^2$.}
+\sub{Infinità}Il confronto di classi modulo quadrati produce una successione con campi $E_m$ a due a due non isomorfi e altrettanto per gli $L_m$. Una seconda prova mostra che i conduttori superano ogni limite prefissato.
+\files{\lean{Artin.all_negative_cubics}, \lean{CubicFamily.infinitely_many}, \lean{CubicFamily.conductor_all}, \lean{CubicFamily.unbounded_conductors} e \lean{FamilyRoots.lean}.}
+
+\heading{04 \enspace / \enspace v1.11.0 e v1.12.0}{Induzione e fattori locali}
+\noindent Sia $H\leq G$ un sottogruppo di indice finito e sia $\psi:H\to\C^\times$ un carattere. Per rappresentanti $r_i$ delle classi sinistre scriviamo in modo unico
+\[
+ gr_i=r_{j(g,i)}h(g,i),\qquad h(g,i)\in H.
+\]
+Le colonne della rappresentazione sono $\rho(g)e_i=\psi(h(g,i))e_{j(g,i)}$. L'equivalenza con l'induzione di Mathlib è esplicita. In particolare il rango è l'indice. Se per ogni coppia di assi esiste un elemento diagonale con autovalori diversi su quei due assi, ogni sottospazio stabile non nullo contiene un asse. La transitività li genera tutti. Questa è una condizione sufficiente per l'irriducibilità.
+\sub{Indice due}Siano $t\notin H$ e $T$ una variabile. Per la rappresentazione indotta si ottiene sull'intero spazio
+\[
+ \det(1-T\rho(g))=
+ \begin{cases}
+ (1-\psi(g)T)(1-\psi(t^{-1}gt)T),&g\in H,\\
+ 1-\psi(g^2)T^2,&g\notin H .
+ \end{cases}
+\]
+Per un'involuzione fuori da $H$ il determinante di $\rho(g)$ è $-1$. Il calcolo include anche una famiglia di rappresentazioni fedeli dei gruppi diedrali di ordine $2n$ per ogni $n\geq3$.
+\sub{Primi ramificati}Sia $I$ l'immagine finita dell'inerzia e sia $g$ un sollevamento del Frobenius. Il fattore di Eulero richiede il sottospazio degli invarianti $V^I$. La media $P_I=|I|^{-1}\sum_{u\in I}\rho(u)$ proietta su tale spazio. La formula dimostrata è
+\[
+ \det\nolimits_{V^I}(1-T\rho(g)|_{V^I})
+   =\det\nolimits_V\left(1-\frac{T}{|I|}\sum_{u\in I}\rho(gu)\right).
+\]
+La prova scambia inclusione e proiezione mediante $\det(1-AB)=\det(1-BA)$. Si ottengono anche la traccia e il rango degli invarianti. Il lato destro è una matrice calcolabile dalle classi laterali e da $\psi$, senza dover scegliere una base per ogni inerzia.
+\sub{Una formula per ogni primo}Per $F_m$ poniamo $r=\#\{x\in\F_p:F_m(x)=0\}$ ed $\varepsilon=-1$ se $r=1$, altrimenti $\varepsilon=1$. Il denominatore locale è
+\[
+ P_{m,p}(T)=
+ \begin{cases}
+ 1-T & p\mid D,\\
+ (1-T)^2 & p\mid\Delta_m,\ p\nmid D,\ D\text{ quadrato modulo }p,\\
+ 1-T^2 & p\mid\Delta_m,\ p\nmid D,\ D\text{ non quadrato modulo }p,\\
+ 1-(r-1)T+\varepsilon T^2 & p\nmid\Delta_m.
+ \end{cases}
+\]
+Quando due radici si riducono alla stessa classe e l'inerzia è banale, Frobenius fissa l'altra radice. Il suo segno si legge dall'azione sulla radice quadrata normalizzata di $D$.
+\files{\lean{CubicFamily.all_factors_explicit}, \lean{Monomial.orbitEquiv}, \lean{Monomial.Chart.irreducible}, \lean{IndexTwo.lean}, \lean{LocalInduction.det_restrict} e \lean{Monomial.Chart.local_det}.}
+
+\heading{05 \enspace / \enspace v1.12.0}{Esempi aritmetici di rango illimitato}
+\noindent Per un primo dispari $p$, poniamo
+\[
+ K_p=\mathrm{Spl}_{\Q}(X^p-2),\qquad
+ B_p=\Q(\zeta_p),\qquad \alpha^p=2 .
+\]
+Sia $G_p=\Gal(K_p/\Q)$ e $H_p=\Gal(K_p/B_p)$. Il rapporto $h(\alpha)/\alpha$ è una radice $p$-esima dell'unità. Dopo una scelta di immersione in $\C$ esso definisce un carattere $\psi_p$ di $H_p$.
+\sub{Perché la dimensione cresce}La valutazione in 2 esclude che 2 sia una potenza $p$-esima razionale. Si ottiene l'irriducibilità di $X^p-2$ e il grado di $\alpha$ è $p$. Il campo ciclotomico ha grado $p-1$, quindi $\alpha\notin B_p$. Il carattere di Kummer è fedele, di ordine $p$, e i suoi coniugati separano gli assi. Ne segue
+\[
+ \rho_p=\Ind_{H_p}^{G_p}\psi_p,\qquad
+ \dim\rho_p=p-1,\qquad |\operatorname{im}\rho_p|=p(p-1).
+\]
+Anche l'inflazione al gruppo di Galois assoluto di $\Q$ è continua e irriducibile. Per ogni limite prefissato esiste un primo dispari che fornisce una dimensione maggiore.
+\point{\textbf{Due quantificatori distinti.} I gruppi finiti delle permutazioni con segno forniscono esempi irriducibili in ogni rango positivo. La famiglia aritmetica appena costruita realizza ranghi $p-1$ illimitati. Quest'ultimo risultato lascia aperta la realizzazione di ogni rango con la stessa costruzione.}
+\sub{Il modello dei motivi di Artin}Ogni rappresentazione razionale di dimensione finita e immagine finita si realizza come immagine di un idempotente equivariante. Si passa al quoziente per il nucleo e si prende una copia dell'insieme regolare per ogni coordinata. L'inclusione è $v\mapsto(g\mapsto\rho(g^{-1})v)$. La media di $\rho(g)u(g)$ dà la retrazione. Per coefficienti di caratteristica zero la stessa costruzione lineare continua a funzionare.
+\files{\lean{KummerFamily.unbounded}, \lean{HigherRank.every_rank}, \lean{ArtinMotive.finite_image_envelope} e \lean{ArtinMotive.rational_envelope}.}
+
+\heading{06 \enspace / \enspace Prova esterna}{Quali proprietà analitiche seguono}
+\noindent L'enunciato analitico usato per le famiglie viene dalla famiglia 384 di \href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1}{\texttt{openai/math}}. Il punto di riferimento è la \href{https://math.mit.edu/~drew/erh/#HeckeArtin}{verifica MIT di HeckeArtin}. La ricostruzione usa i termini della soluzione esportata e controlla ogni dichiarazione nuova nel kernel di Lean 4.35.0, con Mathlib nella versione fissata dal progetto.
+\sub{Formulazione}Siano $F/K$ un'estensione galoisiana finita di campi di numeri, $\rho$ una rappresentazione complessa di dimensione finita del suo gruppo di Galois e $S$ un insieme finito di primi di $K$. Posto
+\[
+ D_v(s)=\det\bigl(1-(\mathrm Nv)^{-s}\rho(g_w)|_{V^{I_w}}\bigr),
+ \qquad L^S(s)=\prod_{v\notin S}D_v(s)^{-1}
+ \quad(\Re s>1),
+\]
+si ammettono tutti i primi $w$ sopra $v$ e tutti i sollevamenti aritmetici $g_w$. Esiste una continuazione meromorfa su $\C$. È non nulla a destra della retta $\Re s=1$. Nella striscia $0<\Re s<1$, fuori dalla retta $\Re s=1/2$, è olomorfa e non nulla.
+\point{\textbf{Limite dell'enunciato.} Sulla retta critica restano possibili zeri e poli. L'olomorfia su tutta la striscia è parte del risultato esterno per i caratteri di Hecke di ordine finito. Per trasferirla in generale alle rappresentazioni indotte occorre ancora realizzare i caratteri idelici e confrontare i prodotti.}
+\sub{Applicazioni verificate}L'identificazione dei primi razionali con i posti finiti di $\Q$ preserva norme e Frobenius. Per ogni $m$ dispari si ottiene così la continuazione per il prodotto esplicito $\prod_{p\notin S}P_{m,p}(p^{-s})^{-1}$ di pagina 5. Il teorema si applica anche alle rappresentazioni di Kummer di rango illimitato. Nel caso monomiale il determinante coincide con quello della matrice esplicita a pagina 5. Per il solo livello 23 vale il risultato più forte già descritto nel preprint sulla funzione completata, tramite la prova separata di ERH.
+\sub{Controllo dei termini}Il lettore ha acquisito 134\,356 voci dell'esportazione. La dipendenza dei due obiettivi ha richiesto 23\,548 voci. Il kernel ha accettato 22\,907 dichiarazioni, senza errori o dipendenze bloccate. I costruttori e ricorsori sono trattati insieme ai tipi induttivi. Il modulo ricostruito è stato ricontrollato con \texttt{leanchecker}.
+\files{\lean{Transfer.artin}, \lean{Transfer.monomial}, \lean{Transfer.cubic_euler}, \lean{Transfer.unbounded_conductor} e \lean{Transfer.unbounded_rank} in \lean{research/HeckeArtin.lean}.}
+
+\heading{07 \enspace / \enspace Riproducibilità}{Controlli e obiettivi ancora aperti}
+\noindent La base della v1.9.0 rimane invariata. L'estensione comprende 40 moduli locali con 756 dichiarazioni nominate controllate e un modulo analitico separato. Gli unici assiomi ammessi sono quelli ordinari di Lean usati dal progetto, \lean{propext}, \lean{Classical.choice} e \lean{Quot.sound}. I conteggi comprendono definizioni e lemmi ausiliari.
+\sub{Riscontri indipendenti}Lo script Python opera con aritmetica esatta. I primi fino a 997 sono stati esaminati per ogni parametro dispari da 1 a 399, aggiungendo i divisori del discriminante fuori dall'intervallo. Si ottiene la seguente distribuzione.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Tipo locale & Denominatore & Coppie $(m,p)$\\
+\midrule
+Tre fattori lineari & $(1-T)^2$ & 5\,444\\
+Lineare e quadratico & $1-T^2$ & 16\,507\\
+Cubico irriducibile & $1+T+T^2$ & 11\,450\\
+Ramificazione & $1-T$ & 369\\
+\midrule
+Totale && 33\,770\\
+\bottomrule
+\end{tabular}
+\end{center}
+Per $m=1$ coincidono i primi 10\,000 coefficienti di indice positivo da due calcoli indipendenti. Le prove numeriche sui gruppi delle permutazioni con segno arrivano al rango 24. Questi controlli integrano le dimostrazioni formali.
+\sub{Dove proseguire}La priorità è costruire il carattere idelico del campo quadratico e identificarne i fattori con quelli dell'indotta, anche nei posti ramificati. Per la corrispondenza adelica occorrono una rappresentazione cuspidale unitaria e l'identificazione dei parametri a ogni posto, incluso quello infinito.
+\sub{Confronto con il progetto esterno}Le condizioni di \href{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L20478-L20523}{\texttt{constantterm/gln}} sono servite come riferimento per la formulazione classica. Il confronto tra i due ambienti è manuale. La \href{https://math.mit.edu/~drew/gln/}{soluzione integrale documentata dal MIT} supera le risorse della macchina disponibile. Nessun risultato di quel progetto è assunto fra gli assiomi.
+\files{I comandi, le impronte delle soluzioni e i rapporti sono in \lean{research/README.md}. Direzione del progetto di Claudio Mattioni. Formalizzazione e verifiche con OpenAI Codex.}
+\end{document}

@@ -1,0 +1,11 @@
+GeometricFamily Level23.Artin.CubicFamily.family_cycles [propext, Classical.choice, Quot.sound]
+GeometricFamily Level23.Artin.CubicFamily.family_dedekind [propext, Classical.choice, Quot.sound]
+GeometricFamily Level23.Artin.CubicFamily.family_value_one [propext, Classical.choice, Quot.sound]
+GeometricFamily Level23.Artin.CubicFamily.family_h0_reciprocity [propext, Classical.choice, Quot.sound]
+GeometricFamily Level23.Artin.CubicFamily.geometric121 [propext, Classical.choice, Quot.sound]
+Verified 5 named declarations in 1 modules.
+'Level23.Artin.CubicFamily.geometric121' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.family_h0_reciprocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.family_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.family_dedekind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.family_value_one' depends on axioms: [propext, Classical.choice, Quot.sound]

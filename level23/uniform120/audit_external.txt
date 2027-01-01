@@ -1,0 +1,8 @@
+AutomorphicFamily Level23.Artin.CubicFamily.uniform120 [propext, Classical.choice, Quot.sound]
+AutomorphicFamily Level23.Artin.CubicFamily.unitary_irreducible [propext, Classical.choice, Quot.sound]
+AutomorphicFamily Level23.Artin.CubicFamily.local_classification [propext, Classical.choice, Quot.sound]
+AutomorphicFamily Level23.Artin.CubicFamily.automorphic_family [propext, Classical.choice, Quot.sound]
+Verified 4 named declarations in 1 modules.
+'Level23.Artin.CubicFamily.uniform120' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.unitary_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.local_classification' depends on axioms: [propext, Classical.choice, Quot.sound]

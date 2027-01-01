@@ -1,0 +1,53 @@
+m=  1 N=   23 index= 1
+  ramified p:omega_p(p) 23:+1
+m=  3 N=  239 index= 1
+  ramified p:omega_p(p) 239:+1
+m=  5 N=  671 index= 1
+  ramified p:omega_p(p) 11:-1 61:-1
+m=  7 N= 1319 index= 1
+  ramified p:omega_p(p) 1319:+1
+m=  9 N= 2183 index= 1
+  ramified p:omega_p(p) 37:-1 59:-1
+m= 11 N= 3263 index= 1
+  ramified p:omega_p(p) 13:+1 251:+1
+m= 13 N= 4559 index= 1
+  ramified p:omega_p(p) 47:+1 97:+1
+m= 15 N= 6071 index= 1
+  ramified p:omega_p(p) 13:+1 467:+1
+m= 17 N= 7799 index= 1
+  ramified p:omega_p(p) 11:+1 709:+1
+m= 19 N= 9743 index= 1
+  ramified p:omega_p(p) 9743:+1
+m= 21 N=11903 index= 1
+  ramified p:omega_p(p) 11903:+1
+m= 23 N=14279 index= 1
+  ramified p:omega_p(p) 109:+1 131:+1
+m= 25 N=16871 index= 1
+  ramified p:omega_p(p) 16871:+1
+m= 27 N=19679 index= 1
+  ramified p:omega_p(p) 11:-1 1789:-1
+m= 29 N=22703 index= 1
+  ramified p:omega_p(p) 73:+1 311:+1
+m= 31 N=25943 index= 1
+  ramified p:omega_p(p) 25943:+1
+m=115 N= 2951 index=11
+  index prime 11: roots mod p=2, roots in Z_p=1, a_p=0
+  ramified p:omega_p(p) 13:-1 227:-1
+m=127 N= 3599 index=11
+  index prime 11: roots mod p=2, roots in Z_p=3, a_p=2
+  ramified p:omega_p(p) 59:-1 61:-1
+m=193 N= 5951 index=13
+  index prime 13: roots mod p=2, roots in Z_p=3, a_p=2
+  ramified p:omega_p(p) 11:-1 541:-1
+m=461 N=10847 index=23
+  index prime 23: roots mod p=2, roots in Z_p=3, a_p=2
+  ramified p:omega_p(p) 10847:+1
+m=483 N=37271 index=13
+  index prime 13: roots mod p=2, roots in Z_p=1, a_p=1
+  ramified p:omega_p(p) 13:-1 47:-1 61:+1
+21 parameters, 2046 (m,p) pairs (all primes <= 509 plus discriminant divisors), 24552 Euler coefficients
+Ramified uniformizers: +1 in 21 cases, -1 in 14 cases
+61 distinct local inputs through 61, 4956 tests each of Hecke and center, 461 normalized coefficient comparisons
+GL2(Z_p) at [2, 3, 5, 7]: 5100 permutations, 38436 shift quotients
+K1(p) at [11, 13, 23, 37, 47, 59, 61]: 22696 permutations, 1181864 shift quotients
+All finite tests passed.

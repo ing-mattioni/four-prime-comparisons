@@ -1,0 +1,160 @@
+Waiting for HeckeArtin
+Running private23/verify_cft.py --reuse HA --work BUILD/cft
+Reusing previously verified HeckeArtin dependency in HA
++ lean -DwarningAsError=true -o GlobalCFT.olean GlobalCFT.lean
++ lean -DwarningAsError=true -o LocalCFT.olean LocalCFT.lean
++ lean -DwarningAsError=true -o IdealCFT.olean IdealCFT.lean
++ lean -DwarningAsError=true -o FrobeniusCFT.olean FrobeniusCFT.lean
++ lean -DwarningAsError=true -o ClassTransfer.olean ClassTransfer.lean
++ lean -DwarningAsError=true -o HeckeStrip.olean HeckeStrip.lean
++ lean -DwarningAsError=true -o IdelicResults.olean IdelicResults.lean
++ lean -DwarningAsError=true Audit.lean
+Verified 79 named declarations in 7 modules.
+'HA34.OAI.NumberTheory.ExtendedRiemannHypothesis.classFieldTheory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HA34.OAI.NumberTheory.ExtendedRiemannHypothesis.exists_heckeLFunction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Level23.Inductor.oriented_reciprocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicInduction.arithmetic_correspondence' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v GlobalCFT LocalCFT IdealCFT FrobeniusCFT ClassTransfer HeckeStrip IdelicResults
+replaying IdelicResults
+replaying HeckeStrip
+replaying ClassTransfer
+replaying FrobeniusCFT
+replaying IdealCFT
+replaying LocalCFT
+replaying GlobalCFT
+CFT verification complete.
+Waiting for family119
+Running family119/verify_external.py --cft BUILD/cft --ha HA --work BUILD/family119
++ lean -DwarningAsError=true -o FamilyTransfer.olean FamilyTransfer.lean
++ lean -DwarningAsError=true -o FamilyReciprocity.olean FamilyReciprocity.lean
++ lean -DwarningAsError=true AuditExternal.lean
+FamilyTransfer Level23.Artin.CubicFamily.family_system [propext, Classical.choice, Quot.sound]
+FamilyTransfer Level23.Artin.CubicFamily.transfer [propext, Classical.choice, Quot.sound]
+FamilyReciprocity Level23.Artin.CubicFamily.theta_reciprocity [propext, Classical.choice, Quot.sound]
+FamilyReciprocity Level23.Artin.CubicFamily.infinite_reciprocity [propext, Classical.choice, Quot.sound]
+FamilyReciprocity Level23.Artin.CubicFamily.family119 [propext, Classical.choice, Quot.sound]
+Verified 5 named declarations in 2 modules.
+'Level23.Artin.CubicFamily.family119' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v FamilyTransfer FamilyReciprocity
+replaying FamilyReciprocity
+replaying FamilyTransfer
+Final family verification complete.
+Waiting for uniform120
+Running uniform120/verify_external.py --cft BUILD/cft --ha HA --family BUILD/family119 --work BUILD/uniform120
++ lean -DwarningAsError=true -o AutomorphicFamily.olean AutomorphicFamily.lean
++ lean -DwarningAsError=true AuditExternal.lean
+AutomorphicFamily Level23.Artin.CubicFamily.uniform120 [propext, Classical.choice, Quot.sound]
+AutomorphicFamily Level23.Artin.CubicFamily.unitary_irreducible [propext, Classical.choice, Quot.sound]
+AutomorphicFamily Level23.Artin.CubicFamily.local_classification [propext, Classical.choice, Quot.sound]
+AutomorphicFamily Level23.Artin.CubicFamily.automorphic_family [propext, Classical.choice, Quot.sound]
+Verified 4 named declarations in 1 modules.
+'Level23.Artin.CubicFamily.uniform120' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.unitary_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.local_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v AutomorphicFamily
+replaying AutomorphicFamily
+Final unitary family verification complete.
+Waiting for geometric121
+Running geometric121/verify_external.py --cft BUILD/cft --ha HA --family BUILD/family119 --uniform BUILD/uniform120 --work BUILD/geometric121
++ lean -DwarningAsError=true -o GeometricFamily.olean GeometricFamily.lean
++ lean -DwarningAsError=true AuditExternal.lean
+GeometricFamily Level23.Artin.CubicFamily.family_cycles [propext, Classical.choice, Quot.sound]
+GeometricFamily Level23.Artin.CubicFamily.family_dedekind [propext, Classical.choice, Quot.sound]
+GeometricFamily Level23.Artin.CubicFamily.family_value_one [propext, Classical.choice, Quot.sound]
+GeometricFamily Level23.Artin.CubicFamily.family_h0_reciprocity [propext, Classical.choice, Quot.sound]
+GeometricFamily Level23.Artin.CubicFamily.geometric121 [propext, Classical.choice, Quot.sound]
+Verified 5 named declarations in 1 modules.
+'Level23.Artin.CubicFamily.geometric121' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.family_h0_reciprocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.family_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.family_dedekind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.family_value_one' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v GeometricFamily
+replaying GeometricFamily
+Final geometric family verification complete.
+Waiting for splitting122
+Running splitting122/verify_external.py --cft BUILD/cft --ha HA --family BUILD/family119 --uniform BUILD/uniform120 --geometric BUILD/geometric121 --work BUILD/splitting122
++ lean -DwarningAsError=true -o SplittingFamily.olean SplittingFamily.lean
++ lean -DwarningAsError=true AuditExternal.lean
+SplittingFamily Level23.Artin.CubicFamily.splitting_dedekind_product [propext, Classical.choice, Quot.sound]
+SplittingFamily Level23.Artin.CubicFamily.all_planes [propext, Classical.choice, Quot.sound]
+SplittingFamily Level23.Artin.CubicFamily.splitting_class_numbers [propext, Classical.choice, Quot.sound]
+SplittingFamily Level23.Artin.CubicFamily.subfield_reciprocity [propext, Classical.choice, Quot.sound]
+SplittingFamily Level23.Artin.CubicFamily.splitting122 [propext, Classical.choice, Quot.sound]
+SplittingFamily Level23.Artin.CubicFamily.splitting_cycles [propext, Classical.choice, Quot.sound]
+SplittingFamily Level23.Artin.CubicFamily.splitting_h0_reciprocity [propext, Classical.choice, Quot.sound]
+Verified 7 named declarations in 1 modules.
+'Level23.Artin.CubicFamily.splitting122' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.splitting_h0_reciprocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.splitting_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.all_planes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.splitting_dedekind_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.splitting_class_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.subfield_reciprocity' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v SplittingFamily
+replaying SplittingFamily
+Final splitting family verification complete.
+Waiting for atlas125
+Running atlas125/verify_external.py --cft BUILD/cft --ha HA --family BUILD/family119 --uniform BUILD/uniform120 --geometric BUILD/geometric121 --work BUILD/atlas125
++ lean -DwarningAsError=true -o UniversalFamily.olean UniversalFamily.lean
++ lean -DwarningAsError=true -o TateFamily.olean TateFamily.lean
++ lean -DwarningAsError=true -o ProjectiveFamily.olean ProjectiveFamily.lean
++ lean -DwarningAsError=true -o FibreFamily.olean FibreFamily.lean
++ lean -DwarningAsError=true -o TraceFamily.olean TraceFamily.lean
++ lean -DwarningAsError=true AuditExternal.lean
+UniversalFamily Level23.Artin.CubicFamily.finite_set123 [propext, Classical.choice, Quot.sound]
+UniversalFamily Level23.Artin.CubicFamily.universal123 [propext, Classical.choice, Quot.sound]
+TateFamily Level23.Artin.CubicFamily.tate124 [propext, Classical.choice, Quot.sound]
+ProjectiveFamily Level23.Artin.CubicFamily.poles125 [propext, Classical.choice, Quot.sound]
+ProjectiveFamily Level23.Artin.CubicFamily.product125 [propext, Classical.choice, Quot.sound]
+ProjectiveFamily Level23.Artin.CubicFamily.graded125 [propext, Classical.choice, Quot.sound]
+ProjectiveFamily Level23.Artin.CubicFamily.double_poles125 [propext, Classical.choice, Quot.sound]
+ProjectiveFamily Level23.Artin.CubicFamily.zeta125 [propext, Classical.choice, Quot.sound]
+ProjectiveFamily Level23.Artin.CubicFamily.projective125 [propext, Classical.choice, Quot.sound]
+FibreFamily Level23.Artin.CubicFamily.all_places125 [propext, Classical.choice, Quot.sound]
+FibreFamily Level23.Artin.CubicFamily.point_determinant125 [propext, Classical.choice, Quot.sound]
+FibreFamily Level23.Artin.CubicFamily.pure125 [propext, Classical.choice, Quot.sound]
+TraceFamily Level23.Artin.CubicFamily.point_trace125 [propext, Classical.choice, Quot.sound]
+Verified 13 named declarations in 5 modules.
+'Level23.Artin.CubicFamily.universal123' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.finite_set123' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.tate124' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.graded125' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.projective125' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.zeta125' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.product125' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.poles125' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.double_poles125' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.all_places125' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.point_determinant125' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.pure125' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.point_trace125' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v UniversalFamily TateFamily ProjectiveFamily FibreFamily TraceFamily
+replaying TraceFamily
+replaying FibreFamily
+replaying ProjectiveFamily
+replaying TateFamily
+replaying UniversalFamily
+Final projective family verification complete.
+Running bridge130/verify_external.py --cft BUILD/cft --ha HA --family BUILD/family119 --uniform BUILD/uniform120 --geometric BUILD/geometric121 --work BUILD/bridge130
++ lean -DwarningAsError=true -o RankFamily.olean RankFamily.lean
++ lean -DwarningAsError=true -o SignedFamily.olean SignedFamily.lean
++ lean -DwarningAsError=true AuditExternal.lean
+RankFamily Level23.Artin.CubicFamily.cubic_zero127 [propext, Classical.choice, Quot.sound]
+RankFamily Level23.Artin.CubicFamily.cubic_tower127 [propext, Classical.choice, Quot.sound]
+SignedFamily Level23.Artin.CubicFamily.subquotient130 [propext, Classical.choice, Quot.sound]
+SignedFamily Level23.Artin.CubicFamily.signed130 [propext, Classical.choice, Quot.sound]
+Verified 4 named declarations in 2 modules.
+'Level23.Artin.CubicFamily.cubic_zero127' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.cubic_tower127' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.signed130' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.subquotient130' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v RankFamily SignedFamily
+replaying SignedFamily
+replaying RankFamily
+Final Artin-Tate family verification complete.
+All six external groups passed on the fresh local build.

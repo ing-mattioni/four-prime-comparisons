@@ -1,0 +1,59 @@
+"""Close the class field theory input, audit the resulting statements and replay in Lean."""
+import argparse
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+
+from verify import compiler, HERE
+
+
+def verify(cft, ha, work):
+    env = compiler()
+    for path in [cft / "ClassTransfer.olean", ha / "HAProof.olean", ha / "ERHCompat.olean"]:
+        if not path.is_file():
+            raise SystemExit(f"Missing verified dependency {path}")
+    env["LEAN_PATH"] = os.pathsep.join([str(work), str(cft), str(ha), env["LEAN_PATH"]])
+
+    def run(*cmd, **kwargs):
+        print("+", *cmd, flush=True)
+        return subprocess.run(cmd, check=True, env=env, cwd=work, **kwargs)
+
+    names = (HERE / "external.txt").read_text().splitlines()
+    if names != ["FamilyTransfer", "FamilyReciprocity"]:
+        raise SystemExit("Incorrect final module list.")
+    for name in names:
+        src = HERE / (name + ".lean")
+        if re.search(r"\b(sorry|admit|axiom|native_decide|unsafe)\b",
+                     re.sub(r"/-.*?-/|--[^\n]*", "", src.read_text(), flags=re.S)):
+            raise SystemExit("Unexpected declaration or tactic in " + name)
+        shutil.copyfile(src, work / src.name)
+        run("lean", "-DwarningAsError=true", "-o", name + ".olean", src.name)
+    for name in ("AuditExternal.lean", "external.txt"):
+        shutil.copyfile(HERE / name, work / name)
+    audit = run("lean", "-DwarningAsError=true", "AuditExternal.lean",
+                stdout=subprocess.PIPE, text=True).stdout
+    if sorted(audit.splitlines()) != sorted((HERE / "audit_external.txt").read_text().splitlines()):
+        raise SystemExit("Final axiom audit differs from the checked list.")
+    print(audit, end="", flush=True)
+    run("leanchecker", "-v", *names)
+    print("Final family verification complete.", flush=True)
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--cft", required=True, type=Path, help="directory verified by private23/verify_cft.py")
+    p.add_argument("--ha", type=Path, help="separate HeckeArtin directory if --reuse was used")
+    p.add_argument("--work", type=Path, help="keep recompiled modules in a new directory")
+    args = p.parse_args()
+    cft = args.cft.resolve()
+    ha = args.ha.resolve() if args.ha else cft
+    if args.work:
+        work = args.work.resolve()
+        work.mkdir()
+        verify(cft, ha, work)
+    else:
+        with tempfile.TemporaryDirectory(prefix="cubic-family-") as temp:
+            verify(cft, ha, Path(temp))

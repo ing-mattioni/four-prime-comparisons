@@ -1,0 +1,167 @@
+v1.21.0 privata  |  Geometria della famiglia cubica e linea B
+Base locale v1.20.0  7cc520628a44f53fe733695d6a32478eb8ca0797
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+ESITO DELLA VERIFICA LEAN
+
+Ricompilati 36 moduli e l'aggregatore Level23Geometric, poi il modulo
+GeometricFamily con la costruzione incondizionata della famiglia. Tutte le
+compilazioni in modalità -DwarningAsError=true. Audit, replay e controllo
+numerico ripetuti e confrontati con i registri consegnati.
+
+485 dichiarazioni con nome nei moduli di ricerca e 5 nel modulo conclusivo.
+Totale di 490 dichiarazioni con nome. La seconda verifica nel kernel
+considera anche le dichiarazioni private e ausiliarie. I conteggi non si sommano.
+Kernel replay passed for 764 distinct constants from 36 modules.
+Il modulo conclusivo è ricontrollato a parte tramite leanchecker.
+L'audit percorre le dipendenze assiomatiche e accetta solo propext,
+Classical.choice e Quot.sound. Gli script verificano i moduli elencati
+in modules.txt ed external.txt. Il codice della dimostrazione esclude
+sorry, admit, axiom, unsafe e native_decide.
+
+Il nucleo cubico riguarda ogni parametro naturale dispari e ogni parte
+irriducibile di H⁰ nel modello di Artin. La costruzione di rango arbitrario
+della linea B riguarda la parte galoisiana. Il confronto isobarico generale
+è un'ipotesi esplicita, come documentato in LineaB.md.
+
+BASE EREDITATA E CONTROLLI RIPETUTI
+
+Controllate le 634 impronte dei manifesti precedenti.
+SHA256SUMS   108   OK
+research/SHA256SUMS   55   OK
+private23/SHA256SUMS   71   OK
+unitary23/SHA256SUMS   113   OK
+principal23/SHA256SUMS   61   OK
+hzero23/SHA256SUMS   47   OK
+family119/SHA256SUMS   109   OK
+uniform120/SHA256SUMS   70   OK
+
+Ripetuto il replay dei 54 moduli uniform120.
+Kernel replay passed for 1090 distinct constants from 54 modules.
+
+Confrontati i sorgenti di lavoro con quelli conservati nel progetto e
+ricontrollati tramite leanchecker i tre moduli conclusivi precedenti e
+sette moduli della teoria dei campi di classe.
+replaying AutomorphicFamily
+replaying FamilyReciprocity
+replaying FamilyTransfer
+replaying GlobalCFT
+replaying LocalCFT
+replaying IdealCFT
+replaying FrobeniusCFT
+replaying ClassTransfer
+replaying HeckeStrip
+replaying IdelicResults
+OK
+
+Riusati i moduli già verificati di HeckeArtin e le dipendenze della base.
+Nessuna nuova ricostruzione dell'intera esportazione storica in questa fase.
+Il replay esegue nuovamente il kernel di Lean. Revisione matematica umana
+indipendente in attesa.
+
+LINEA B E PROGETTO ESTERNO
+
+La prova locale di artin_iff e la deduzione condizionale primitive_weight_zero
+sono incluse nel controllo dei 36 moduli. Nessuna importa la libreria gln.
+Verifica delle firme ridotte della v1.18.0 ripetuta con il seguente esito.
+'Level23.LineB.Signature.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.LineB.Signature.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.LineB.Signature.for_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+Projected signatures only. Premises supplied as arguments. No gln imports.
+
+Verifica nativa non completata. Revisione 2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474
+di constantterm/gln, Lean 4.34.1. Controllate le 17 impronte selezionate.
+La chiusura degli import richiede 73.329 moduli secondo lineaB118/sources.txt.
+Risposta di lineaB118/gln/verify_native.py
+Missing native gln imports: Results.AllFields.TensorMotives.Main, Results.Clauses.NumberFields.HasseWeilTransport.Assembly, Results.Clauses.LFunctions.SerreFactors.Main
+
+MODULO CONCLUSIVO
++ lean -DwarningAsError=true -o GeometricFamily.olean GeometricFamily.lean
++ lean -DwarningAsError=true AuditExternal.lean
+GeometricFamily Level23.Artin.CubicFamily.family_cycles [propext, Classical.choice, Quot.sound]
+GeometricFamily Level23.Artin.CubicFamily.family_dedekind [propext, Classical.choice, Quot.sound]
+GeometricFamily Level23.Artin.CubicFamily.family_value_one [propext, Classical.choice, Quot.sound]
+GeometricFamily Level23.Artin.CubicFamily.family_h0_reciprocity [propext, Classical.choice, Quot.sound]
+GeometricFamily Level23.Artin.CubicFamily.geometric121 [propext, Classical.choice, Quot.sound]
+Verified 5 named declarations in 1 modules.
+'Level23.Artin.CubicFamily.geometric121' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.family_h0_reciprocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.family_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.family_dedekind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.family_value_one' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v GeometricFamily
+replaying GeometricFamily
+Final geometric family verification complete.
+
+RICOMPILAZIONE E PROVE NUMERICHE
+Compiled Level23.GeoBridgeCorner
+Compiled Level23.GeoFactors
+Compiled Level23.GeoArch
+Compiled Level23.GeoPadic
+Compiled Level23.GeoBridgeSimple
+Compiled Level23.GeoPrimeTower
+Compiled Level23.GeoChoice
+Compiled Level23.GeoBridgeArtin
+Compiled Level23.GeoPrimeLetter
+Compiled Level23.GeoPrimeSum
+Compiled Level23.GeoBridgeReal
+Compiled Level23.GeoBridgeCycle
+Compiled Level23.GeoBridgeMatrix
+Compiled Level23.GeoPrimeMain
+Compiled Level23.GeoBridgeDescent
+Compiled Level23.GeoZetaCount
+Compiled Level23.GeoScalars
+Compiled Level23.GeoBridgeCoefficients
+Compiled Level23.GeoZetaDiscr
+Compiled Level23.GeoTransport
+Compiled Level23.GeoBridgeGeometry
+Compiled Level23.GeoZetaMain
+Compiled Level23.GeoArtin
+Compiled Level23.GeoBridgeAnalytic
+Compiled Level23.GeoZetaField
+Compiled Level23.GeoPacket
+Compiled Level23.GeoBridgeRegular
+Compiled Level23.GeoWeight
+Compiled Level23.GeoGeometry
+Compiled Level23.GeoOfPiece
+Compiled Level23.GeoInterface
+Compiled Level23.GeoBridgeGalois
+Compiled Level23.GeoZetaFinish
+Compiled Level23.GeoAllPlaces
+Compiled Level23.GeoProduct
+Compiled Level23.GeoTheorem
+Compiled Level23Geometric
+Calculating audit and kernel replay
+Verified 485 named declarations in 36 modules.
+Kernel replay passed for 764 distinct constants from 36 modules.
+Verified 485 named declarations in 36 modules.
+Distinct names in the report: 485
+Kernel replay passed for 764 distinct constants from 36 modules.
+Both rational projectors, ranks, orthogonality and traces under all 6 permutations: OK
+m=    1 D=     -23 index=  1 ideals= 26
+m=    3 D=    -239 index=  1 ideals= 53
+m=    5 D=    -671 index=  1 ideals= 40
+m=    7 D=   -1319 index=  1 ideals= 31
+m=    9 D=   -2183 index=  1 ideals= 63
+m=   11 D=   -3263 index=  1 ideals= 30
+m=   13 D=   -4559 index=  1 ideals= 22
+m=   15 D=   -6071 index=  1 ideals= 93
+m=   17 D=   -7799 index=  1 ideals= 23
+m=   19 D=   -9743 index=  1 ideals= 17
+m=   21 D=  -11903 index=  1 ideals=103
+m=   23 D=  -14279 index=  1 ideals= 23
+m=   25 D=  -16871 index=  1 ideals= 40
+m=   27 D=  -19679 index=  1 ideals= 60
+m=   29 D=  -22703 index=  1 ideals= 27
+m=   31 D=  -25943 index=  1 ideals= 24
+m=  115 D=   -2951 index= 11 ideals= 42  index primes and residue degrees: 11 -> (1, 2)
+m=  127 D=   -3599 index= 11 ideals= 29  index primes and residue degrees: 11 -> (1, 1, 1)
+m=  193 D=   -5951 index= 13 ideals= 33  index primes and residue degrees: 13 -> (1, 1, 1)
+m=  461 D=  -10847 index= 23 ideals= 32  index primes and residue degrees: 23 -> (1, 1, 1)
+m=  483 D=  -37271 index= 13 ideals= 92  index primes and residue degrees: 13 -> (1, 1)
+m= 7629 D=  -76847 index=143 ideals= 96  index primes and residue degrees: 11 -> (1, 2), 13 -> (1, 1, 1)
+m=13921 D= -357383 index=121 ideals= 30  index primes and residue degrees: 11 -> (1, 2)
+23 cubic fields, 2242 local factors (p <= 509 and all polynomial discriminant divisors), 8 index cases
+Residue degrees: (1, 1): 39, (1, 1, 1): 353, (1, 2): 1081, (3,): 769
+4543765 HNF lattices, 1029 ideals, 1481 norm counts (1 <= n <= 64, index and squares of its prime divisors)
+All exact checks passed.

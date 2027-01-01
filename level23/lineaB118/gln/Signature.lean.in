@@ -1,0 +1,130 @@
+import lineaB118.Extraction
+
+/-!
+Parametric *test* of a projection of the external interface. All missing
+theorems are fields of the explicit Premises argument. No gln source is
+imported by this test, and no inhabitant of Premises is asserted.
+-/
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 4000000
+open NumberField Matrix IsDedekindDomain
+noncomputable section
+namespace Level23.LineB.Signature
+
+abbrev Qb := AlgebraicClosure ℚ
+abbrev Fld := IntermediateField ℚ Qb
+
+structure Place (E : Type) [Field E] where
+  ℓ : ℕ
+  [prime : Fact ℓ.Prime]
+  j : E →+* PadicAlgCl ℓ
+
+attribute [local instance] Place.prime
+
+structure Variety (E : Type) [Field E] where
+  Coh : ∀ v : Place E, ModuleCat.{0} (PadicAlgCl v.ℓ)
+  degree : ∀ v : Place E, ℤ → Submodule (PadicAlgCl v.ℓ) (Coh v)
+
+structure Motive (F : Fld) (E : Type) [Field E] where
+  X : Variety E
+  m : ℤ
+  π : ∀ v : Place E, X.Coh v →ₗ[PadicAlgCl v.ℓ] X.Coh v
+  ρ : ∀ v : Place E, Gal(Qb/F) → X.Coh v →ₗ[PadicAlgCl v.ℓ] X.Coh v
+
+variable {F : Fld} {E : Type} [Field E]
+
+def Motive.IsPart (M : Motive F E) (v : Place E) (w : ℤ) {n : ℕ}
+    (R : Gal(Qb/F) →* GL (Fin n) (PadicAlgCl v.ℓ)) : Prop :=
+  ∃ j : (Fin n → PadicAlgCl v.ℓ) →ₗ[PadicAlgCl v.ℓ] M.X.Coh v,
+    Function.Injective j ∧ j.range = (M.X.degree v (w - 2 * M.m)).map (M.π v) ∧
+    ∀ g x, j ((R g).val *ᵥ x) = M.ρ v g (j x)
+
+def IsIrreducible {G K : Type} [Group G] [Field K] {n : ℕ}
+    (R : G →* GL (Fin n) K) : Prop :=
+  0 < n ∧ ∀ W : Submodule K (Fin n → K),
+    (∀ g, ∀ x ∈ W, (R g).val *ᵥ x ∈ W) → W = ⊥ ∨ W = ⊤
+
+class Forms where
+  Carrier : Fld → ℕ → Type
+  unitarity : ∀ {k n}, Carrier k n → Prop
+  twist : ∀ {k n}, ℂ → Carrier k n → Carrier k n
+
+variable [Forms]
+structure Cusp (k : Fld) (n : ℕ) where
+  datum : Forms.Carrier k n
+def Cusp.Unitary {n : ℕ} (a : Cusp F n) := Forms.unitarity a.datum
+structure CF (k : Fld) where
+  rk : ℕ
+  positive : 0 < rk
+  f : Cusp k rk
+def normTwist (z : ℂ) (π : CF F) : CF F := ⟨π.rk, π.positive, ⟨Forms.twist z π.f.datum⟩⟩
+def twist (A : Multiset (CF F)) (w : ℤ) := A.map (normTwist ((w : ℂ) / 2))
+def IsUnitary (A : Multiset (CF F)) := ∀ π ∈ A, π.f.Unitary
+
+abbrev Pl (k : Fld) [NumberField k] := HeightOneSpectrum (𝓞 k)
+structure LocalFactors (k : Fld) [NumberField k] where
+  linv : Pl k → ℂ → ℂ
+  gamma : ℤ → ℂ → ℂ
+
+class Data [Forms] where
+  localLFactorInv : ∀ {k : Fld} [NumberField k], Multiset (CF k) → Pl k → ℂ → ℂ
+  inverseArchimedeanLFactor : ∀ {k : Fld}, Multiset (CF k) → ℂ → ℂ
+  shifts : ∀ {k : Fld}, Multiset (CF k) → Multiset ℂ
+  poles : ∀ {k : Fld}, Multiset (CF k) → Multiset ℝ
+  IsSerreFactors : ∀ {k : Fld} [NumberField k] {ℓ n : ℕ} [Fact ℓ.Prime],
+    (PadicAlgCl ℓ ≃+* ℂ) → (Gal(Qb/k) →* GL (Fin n) (PadicAlgCl ℓ)) → LocalFactors k → ℤ → Prop
+  HasArtinConductor : ∀ {k : Fld} {ℓ n : ℕ} [Fact ℓ.Prime],
+    (PadicAlgCl ℓ ≃+* ℂ) → (Gal(Qb/k) →* GL (Fin n) (PadicAlgCl ℓ)) → ℝ → Prop
+
+open Data
+variable [NumberField F] [Data]
+
+structure IsCompleted (D : LocalFactors F) (w : ℤ) (T : Multiset ℝ)
+    (N : ℝ) (η : ℂ) (Λ : ℂ → ℂ) : Prop where
+  completes : ∃ μ : Multiset ℂ,
+    (∀ z, (μ.map fun x => Complex.Gammaℝ (z+x)).prod = D.gamma w (z + w / 2)) ∧
+    Completed (fun p z => D.linv p (z + w / 2)) μ T N η (fun z => Λ (z + w / 2))
+
+structure IsLFunction (w : ℤ) (A : Multiset (CF F)) (D : LocalFactors F) (t : ℕ) : Prop where
+  automorphic : D.linv = localLFactorInv A
+  completed : ∃ N η Λ, IsCompleted D w (Multiset.replicate t 0) N η Λ
+  growth : ∃ L : ℂ → ℂ, Differentiable ℂ L ∧ ∀ s : ℂ, (w : ℝ) / 2 + 1 < s.re →
+    HasProd (fun p => (D.linv p s)⁻¹) (L s / (s - w / 2 - 1) ^ t)
+
+structure IsExact {ℓ n : ℕ} [Fact ℓ.Prime] (σ : PadicAlgCl ℓ ≃+* ℂ)
+    (R : Gal(Qb/F) →* GL (Fin n) (PadicAlgCl ℓ)) (A : Multiset (CF F)) (w : ℤ) : Prop where
+  rank : (A.map CF.rk).sum = n
+  tempered : IsUnitary (twist A w)
+
+structure IsGaloisSide {ℓ n : ℕ} [Fact ℓ.Prime] (w : ℤ) (A : Multiset (CF F))
+    (D : LocalFactors F) (t : ℕ) (σ : PadicAlgCl ℓ ≃+* ℂ)
+    (R : Gal(Qb/F) →* GL (Fin n) (PadicAlgCl ℓ)) : Prop where
+  compatible : IsExact σ R A w
+  cuspidal : A.card = 1 ↔ IsIrreducible R
+  factors : IsSerreFactors σ R D w
+  conductor (N η Λ) : IsCompleted D w (Multiset.replicate t 0) N η Λ → HasArtinConductor σ R N
+
+class Premises [Forms] [Data] : Prop where
+  serves {k : Fld} [NumberField k] {L : Type} [Field L] [NumberField L]
+    (M : Motive k L) (w : ℤ) (τ : L →+* ℂ) :
+    ∃ (A : Multiset (CF k)) (n : ℕ) (D : LocalFactors k) (t : ℕ), IsLFunction w A D t ∧
+    ∀ v : Place L, (∃ R, M.IsPart v w (n := n) R) ∧
+      ∀ (_c : Qb ≃ₐ[k] AlgebraicClosure k) (σ : PadicAlgCl v.ℓ ≃+* ℂ) R,
+        (∀ a, σ (v.j a) = τ a) → M.IsPart v w (n := n) R → IsGaloisSide w A D t σ R
+  choices {k : Fld} [NumberField k] {L : Type} [Field L] [NumberField L]
+    (_M : Motive k L) (_i : ℕ) (v : Place L) (τ : L →+* ℂ) :
+    ∃ σ : PadicAlgCl v.ℓ ≃+* ℂ, (∀ a, σ (v.j a) = τ a) ∧
+      Nonempty (Qb ≃ₐ[k] AlgebraicClosure k)
+  shift {k : Fld} [NumberField k] (A : Multiset (CF k)) (w : ℤ) (p : Pl k) (z : ℂ) :
+    localLFactorInv (twist A w) p z = localLFactorInv A p (z + w / 2)
+  pole {k : Fld} [NumberField k] {ℓ n : ℕ} [Fact ℓ.Prime] {σ : PadicAlgCl ℓ ≃+* ℂ}
+    {R : Gal(Qb/k) →* GL (Fin n) (PadicAlgCl ℓ)} {A : Multiset (CF k)} {w : ℤ}
+    {D : LocalFactors k} {T N η Λ} : IsExact σ R A w → IsSerreFactors σ R D w →
+      IsCompleted D w T N η Λ → T = poles (twist A w)
+  arch (k : Fld) [NumberField k] (A : Multiset (CF k)) : IsUnitary A →
+    (∀ s, ((shifts A).map fun x => (Complex.Gammaℝ (s + x))⁻¹).prod = inverseArchimedeanLFactor A s) ∧
+    ∀ μ T N η Λ, Completed (localLFactorInv A) μ T N η Λ → μ = shifts A
+
+variable [NumberField E] [hpkg : Premises]
+include hpkg

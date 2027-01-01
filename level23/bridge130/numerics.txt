@@ -1,0 +1,4 @@
+Exact moment and determinant checks: 1920 (sizes 0..5 with zero padding, j = -2..2).
+8 negative controls: the first d-1 traces do not suffice in general.
+36 products in the cubic character mod 7. Frobenius at 2 has exponent 1, inverse 2.
+147 checks on the squared conductor terms at level 23.

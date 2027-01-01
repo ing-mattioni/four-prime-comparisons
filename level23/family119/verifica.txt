@@ -1,0 +1,211 @@
+v1.19.0   Famiglia cubica e discesa dei proiettori
+Registro dei controlli sul materiale privato
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Base v1.18.0   0daf6ce772a36d5082197a5e0ea81015743d6157
+
+Esito sintetico
+
+91 moduli principali e aggregatore compilati con -DwarningAsError=true
+2 moduli conclusivi compilati con la teoria dei campi di classe
+890 + 5 = 895 dichiarazioni pubbliche nel nuovo audit
+1.397 costanti dei 91 moduli ricontrollate dal kernel di Lean
+7 moduli di teoria dei campi di classe ricompilati e ricontrollati
+81.940 coefficienti verificati separatamente su 20 parametri
+La revisione matematica umana indipendente rimane in attesa.
+
+1. Impronte della base preesistente
+SHA256SUMS   108 file   OK
+research/SHA256SUMS   55 file   OK
+private23/SHA256SUMS   71 file   OK
+unitary23/SHA256SUMS   113 file   OK
+principal23/SHA256SUMS   61 file   OK
+hzero23/SHA256SUMS   47 file   OK
+
+2. Compilazioni riuscite per i file finali
+Un passaggio completo in una directory di compilazione separata,
+senza oggetti preesistenti dei nuovi moduli. La base v1.18.0 e Mathlib
+erano già compilate. Il secondo audit e il replay hanno restituito
+gli stessi risultati del primo controllo.
+python3 -B family119/verify.py --jobs 3
+
+Compiled Level23.DescentNil
+Compiled Level23.FamAdeleLevel
+Compiled Level23.DescentScalar
+Compiled Level23.DescentSummands
+Compiled Level23.FamArithmetic
+Compiled Level23.DescentCriterion
+Compiled Level23.DescentObstruction
+Compiled Level23.DescentFinite
+Compiled Level23.DescentReciprocity
+Compiled Level23.FamAdeleLift
+Compiled Level23.FamAnalytic
+Compiled Level23.FamConstantWhittaker
+Compiled Level23.FamGeomField
+Compiled Level23.FamGeomShape
+Compiled Level23.FamGeomScheme
+Compiled Level23.FamGeomDescent
+Compiled Level23.FamAdeleStrong
+Compiled Level23.FamGeomSimple
+Compiled Level23.FamLatticeEmbedding
+Compiled Level23.FamAdeleTopology
+Compiled Level23.FamLatticeCount
+Compiled Level23.FamGeomAll
+Compiled Level23.FamAdeleCenter
+Compiled Level23.FamLatticeBinary
+Compiled Level23.FamConstantMean
+Compiled Level23.FamAdeleCharacter
+Compiled Level23.FamConstant
+Compiled Level23.FamLatticeDiscr
+Compiled Level23.FamAdeleOmega
+Compiled Level23.FamLocalBase
+Compiled Level23.FamConstantExpansion
+Compiled Level23.FamAdeleFinite
+Compiled Level23.FamLocalCharacters
+Compiled Level23.FamConstantFaithful
+Compiled Level23.FamAdeleProperties
+Compiled Level23.FamLocalDet
+Compiled Level23.FamLocalFrob
+Compiled Level23.FamAdeleResidue
+Compiled Level23.FamLocalGauss
+Compiled Level23.FamLocalJacobi
+Compiled Level23.FamAdeleRamified
+Compiled Level23.FamLocalNorm
+Compiled Level23.FamLocalSplit
+Compiled Level23.FamOld
+Compiled Level23.FamLocalScale
+Compiled Level23.FamLocalMain
+Compiled Level23.FamPoissonBound
+Compiled Level23.FamLocalCRT
+Compiled Level23.FamLocalGaussPrime
+Compiled Level23.FamLocalOrder
+Compiled Level23.FamPoisson
+Compiled Level23.FamPoissonShiftBound
+Compiled Level23.FamPoissonShift
+Compiled Level23.FamLocalNebentypus
+Compiled Level23.FamConstantSharp
+Compiled Level23.FamPoissonResidue
+Compiled Level23.FamLocalRatio
+Compiled Level23.FamPoissonRational
+Compiled Level23.FamSieve
+Compiled Level23.FamCoefficients
+Compiled Level23.FamTheta
+Compiled Level23.FamMellin
+Compiled Level23.FamHecke
+Compiled Level23.FamBinary
+Compiled Level23.FamCompletion
+Compiled Level23.FamCuspLaw
+Compiled Level23.FamClassSum
+Compiled Level23.FamGaussSupport
+Compiled Level23.FamCuspRoute
+Compiled Level23.FamThetaLaw
+Compiled Level23.FamRational
+Compiled Level23.FamCuspLimit
+Compiled Level23.FamLatticeTheta
+Compiled Level23.FamThetaLawFricke
+Compiled Level23.FamCuspHecke
+Compiled Level23.FamBound
+Compiled Level23.FamThetaLawSlash
+Compiled Level23.FamCuspVanishing
+Compiled Level23.FamModular
+Compiled Level23.FamThetaLawGamma
+Compiled Level23.FamThetaLawGammaZero
+Compiled Level23.FamSystem
+Compiled Level23.FamClassical
+Compiled Level23.FamDistinct
+Compiled Level23.FamComparison
+Compiled Level23.FamConstantFamily
+Compiled Level23.FamDistinctLinear
+Compiled Level23.FamExamples
+Compiled Level23.FamPrimitive
+Compiled Level23.FamNew
+Compiled Level23.FamTheorem
+Compiled Level23Family
+
+3. Audit, replay cumulativo e controlli aritmetici
+Verified 890 named declarations in 91 modules.
+Distinct names in the report: 890
+Kernel replay passed for 1397 distinct constants from 91 modules.
+Cubic Euler recurrence vs reduced binary forms, exact integer arithmetic
+m=  1 N=   23 index= 1 classes=  3 candidates=1
+m=  3 N=  239 index= 1 classes= 15 candidates=1
+m=  5 N=  671 index= 1 classes= 30 candidates=1
+m=  7 N= 1319 index= 1 classes= 45 candidates=1
+m=  9 N= 2183 index= 1 classes= 42 candidates=1
+m= 11 N= 3263 index= 1 classes= 48 candidates=1
+m= 13 N= 4559 index= 1 classes= 72 candidates=1
+m= 15 N= 6071 index= 1 classes= 96 candidates=1
+m= 17 N= 7799 index= 1 classes= 96 candidates=1
+m= 19 N= 9743 index= 1 classes=105 candidates=1
+m= 21 N=11903 index= 1 classes= 81 candidates=1
+m= 23 N=14279 index= 1 classes=156 candidates=1
+m= 25 N=16871 index= 1 classes=159 candidates=1
+m= 27 N=19679 index= 1 classes=162 candidates=4
+m= 29 N=22703 index= 1 classes=108 candidates=1
+m= 31 N=25943 index= 1 classes=111 candidates=1
+m=115 N= 2951 index=11 classes= 54 candidates=1
+  index prime 11, distinct roots 2, a_p 0, det -1
+m=127 N= 3599 index=11 classes= 66 candidates=1
+  index prime 11, distinct roots 2, a_p 2, det 1
+m=193 N= 5951 index=13 classes= 90 candidates=1
+  index prime 13, distinct roots 2, a_p 2, det 1
+m=461 N=10847 index=23 classes= 63 candidates=1
+  index prime 23, distinct roots 2, a_p 2, det 1
+20 parameters, 564 primes through 4096, 81940 coefficients including constant terms, one matching kernel per parameter.
+
+4. Dipendenza HeckeArtin
+È stata riutilizzata la ricostruzione verificata in precedenza, con 22.907
+dichiarazioni (research/replay.txt). Sono state ricontrollate l'impronta del
+flusso decompresso e le prove compilate tramite leanchecker.
+SHA256  65330f4a561f611b2ae694fea647bb7bf1b84dab7fa06468d1b3395bf4acb100  HeckeArtin.solution.ndjson
++ leanchecker -v ERHCompat HAProof HeckeArtin
+replaying HeckeArtin
+replaying HAProof
+replaying ERHCompat
+HeckeArtin dependency kernel replay passed.
+
+5. Teoria dei campi di classe
+Reusing previously verified HeckeArtin dependency in [HeckeArtin]
++ lean -DwarningAsError=true -o GlobalCFT.olean GlobalCFT.lean
++ lean -DwarningAsError=true -o LocalCFT.olean LocalCFT.lean
++ lean -DwarningAsError=true -o IdealCFT.olean IdealCFT.lean
++ lean -DwarningAsError=true -o FrobeniusCFT.olean FrobeniusCFT.lean
++ lean -DwarningAsError=true -o ClassTransfer.olean ClassTransfer.lean
++ lean -DwarningAsError=true -o HeckeStrip.olean HeckeStrip.lean
++ lean -DwarningAsError=true -o IdelicResults.olean IdelicResults.lean
++ lean -DwarningAsError=true Audit.lean
+Verified 79 named declarations in 7 modules.
+'HA34.OAI.NumberTheory.ExtendedRiemannHypothesis.classFieldTheory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HA34.OAI.NumberTheory.ExtendedRiemannHypothesis.exists_heckeLFunction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Level23.Inductor.oriented_reciprocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicInduction.arithmetic_correspondence' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v GlobalCFT LocalCFT IdealCFT FrobeniusCFT ClassTransfer HeckeStrip IdelicResults
+replaying IdelicResults
+replaying HeckeStrip
+replaying ClassTransfer
+replaying FrobeniusCFT
+replaying IdealCFT
+replaying LocalCFT
+replaying GlobalCFT
+CFT verification complete.
+
+6. Teorema conclusivo
+Le esecuzioni nel progetto e nella nuova cartella di compilazione
+hanno prodotto registri identici.
++ lean -DwarningAsError=true -o FamilyTransfer.olean FamilyTransfer.lean
++ lean -DwarningAsError=true -o FamilyReciprocity.olean FamilyReciprocity.lean
++ lean -DwarningAsError=true AuditExternal.lean
+FamilyTransfer Level23.Artin.CubicFamily.family_system [propext, Classical.choice, Quot.sound]
+FamilyTransfer Level23.Artin.CubicFamily.transfer [propext, Classical.choice, Quot.sound]
+FamilyReciprocity Level23.Artin.CubicFamily.theta_reciprocity [propext, Classical.choice, Quot.sound]
+FamilyReciprocity Level23.Artin.CubicFamily.infinite_reciprocity [propext, Classical.choice, Quot.sound]
+FamilyReciprocity Level23.Artin.CubicFamily.family119 [propext, Classical.choice, Quot.sound]
+Verified 5 named declarations in 2 modules.
+'Level23.Artin.CubicFamily.family119' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v FamilyTransfer FamilyReciprocity
+replaying FamilyReciprocity
+replaying FamilyTransfer
+Final family verification complete.

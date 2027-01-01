@@ -1,0 +1,29 @@
+S3: all 6 actions, 72 rank-two projectors, 24 rational image lines on the multiplicity space
+m=    1 D=     -23 index=  1 ramified=[23] ideal count up to 256=72
+m=    3 D=    -239 index=  1 ramified=[239] ideal count up to 256=746
+m=    5 D=    -671 index=  1 ramified=[11, 61] ideal count up to 256=314
+m=    7 D=   -1319 index=  1 ramified=[1319] ideal count up to 256=170
+m=    9 D=   -2183 index=  1 ramified=[37, 59] ideal count up to 256=1026
+m=   11 D=   -3263 index=  1 ramified=[13, 251] ideal count up to 256=219
+m=   13 D=   -4559 index=  1 ramified=[47, 97] ideal count up to 256=161
+m=   15 D=   -6071 index=  1 ramified=[13, 467] ideal count up to 256=2240
+m=   17 D=   -7799 index=  1 ramified=[11, 709] ideal count up to 256=128
+m=   19 D=   -9743 index=  1 ramified=[9743] ideal count up to 256=72
+m=   21 D=  -11903 index=  1 ramified=[11903] ideal count up to 256=1518
+m=   23 D=  -14279 index=  1 ramified=[109, 131] ideal count up to 256=98
+m=   25 D=  -16871 index=  1 ramified=[16871] ideal count up to 256=392
+m=   27 D=  -19679 index=  1 ramified=[11, 1789] ideal count up to 256=974
+m=   29 D=  -22703 index=  1 ramified=[73, 311] ideal count up to 256=96
+m=   31 D=  -25943 index=  1 ramified=[25943] ideal count up to 256=84
+m=  115 D=   -2951 index= 11 ramified=[13, 227] ideal count up to 256=359
+m=  127 D=   -3599 index= 11 ramified=[59, 61] ideal count up to 256=161
+m=  193 D=   -5951 index= 13 ramified=[11, 541] ideal count up to 256=239
+m=  461 D=  -10847 index= 23 ramified=[10847] ideal count up to 256=84
+m=  483 D=  -37271 index= 13 ramified=[13, 47, 61] ideal count up to 256=1793
+m= 7629 D=  -76847 index=143 ramified=[76847] ideal count up to 256=984
+m=13921 D= -357383 index=121 ramified=[13, 37, 743] ideal count up to 256=156
+23 splitting fields, 2242 sextic factors (p <= 509 and all polynomial discriminant divisors)
+Index cases=8, ramified cases with maximality certificate=39, both=1
+Sextic residue degrees: (1, 1, 1): 39, (1, 1, 1, 1, 1, 1): 353, (2, 2, 2): 1081, (3, 3): 769
+5888 Dirichlet coefficient comparisons, 1 <= n <= 256
+All exact checks passed.

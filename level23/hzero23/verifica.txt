@@ -1,0 +1,106 @@
+Reciprocità in grado zero per la cubica di livello 23 · v1.18.0 privata
+31 dicembre 2026
+
+Direzione della ricerca di Claudio Mattioni. Formalizzazione e verifiche con OpenAI Codex.
+Base locale v1.17.0, commit 203dd2a. Revisione matematica umana indipendente in attesa.
+
+1. Risultato per il campo cubico
+
+Level23.ArtinMotive.Geometry.level23_h0 riguarda tutte le sottorappresentazioni
+irriducibili di H⁰ del campo cubico, nel modello di Artin delle funzioni sui
+punti geometrici. Usa i modelli automorfi concreti definiti in HZeroModels.
+Le uguaglianze ordinarie e completate sono meromorfe, con peso motivico zero.
+La costruzione è indipendente dal progetto esterno gln.
+
+2. Verifica delle prove locali
+
+Tutte le 408 impronte dei cinque manifesti della base già compilata coincidono.
+Lean 4.35.0, revisione eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Mathlib v4.35.0.
+Il comando python3 -B hzero23/verify.py --jobs 3 ha compilato i 26 moduli nuovi
+(2.990 righe) e l'aggregatore Level23HZero.lean con -DwarningAsError=true.
+La fase di controllo è stata ripetuta anche con --audit-only.
+
+Il controllo ha registrato 387 dichiarazioni con nomi distinti. I soli assiomi
+ammessi sono propext, Classical.choice e Quot.sound. Nessun sorry o assioma
+aggiuntivo rilevato nei moduli verificati. Il registro è in hzero23/audit.txt.
+Il secondo passaggio del kernel ha ricontrollato 622 costanti distinte, comprese
+quelle ausiliarie e private, a partire dai soli import esterni ai 26 moduli.
+Entrambi i passaggi usano lo stesso kernel di Lean.
+
+3. Test numerici indipendenti dalle prove
+
+Quattro idempotenti fra 169 matrici candidate, verificati sulle sei permutazioni.
+Polinomi locali confrontati per tutti i 9.592 primi fino a 100.000, incluso 23.
+Conteggio diretto aggiuntivo delle radici per i 669 primi fino a 5.000.
+Confronto dei primi 100.000 coefficienti della serie degli ideali con la
+convoluzione calcolata dalla serie eta. Verifiche numeriche della normalizzazione
+gamma in 80 punti e del cambio di variabile del conduttore in 1.680 casi.
+Tolleranza relativa 2e-14 per questi ultimi test in virgola mobile.
+Nessuna discrepanza. I test finiti affiancano le dimostrazioni Lean.
+
+4. Linea B
+
+Level23.LineB.conditional_reciprocity è dimostrato sotto ipotesi esplicite
+in peso arbitrario. In particolare resta da giustificare in generale il passaggio
+dalla semplicità motivica all'irriducibilità della realizzazione. Nel caso cubico
+all_auxiliary_primes dimostra direttamente l'irriducibilità per ogni ℓ.
+
+Verificati separatamente i tre risultati di lineaB118/gln/contract.txt
+su un'interfaccia ridotta con premesse esplicite. Per Weight.lean.in è stata
+controllata la sintassi. L'elaborazione con gli import nativi rimane aperta.
+L'analisi statica di constantterm/gln, revisione
+2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474, ha riprodotto le impronte e i
+conteggi di lineaB118/sources.txt. Gli import del candidato raggiungono
+73.329 moduli interni stimati sui 129.496 esaminati. Il progetto esterno
+richiede Lean 4.34.1 e la propria versione di Mathlib.
+
+Le prove di gln non sono state ricompilate né ricontrollate integralmente qui.
+L'export descritto in https://math.mit.edu/~drew/gln/ occupa 12,2 GB compressi
+e 99,7 GB decompressi. I consumi dichiarati sono 70–90 GB di memoria per i due
+verificatori alternativi e 105–135 GB per il kernel di Lean. La macchina locale
+disponeva di 16 GiB di RAM e di circa 2 GiB liberi sul disco. Dettagli sulle
+ipotesi matematiche e sulle verifiche riproducibili in lineaB118/README.md.
+
+5. Output della compilazione e delle verifiche locali
+
+Compiled Level23.HZeroContinuation
+Compiled Level23.HZeroProjectors
+Compiled Level23.HZeroArtin
+Compiled Level23.HZeroCuspSection
+Compiled Level23.HZeroAlgebraImages
+Compiled Level23.HZeroLine
+Compiled Level23.HZeroRealization
+Compiled Level23.HZeroCuspAction
+Compiled Level23.HZeroPlane
+Compiled Level23.HZeroRealizationImage
+Compiled Level23.HZeroRealizationTensor
+Compiled Level23.HZeroCuspStrong
+Compiled Level23.HZeroScheme
+Compiled lineaB118.Extraction
+Compiled Level23.HZeroCusp
+Compiled Level23.HZeroShift
+Compiled Level23.HZeroSchemeProjective
+Compiled Level23.HZeroNumerators
+Compiled Level23.HZeroModels
+Compiled Level23.HZeroSchemeImages
+Compiled Level23.HZeroConditional
+Compiled Level23.HZeroReciprocity
+Compiled Level23.HZeroZeta
+Compiled Level23.HZeroTheorem
+Compiled Level23.HZeroAdic
+Compiled Level23.HZeroConvention
+Compiled Level23HZero
+Verified 387 named declarations in 26 modules.
+Distinct names in the report: 387
+Kernel replay passed for 622 distinct constants from 26 modules.
+Rational projectors on grid 169, idempotents 4, permutations 6
+Primes 9592 direct root counts 669 bound 100000
+Residue degrees and counts [((1, 1), 1), ((1, 1, 1), 1567), ((1, 2), 4823), ((3,), 3201)]
+Ideal coefficients versus zeta times eta 100000
+Gamma scale 80 values, conductor shifts 1680, tolerance 2e-14
+Discrepancies 0
+Native adapter parsed only. No gln proof was checked here.
+'Level23.LineB.Signature.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.LineB.Signature.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.LineB.Signature.for_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+Projected signatures only. Premises supplied as arguments. No gln imports.

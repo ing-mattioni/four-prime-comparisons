@@ -1,0 +1,97 @@
+Serie principali p-adiche di livello 23 · v1.17.0 privata
+31 dicembre 2026
+
+Direzione della ricerca di Claudio Mattioni. Formalizzazione e verifiche con OpenAI Codex.
+Base locale v1.16.0, commit 222fe95. Revisione umana indipendente in attesa.
+
+Esito delle verifiche
+
+I quattro manifesti della base già compilata sono stati verificati con sha256sum.
+Tutte le 347 impronte coincidono. Le dipendenze sono quelle del progetto con
+Lean 4.35.0 e Mathlib v4.35.0.
+
+Il comando python3 -B principal23/verify.py --jobs 3 ha ricompilato i 50 moduli
+matematici (4.436 righe) e l'aggregatore Level23Principal.lean (51 righe)
+con -DwarningAsError=true. In aggiunta sono stati ricontrollati i 12 sorgenti
+in cui erano stati eliminati spazi a fine riga. Nessun errore o avviso.
+
+L'audit ha registrato 498 dichiarazioni con nomi distinti. Le dipendenze
+assiomatiche sono contenute in {propext, Classical.choice, Quot.sound}.
+Nessun sorry e nessun assioma aggiuntivo. Dettagli in principal23/audit.txt.
+
+Il kernel di Lean ha ricontrollato 791 costanti distinte dei 50 moduli,
+incluse costanti ausiliarie e private, a partire dagli import esterni.
+Questo secondo controllo usa il medesimo kernel di Lean.
+
+Il test aritmetico ha confrontato 58.944 medie ai primi non ramificati
+(1.228 primi fino a 10.000, 24 esponenti, due ordinamenti). Ha inoltre
+enumerato 6.703.361 righe su 1.310 quozienti proiettivi. A 23 il test
+ha esaminato 610.560 righe contando entrambi gli ordinamenti e gli
+esponenti da 0 a 3. Nessuna discrepanza. Le prove Lean valgono per ogni
+primo, compreso 23, indipendentemente da questi intervalli di test.
+
+La guida principal23/README.md spiega come riprodurre le verifiche.
+Il manifesto principal23/SHA256SUMS copre anche il presente registro.
+
+Registro del comando di verifica
+
+Compiled Level23.PSBallPartition
+Compiled Level23.PSBallChart
+Compiled Level23.PSChar
+Compiled Level23.PSBorel
+Compiled Level23.PSBallPiece
+Compiled Level23.PSMeasure
+Compiled Level23.PSCells
+Compiled Level23.PSBall
+Compiled Level23.PSCharUnits
+Compiled Level23.PSMeasureSwap
+Compiled Level23.PSMeasureI
+Compiled Level23.PSCharBuild
+Compiled Level23.PSSection
+Compiled Level23.PSMeasureCosets
+Compiled Level23.PSCharClass
+Compiled Level23.PSFixed
+Compiled Level23.PSMeasureAverage
+Compiled Level23.PSEuler
+Compiled Level23.PSCut
+Compiled Level23.PSHecke
+Compiled Level23.PSConductor
+Compiled Level23.PSCyclic
+Compiled Level23.PSMeasureInvariant
+Compiled Level23.PSNorm
+Compiled Level23.PSAdmissible
+Compiled Level23.PSHilbert
+Compiled Level23.PSSphericalIndependent
+Compiled Level23.PSMeasureMass
+Compiled Level23.PSLevelSum
+Compiled Level23.PSAction
+Compiled Level23.PSEigen
+Compiled Level23.PSHilbertAdmissible
+Compiled Level23.PSFrickeConjugation
+Compiled Level23.PSIrreducible
+Compiled Level23.PSTotal
+Compiled Level23.PSFricke
+Compiled Level23.PSRepresentation
+Compiled Level23.PSComparison
+Compiled Level23.PSInduction
+Compiled Level23.PSTwist
+Compiled Level23.PSGlobal
+Compiled Level23.PSReverseSmooth
+Compiled Level23.PSReverseCoeff
+Compiled Level23.PSGlobalAction
+Compiled Level23.PSReverseSimple
+Compiled Level23.PSReverseComparison
+Compiled Level23.PSImage
+Compiled Level23.PSSmoothTarget
+Compiled Level23.PSBridge
+Compiled Level23.PSAllPrimes
+Compiled Level23Principal
+Verified 498 named declarations in 50 modules.
+Distinct names in the report: 498
+Kernel replay passed for 791 distinct constants from 50 modules.
+Good primes 1228 bound 10000 by root count [(0, 408), (1, 627), (3, 193)]
+Unramified compact averages, both orderings 58944
+Unramified explicit projective quotients 1310 rows enumerated 6703361
+At 23, rows with ordering 610560 exponents 0 to 3
+Both masses 1/24, scaled diagonal coefficients 1, Weyl coefficients 0
+Discrepancies 0

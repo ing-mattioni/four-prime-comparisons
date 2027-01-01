@@ -1,0 +1,28 @@
+Both rational projectors, ranks, orthogonality and traces under all 6 permutations: OK
+m=    1 D=     -23 index=  1 ideals= 26
+m=    3 D=    -239 index=  1 ideals= 53
+m=    5 D=    -671 index=  1 ideals= 40
+m=    7 D=   -1319 index=  1 ideals= 31
+m=    9 D=   -2183 index=  1 ideals= 63
+m=   11 D=   -3263 index=  1 ideals= 30
+m=   13 D=   -4559 index=  1 ideals= 22
+m=   15 D=   -6071 index=  1 ideals= 93
+m=   17 D=   -7799 index=  1 ideals= 23
+m=   19 D=   -9743 index=  1 ideals= 17
+m=   21 D=  -11903 index=  1 ideals=103
+m=   23 D=  -14279 index=  1 ideals= 23
+m=   25 D=  -16871 index=  1 ideals= 40
+m=   27 D=  -19679 index=  1 ideals= 60
+m=   29 D=  -22703 index=  1 ideals= 27
+m=   31 D=  -25943 index=  1 ideals= 24
+m=  115 D=   -2951 index= 11 ideals= 42  index primes and residue degrees: 11 -> (1, 2)
+m=  127 D=   -3599 index= 11 ideals= 29  index primes and residue degrees: 11 -> (1, 1, 1)
+m=  193 D=   -5951 index= 13 ideals= 33  index primes and residue degrees: 13 -> (1, 1, 1)
+m=  461 D=  -10847 index= 23 ideals= 32  index primes and residue degrees: 23 -> (1, 1, 1)
+m=  483 D=  -37271 index= 13 ideals= 92  index primes and residue degrees: 13 -> (1, 1)
+m= 7629 D=  -76847 index=143 ideals= 96  index primes and residue degrees: 11 -> (1, 2), 13 -> (1, 1, 1)
+m=13921 D= -357383 index=121 ideals= 30  index primes and residue degrees: 11 -> (1, 2)
+23 cubic fields, 2242 local factors (p <= 509 and all polynomial discriminant divisors), 8 index cases
+Residue degrees: (1, 1): 39, (1, 1, 1): 353, (1, 2): 1081, (3,): 769
+4543765 HNF lattices, 1029 ideals, 1481 norm counts (1 <= n <= 64, index and squares of its prime divisors)
+All exact checks passed.

@@ -1,0 +1,4 @@
+m=115, D=-2951, root counts=(2, 12, 1), trace=0, projective counts=(0, 732)
+m=127, D=-3599, root counts=(2, 12, 23), trace=2, projective counts=(72, 732)
+Both ramified uniformizer values at level 671 are -1.
+Distinguished 67 degree multisets of total size at most 8 in each of 12 tests.

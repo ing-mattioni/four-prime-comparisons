@@ -1,0 +1,113 @@
+Revision a2bbc6fd79ca59f967fa6599169d1e688ca75185
+Lean leanprover/lean4:v4.34.1
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+Name | modules | lines | bytes | SHA-256 over sorted source digests and module names | missing local imports | possible markers
+HeckeRiemannHypothesis 13814 1674593 64289741 e2b5ee3963d7f5648c0a7248b8f7c371e8800ba4d3da8d8169bd1ef86c36f1f1 missing project imports 0 flags {'admit': 3}
+UnramifiedFontaineMazur 15917 1969251 75940471 f2ab5c7f5482c4bc5dae3100f4284a7271a23e3297b14880e882ed9633407adc missing project imports 0 flags {'admit': 22}
+GeneralizedRamanujan 35545 3955616 150373690 877ab9446884110b5005f4dde04df991270c8e95d1414bed0f65676ce2bdaada missing project imports 0 flags {'admit': 57}
+GrandRiemannHypothesis 35546 3955683 150377044 adf1b50baa724347af9fb127a49f0c888a9e33f436ce5a0201adb050bbf9dd04 missing project imports 0 flags {'admit': 57}
+StrongArtin 36681 4085042 155386902 1a0bf5bac31f004558813863c966986132a7497a25f69e95c0f9b5cf15a4bd34 missing project imports 0 flags {'admit': 59}
+LanglandsFunctoriality 36675 4084287 155358425 4a31679c1026b9dcd3bdce9f4a53c7f506f7e0594e8b6c78736d63da79ed7d4c missing project imports 0 flags {'admit': 59}
+GlobalLanglandsGroup 36681 4085095 155389541 e1647865278f352814ac88e0b5a93f855c55cb4ceed2ab06a72d6c8f18b39e2a missing project imports 0 flags {'admit': 59}
+WeightMonodromy 44460 5127313 195608281 f30cf9744009dc2163414f1605fac916181861a8d4bb46fc22800aa9f4bfdd26 missing project imports 0 flags {'admit': 78}
+GaloisReciprocity 44539 5135894 195950375 8a72e1b21cee9888095bb9b7be2b3bfdf47c8e11af355047eb052f01a0651fbe missing project imports 0 flags {'admit': 78}
+HasseWeil 45515 5268496 200921780 d719091e906a97be471d7c9df5950df92790758cf6f6a56f187d2c3fc11218af missing project imports 0 flags {'admit': 78}
+BlochKato 52763 6126479 233254279 f57f0686f00f7c671e120f4e0cbaed152d98abf2d7b0fe0f445f04b39d31c670 missing project imports 0 flags {'admit': 83}
+11-combined 53886 6275034 238850007 a5e4c26e0eaf614e435cab658cae79ecb77768fcbc36551b8a9e86fc4f98503c missing project imports 0 flags {'admit': 83}
+with-internal-results 53886 6275034 238850007 a5e4c26e0eaf614e435cab658cae79ecb77768fcbc36551b8a9e86fc4f98503c missing project imports 0 flags {'admit': 83}
+scan OAI.NumberTheory.Langlands.AR.Series [('admit', 3)]
+scan OAI.NumberTheory.Langlands.AR.Series.SeriesDegree [('admit', 1)]
+scan OAI.NumberTheory.Langlands.AR.UltraClosure [('admit', 3)]
+scan OAI.NumberTheory.Langlands.ArithmeticIntersections.Measurements.Entropy.Desk.StageBase [('admit', 1)]
+scan OAI.NumberTheory.Langlands.ArithmeticIntersections.Measurements.Entropy.Desk.Start [('admit', 1)]
+scan OAI.NumberTheory.Langlands.ArithmeticIntersections.Measurements.Entropy.Literal.Treasury [('admit', 1)]
+scan OAI.NumberTheory.Langlands.ArithmeticShtukas.Alps.CrosswindLift [('admit', 1)]
+scan OAI.NumberTheory.Langlands.ArithmeticShtukas.Gov.Matinee [('admit', 1)]
+scan OAI.NumberTheory.Langlands.ArithmeticShtukas.Gov.Radiant.Pride [('admit', 1)]
+scan OAI.NumberTheory.Langlands.ArithmeticShtukas.Podium.Vernier [('admit', 1)]
+scan OAI.NumberTheory.Langlands.ArithmeticShtukas.Service.Admission [('admit', 1)]
+scan OAI.NumberTheory.Langlands.ArithmeticShtukas.Till.Playbill [('admit', 1)]
+scan OAI.NumberTheory.Langlands.ArithmeticShtukas.Vice.PayLaw.PayClosure [('admit', 1)]
+scan OAI.NumberTheory.Langlands.BlochKato.TP.CMP.Cello.Terrain [('admit', 3)]
+scan OAI.NumberTheory.Langlands.BlochKato.TP.SlotProof [('admit', 2)]
+scan OAI.NumberTheory.Langlands.FundamentalCurve.Toric.EchoPack [('admit', 1)]
+scan OAI.NumberTheory.Langlands.FundamentalCurve.Toric.Shift.Funds [('admit', 1)]
+scan OAI.NumberTheory.Langlands.LMS.ScreenProof.Camera.Film [('admit', 3)]
+scan OAI.NumberTheory.Langlands.LatticeModifications.Author.Album.Reel [('admit', 1)]
+scan OAI.NumberTheory.Langlands.LatticeModifications.Author.Album.Snap.Photo.Shoot [('admit', 1)]
+scan OAI.NumberTheory.Langlands.LatticeModifications.Author.ClerkProof [('admit', 1)]
+scan OAI.NumberTheory.Langlands.LatticeModifications.Author.PrintProof [('admit', 1)]
+scan OAI.NumberTheory.Langlands.LatticeModifications.Crest.Arrival [('admit', 5)]
+scan OAI.NumberTheory.Langlands.LatticeModifications.Cuisine.Flight.Valid.Arm [('admit', 2)]
+scan OAI.NumberTheory.Langlands.LatticeModifications.Cuisine.Hiring [('admit', 2)]
+scan OAI.NumberTheory.Langlands.LatticeModifications.Cuisine.Quest.Belt [('admit', 2)]
+scan OAI.NumberTheory.Langlands.LatticeModifications.Cuisine.Quest.Sheath [('admit', 3)]
+scan OAI.NumberTheory.Langlands.LatticeModifications.Cuisine.Wage.Issue [('admit', 2)]
+scan OAI.NumberTheory.Langlands.LatticeModifications.Emission.BareBase [('admit', 1)]
+scan OAI.NumberTheory.Langlands.LatticeModifications.Emission.Hem [('admit', 2)]
+scan OAI.NumberTheory.Langlands.LatticeModifications.Emission.Landing [('admit', 1)]
+scan OAI.NumberTheory.Langlands.LatticeModifications.Emission.Lot [('admit', 2)]
+scan OAI.NumberTheory.Langlands.LatticeModifications.Emission.Proud [('admit', 3)]
+scan OAI.NumberTheory.Langlands.LatticeModifications.Emission.Years.Age.RotateId [('admit', 1)]
+scan OAI.NumberTheory.Langlands.LatticeModifications.Evenfall [('admit', 1)]
+scan OAI.NumberTheory.Langlands.LatticeModifications.Pin.Recital [('admit', 4)]
+scan OAI.NumberTheory.Langlands.LatticeModifications.Point.Antenna.Ballet [('admit', 4)]
+scan OAI.NumberTheory.Langlands.LatticeModifications.TackPackMotor [('admit', 1)]
+scan OAI.NumberTheory.Langlands.LatticeModifications.Theme.Show.Welcome [('admit', 1)]
+scan OAI.NumberTheory.Langlands.LatticeModifications.Tiny.Encore [('admit', 3)]
+scan OAI.NumberTheory.Langlands.LatticeModifications.Tiny.Queue [('admit', 1)]
+scan OAI.NumberTheory.Langlands.LatticeModifications.Tiny.Theorem [('admit', 1)]
+scan OAI.NumberTheory.Langlands.LatticeModifications.Trundle [('admit', 1)]
+scan OAI.NumberTheory.Langlands.Space [('admit', 1)]
+scan OAI.NumberTheory.Langlands.WeightMonodromy.Restr.Packet.Capacity [('admit', 2)]
+scan OAI.NumberTheory.Langlands.WeightMonodromy.Restr.Packet.Sweep [('admit', 4)]
+scan OAI.NumberTheory.Langlands.WeightMonodromy.Restr.Packet.Sweep.SweepDigits [('admit', 2)]
+Scanned file count 350086
+11 signatures and configurations OK. Static scan only. No kernel verdict.
+ee2f81ab1be7ff247cf2079013d5cdd916b5e0dd40c36e04d49225813ea22d49 ComparatorChallenges/BlochKato.json
+4d2d31ec19c5b59f7d50850e6bf88368230e76e3a1fd1643d73288bb3342bf40 ComparatorChallenges/BlochKato.lean
+27e72380f19003761f49a557c87b288fbf2c9a0a775a6abf02d05072f36630b8 ComparatorChallenges/GaloisReciprocity.json
+4bf6ea44f27464825d9d4738868388400775ce05d9e5c2f7d7ce43624eed5896 ComparatorChallenges/GaloisReciprocity.lean
+61e66447a58701a96e6c0381e3f983c4a3dfb1dbefd0d31c9de9b2f00db8214e ComparatorChallenges/GeneralizedRamanujan.json
+b5d0f473cce9b84d9894c9f76928e4e9be0cb47698721013b0c384c4da17aacc ComparatorChallenges/GeneralizedRamanujan.lean
+d45a56701caeb05cde23b72ab7292b75969cf0b4a5e8b9c5f2794d6818eae64b ComparatorChallenges/GlobalLanglandsGroup.json
+3dc411a4bc0aa4fd4afdb1e57e5889a94f8d395cbdcc03105b63e1ac81039c19 ComparatorChallenges/GlobalLanglandsGroup.lean
+0357f5462e6d6d4080c208a87a033b295d1efa7b6b6e3b29d01ac2913aeb04c2 ComparatorChallenges/GrandRiemannHypothesis.json
+35b28e01fdf53bb6660f08b9fb4296f437a0c586e1113510d15f21ab74816754 ComparatorChallenges/GrandRiemannHypothesis.lean
+26f4da4afa7a75cbd544d741b17ffb860fab1c2a66b4b78bf64174a677b75058 ComparatorChallenges/HasseWeil.json
+4f4e861e4068e6997101ebb34d3d2c8da812bbefb82ea1ac5b198bacfc72eb27 ComparatorChallenges/HasseWeil.lean
+9dde17b4fe9c6b8088b48f341a22531c1fe3ba10a8ecbff6079f9ece021e8aa3 ComparatorChallenges/HeckeRiemannHypothesis.json
+0baf899508a08007ca4d859082c5676056c00d4eed6472b631b75cd342f64d52 ComparatorChallenges/HeckeRiemannHypothesis.lean
+10689e7e8c24a751d6a6e6335602135122630e3f126e7efcba401126251712a9 ComparatorChallenges/LanglandsFunctoriality.json
+83726d784c3e89c9036625dedfe6930c2c8a7ff1acfcec46fbf55c98f4d55cf9 ComparatorChallenges/LanglandsFunctoriality.lean
+85ffb916b315f753587d74a7077ce0df20ba750428dfac2c37badd40f06ade24 ComparatorChallenges/StrongArtin.json
+c70a6036f0b00283fbbf26d557a2959eedbd512d7912c47dd70362c7448b78bf ComparatorChallenges/StrongArtin.lean
+61a0b322051ec0ae2bf2aadb1d18ce8c3faf1af711f8d73388580d0e60805b92 ComparatorChallenges/UnramifiedFontaineMazur.json
+1e781d310cea406d126f3e8a64e099aaba9e8765538dbb1f5ace32ca8ffc1fbb ComparatorChallenges/UnramifiedFontaineMazur.lean
+7f7af393e1a76e7d26c878c88adda695b8da55f9cf4dbfc1877857dd2c92ada3 ComparatorChallenges/WeightMonodromy.json
+e4932844c3c9a68f64d18f07e25aeab01a9896702542e400625997916dce2543 ComparatorChallenges/WeightMonodromy.lean
+b21cb4e07ce79ffc198455432f6e84430f137426516a53da9020bb29a39ee5cf OAI/NumberTheory/Langlands/Challenges/BlochKato.lean
+021cf9f28947b0a08a914e72f48f18228f08f71e7f821a576c0d415a0aaa301b OAI/NumberTheory/Langlands/Challenges/GaloisReciprocity.lean
+6327f98b3e111ec277ef44e96a7a20221e1d536797fca5f9c5573c8debd3ba30 OAI/NumberTheory/Langlands/Challenges/GeneralizedRamanujan.lean
+6d67fc247f11339f18cd3a700b041798c5012deaeea0a83dd7cfa4e96851455c OAI/NumberTheory/Langlands/Challenges/GlobalLanglandsGroup.lean
+9baf4701687820aab256fb823db31121cb5610f60aa1e89cd31bf9e2d23bb577 OAI/NumberTheory/Langlands/Challenges/GrandRiemannHypothesis.lean
+08361afecf77c5dbce5255f1bead28a3e1383ee487728f4540de58385991c77a OAI/NumberTheory/Langlands/Challenges/HasseWeil.lean
+4a29858378c9223f22eeca556aca8a7fa60cd0b1125a6a676bb555f256518ff1 OAI/NumberTheory/Langlands/Challenges/HeckeRiemannHypothesis.lean
+dd33f12fcdaf845427c59b056ce09e1cb92252f8d6045c56afd9bc1d319b51b3 OAI/NumberTheory/Langlands/Challenges/LanglandsFunctoriality.lean
+ab851b35029f4fd44ba11faafb2993ae7f3fc6d6dc5eb5c22a91632410dff8ef OAI/NumberTheory/Langlands/Challenges/StrongArtin.lean
+ea385e38148b808d4dbee662a453bd1ab131d33f064b9ac07b19cc3ba8deff7d OAI/NumberTheory/Langlands/Challenges/UnramifiedFontaineMazur.lean
+a17ea6f74f00368da7d5495c3e4a123fe2798fa4cc1f9f9db3155e62c03ac2c0 OAI/NumberTheory/Langlands/Challenges/WeightMonodromy.lean
+233b3c5ed718d6adfe9665ee0e0535d7a50d2b49d19d46fe9e3d3a142de5fa48 OAI/NumberTheory/Langlands/CoreReciprocity.lean
+3031e43a539397f617e9b0d9e015dbd9e1a4284b025f782faab8bc65633d3324 OAI/NumberTheory/Langlands/GaloisReciprocity/Hasse/HasseWeil.lean
+75e9555d8c72356d18f9b6ff6e9958d27268c40ab4f01dfceec0bfa4d3e03f7d OAI/NumberTheory/Langlands/GaloisReciprocity/Hasse/System/Target.lean
+5a671be4e9fdb7538ad70abf7bac8ea8f2690c78d5b17705c4a14c4e9f0bab8f OAI/NumberTheory/Langlands/GaloisReciprocity/Hasse/ZetaFunctions.lean
+3f4bf9dc8e2869c4e48400ad17164955ca442db2c7d2376cbe467f199631cf4f OAI/NumberTheory/Langlands/GaloisReciprocity/Reciprocity.lean
+78adcf81a31569dc4dd16479f1eb2b2bc4cc88de94cef7369afccf0763c04f5d OAI/NumberTheory/Langlands/GaloisReciprocity/Selection.lean
+1961171fe93dcc2f54f62759500633026060aa9ab1bd684adcef7714bde75e1d OAI/NumberTheory/Langlands/GlobalLanglandsGroup/Analytic.lean
+293eed0d245f958d6f182f96d02443ed9f8bcee987e87adcb24bd1cb2b5700c9 OAI/NumberTheory/Langlands/GlobalLanglandsGroup/Closure/CompletedFunctions.lean
+4300d8f29698da731422e1f7055cdc814ea49f5b7f4aaa4ff6527e1dda468cf3 OAI/NumberTheory/Langlands/GlobalLanglandsGroup/Fun/Functoriality.lean
+b2aaea4fc4efdab83b101a42b875fc08e4676ed3af48dc9b355d6d4ceac58b9e OAI/NumberTheory/Langlands/GlobalLanglandsGroup/Zeros.lean
+58e311a92a9b5e8e751e5e5de77d51dedc7b1d8f602e9cf4365cff8b0cc700af docs/389.md
+74ac2aeac3b3a2c1c73c13df08727dc2a4fe8d2d9d032143b8dd045d279e2618 formalization.yaml
+b0848e3682e0e50761a717d4ea92a40321db8d695a22d3790b3e8b8b13814168 lake-manifest.json
+d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b lean-toolchain

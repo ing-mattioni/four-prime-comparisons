@@ -1,0 +1,54 @@
+Compiled Level23.Rank127Analytic
+Compiled Level23.Check126Cubic
+Compiled Level23.Rank127Conductor
+Compiled Level23.Rec130Bounds
+Compiled Level23.Rec130Gram
+Compiled Level23.Check126Convention
+Compiled Level23.Rank127Local
+Compiled Level23.Rec130Moments
+Compiled Level23.Rec130Shift
+Compiled Level23.Simple129Category
+Compiled Level23.Simple129Lattice
+Compiled Level23.Simple129Rep
+Compiled Level23.Rank127Input
+Compiled Level23.Rec130Fibre
+Compiled Level23.Simple129Spaces
+Compiled Level23.Simple129Tensor
+Compiled Level23.Rank127Tower
+Compiled Level23.Simple129Absolute
+Compiled Level23.Rec130Selection
+Compiled Level23.Rec130Burnside
+Compiled Level23.Simple129Descent
+Compiled Level23.Rank127Reduction
+Compiled Level23.Rec130Rigidity
+Compiled Level23.Simple129Schur
+Compiled Level23.Span128Density
+Compiled Level23.Span128Laurent
+Compiled Level23.Simple129Adic
+Compiled Level23.Span128Coefficient
+Compiled Level23.Rank127Theorem
+Compiled Level23.Span128Subquotients
+Compiled Level23.Span128Cyclo
+Compiled Level23.Simple129Regular
+Compiled Level23.Rank127Cubic
+Compiled Level23.Span128Weights
+Compiled Level23.Span128Simple
+Compiled Level23.Span128Graded
+Compiled Level23.Span128Realization
+Compiled Level23.Rec130Realization
+Compiled Level23.Rec130Signed
+Compiled Level23.Span128Effective
+Compiled Level23.Rec130Blocks
+Compiled Level23.Rec130Cubic
+Compiled Level23.Span128Theorem
+Compiled Level23.Rec130Characters
+Compiled Level23.Rec130Quotient
+Compiled Level23.Rec130Conclusion
+Compiled Level23Reciprocity130
+Verified 386 named declarations in 46 modules.
+Distinct names in the report: 386
+Kernel replay passed for 577 distinct constants from 46 modules.
+Exact moment and determinant checks: 1920 (sizes 0..5 with zero padding, j = -2..2).
+8 negative controls: the first d-1 traces do not suffice in general.
+36 products in the cubic character mod 7. Frobenius at 2 has exponent 1, inverse 2.
+147 checks on the squared conductor terms at level 23.

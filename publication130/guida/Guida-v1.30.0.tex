@@ -1,0 +1,362 @@
+% Guida v1.30.0. Compilare due volte con pdflatex. Disegni originali in TikZ.
+% Reproducible pdfTeX output across build folders.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{microtype,fancyhdr}
+\usepackage[unicode,colorlinks,bookmarksopen=true]{hyperref}
+\definecolor{navy}{HTML}{123250}
+\definecolor{body}{HTML}{193347}
+\definecolor{teal}{HTML}{006955}
+\definecolor{rust}{HTML}{A33B14}
+\definecolor{slate}{HTML}{405C70}
+\definecolor{hair}{HTML}{B9CED4}
+\definecolor{fog}{HTML}{EEF4F8}
+\definecolor{mint}{HTML}{E4F4ED}
+\definecolor{sand}{HTML}{FCEFE6}
+\hypersetup{linkcolor=teal,urlcolor=teal,
+ pdftitle={Due radici, due risposte},
+ pdfsubject={Come la famiglia delle cubiche collega la divisione con resto alla reciprocità di Artin e Tate},
+ pdfauthor={Claudio Mattioni (direzione del progetto), OpenAI Codex (prove e testo)},
+ pdfkeywords={forme modulari, Frobenius, reciprocità, funzione L di Artin, Lean}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\pa}[1]{{\color{rust}#1}}
+\newcommand{\pb}[1]{{\color{teal}#1}}
+\newcommand{\chap}[3]{\clearpage\pdfbookmark[1]{#1. #3}{c#1}\hypertarget{p#1}{}%
+ {\noindent\color{teal}\sffamily\bfseries\small 0#1\quad \MakeUppercase{#2}\par}%
+ \vspace{2pt}{\noindent\fontsize{23}{26}\selectfont\bfseries\color{navy}#3\par}\vspace{6pt}}
+\newcommand{\sub}[1]{\par\addvspace{9pt}{\noindent\color{navy}\sffamily\bfseries\large #1\par}\nobreak\vspace{-1pt}}
+\newcommand{\lab}[1]{{\sffamily\small\bfseries\color{teal}#1}}
+\newcommand{\lead}[1]{\noindent{\color{navy}\large #1\par}\vspace{4pt}}
+\newcommand{\captext}[1]{\par{\small\color{slate}\sffamily #1\par}\vspace{3pt}}
+\newcommand{\boxnote}[2][mint]{\par\addvspace{8pt}\begingroup\setlength{\fboxsep}{10pt}%
+ \noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\raggedright\color{navy}#2}}\par\endgroup\addvspace{7pt}}
+\newcommand{\files}[1]{\par\vfill{\color{hair}\hrule height .6pt}\vspace{5pt}%
+ {\small\sffamily\color{slate}\textbf{\color{teal}Nel progetto}\enspace #1\par}}
+\newcommand{\jump}[2]{\hyperlink{p#1}{#2}}
+\newcommand{\hc}[1]{\textsf{\textbf{\small\color{navy}#1}}}
+\newcommand{\fname}[1]{\texttt{#1}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.8pt plus .6pt minus .4pt}
+\renewcommand{\arraystretch}{1.32}
+\linespread{1.065}
+\setlength{\emergencystretch}{2em}
+\hyphenpenalty=10000
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{navy}DUE RADICI, DUE RISPOSTE}
+\fancyhead[R]{\footnotesize\sffamily\color{slate}Teoria dei numeri\enspace /\enspace Guida alla v1.30.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Mattioni\enspace /\enspace OpenAI Codex\quad\textcolor{hair}{\textbar}\quad\hyperlink{p1}{Inizio}\quad\hyperlink{p9}{Fonti e verifica}}
+\fancyfoot[R]{\small\sffamily\bfseries\color{navy}\thepage\ \textcolor{slate}{/ 9}}
+\renewcommand{\headrule}{\color{hair}\hrule height .5pt width\headwidth}
+\begin{document}
+\color{body}\raggedright
+\setlength{\abovedisplayskip}{7.5pt}\setlength{\belowdisplayskip}{7.5pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\aboverulesep}{3pt}\setlength{\belowrulesep}{3pt}
+
+\thispagestyle{empty}
+\pdfbookmark[1]{1. Due radici, due risposte}{c1}\hypertarget{p1}{}
+{\sffamily\bfseries\small\color{teal}TEORIA DEI NUMERI\hfill GUIDA ALLA v1.30.0\par}
+\vspace{8mm}
+{\fontsize{31}{35}\selectfont\bfseries\color{navy}Due radici, due risposte\par}
+\vspace{2mm}
+{\large\sffamily\color{slate}Dai resti modulo undici alla reciprocità di Artin e Tate\par}
+\vspace{2.8mm}
+{\color{hair}\hrule height .8pt}
+\vspace{4mm}
+\lead{Scegli un intero ed elevalo al cubo. Sottrai il numero di partenza e dividi per 11. Quali numeri danno lo stesso resto di 115? E quali lo stesso resto di 127?}
+
+Basta provare i numeri da 0 a 10. Aggiungere 11 a un numero lascia invariato il resto anche dopo averlo elevato al cubo. Prova con 4. Ottieni $4^3-4=60$, che dista da 115 esattamente cinque volte 11.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={inner sep=0pt}]
+\fill[sand] (0,0) rectangle (7.55,3.8);
+\fill[mint] (7.8,0) rectangle (15.35,3.8);
+\foreach \x/\m/\ra/\rb/\tone/\val in {3.775/115/4/9/rust/0,11.575/127/2/7/teal/2}{
+\node[text=navy,font=\large] at (\x,3.21) {$x^3-x\equiv\m\pmod{11}$};
+\foreach \delta/\r in {-.61/\ra,.61/\rb}{
+\fill[\tone] (\x+\delta,2.25) circle(.40);
+\node[text=white,font=\sffamily\bfseries\large] at (\x+\delta,2.25) {\r};}
+\node[text=slate,font=\sffamily\small] at (\x,1.43) {Due radici distinte};
+\draw[\tone!35] (\x-3.1,1.1) -- (\x+3.1,1.1);
+\node[text=\tone,font=\large] at (\x,.53) {$a_{11}(\m)=\boldsymbol{\val}$};}
+\end{tikzpicture}
+\end{center}
+
+Nell'ultima riga compare un'altra risposta. A ciascuna cubica $x^3-x-m$, con $m$ positivo e dispari, si può associare una successione di interi $a_1(m),a_2(m),\ldots$ proveniente da una forma modulare. Per $m=1$ si trova sempre $a_p(1)$ contando le radici modulo il primo $p$ e sottraendo uno.
+
+\boxnote[fog]{\lab{IL PROBLEMA}\par\smallskip
+Questa regola darebbe $2-1=1$ in entrambi i nostri esempi. Sbaglierebbe due volte. Quale informazione abbiamo perso contando le radici?}
+
+Per trovare la risposta ci bastano i resti delle divisioni e i quadrati dei numeri da 0 a 5. Poi vedremo perché la stessa risposta descrive sia le simmetrie delle radici sia i coefficienti di una serie infinita.
+
+\vfill
+{\small\sffamily\color{slate}
+\jump{2}{2--4\quad Il calcolo a mano}\hfill
+\jump{5}{5--7\quad Le simmetrie e i pesi}\hfill
+\jump{8}{8--9\quad Che cosa prova Lean}\par}
+\vspace{4mm}
+{\color{hair}\hrule height .7pt}
+\vspace{3mm}
+{\small\sffamily\color{slate}Claudio Mattioni, direzione del progetto\hfill OpenAI Codex, prove e testo\par}
+
+\chap{2}{La cubica di livello 23}{Perché si sottrae uno?}
+\lead{Cominciamo da $x^3-x-1$. Il numero delle sue radici modulo un primo si nasconde in un prodotto che non contiene la lettera $x$.}
+
+Trattiamo $q$ come un segnaposto. Moltiplicando i fattori e raccogliendo le potenze uguali otteniamo i coefficienti $a_n(1)$.
+\[
+ q\prod_{r\ge1}(1-q^r)(1-q^{23r})=\sum_{n\ge1}a_n(1)q^n .
+\]
+Per conoscere il coefficiente di $q^{13}$ possiamo scartare tutti i termini di grado superiore a 13. Il calcolo è finito. Si trova $a_{13}(1)=-1$ e, proseguendo, $a_{59}(1)=2$. Modulo 13 la cubica non ha radici. Modulo 59 le radici sono $4,13,42$.
+
+\sub{Una permutazione spiega i tre casi}
+Per $p\ne23$, le tre radici sono distinte se le cerchiamo in un campo finito abbastanza grande. La trasformazione $u\mapsto u^p$, detta \emph{Frobenius aritmetico}, le permuta. Sono fisse proprio le radici che si trovano già fra i resti modulo $p$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={inner sep=0pt}]
+\foreach \x/\a/\b/\c/\lab/\fixed/\coeff in {0/1/2/3/Identità/3/2,5.25/2/1/3/Scambio/1/0,10.5/2/3/1/Ciclo di tre/0/-1}{
+\begin{scope}[xshift=\x cm]
+\fill[fog] (0,0) rectangle (4.85,3.8);
+\node[text=navy,font=\sffamily\bfseries\small] at (2.425,3.40) {\lab};
+\foreach \i/\j in {1/\a,2/\b,3/\c}{
+\draw[-{Stealth[length=2mm]},thick,teal] (0.28+1.07*\i,2.64) -- (0.28+1.07*\j,1.68);}
+\foreach \i in {1,2,3}{
+\foreach \y in {2.83,1.48}{
+\fill[navy] (.28+1.07*\i,\y) circle (.18);
+\node[text=white,font=\sffamily\scriptsize\bfseries] at (.28+1.07*\i,\y) {\i};}}
+\node[text=body,font=\small] at (2.425,.65) {$a_p(1)=\fixed-1=\coeff$};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\captext{Ogni freccia va da una radice alla sua immagine. Le frecce verticali contano i punti fissi.}
+
+Scriviamo la permutazione come una matrice che scambia le tre coordinate. La somma dei numeri sulla diagonale, la \emph{traccia}, conta i punti fissi. Ma tutte le permutazioni lasciano fermo il vettore $(1,1,1)$. Questa direzione contribuisce sempre 1. Togliendola resta il piano $u+v+w=0$. La sua traccia è esattamente il numero di punti fissi meno uno.
+
+\boxnote{Per $p=23$ due radici coincidono. Le radici distinte sono $3,10$ e il calcolo separato dà $a_{23}(1)=1$. La formula sopravvive anche qui.}
+\files{\fname{Level23/FamExamples.lean} collega la prima cubica al prodotto eta.}
+
+\chap{3}{La famiglia infinita}{Che cosa sfugge al conteggio}
+\lead{Nelle due cubiche iniziali una delle radici compare due volte. Basta moltiplicare i polinomi a destra e confrontare i coefficienti modulo 11.}
+\[
+\begin{aligned}
+ x^3-x-115&\equiv (x-4)(x-9)^2 \pmod {11},\\
+ x^3-x-127&\equiv (x-7)(x-2)^2 \pmod {11}.
+\end{aligned}
+\]
+Per capire se la coincidenza dipende dalla cubica scelta per descrivere il campo, calcoliamo il \emph{discriminante}. Per la nostra famiglia vale $\Delta_m=4-27m^2$. Un primo divide questo numero esattamente quando, dopo riduzione modulo quel primo, il polinomio ha una radice ripetuta nel campo di spezzamento.
+
+\sub{Separare il quadrato}
+Scriviamo $\Delta_m=b^2D$ con $b$ positivo e $D$ privo di fattori quadrati. Per queste cubiche la forma modulare ha livello $N=|D|$. I primi che ramificano nel campo di spezzamento sono quelli che dividono $D$. Un primo che divide soltanto $b$ può aver fatto apparire uguali due radici nella descrizione iniziale.
+
+\begin{center}
+\begin{tabular}{@{}r r r r r@{}}
+\toprule
+\hc{Parametro} & \hc{Discriminante} & \hc{Parte $D$} & \hc{$D$ mod 11} & \hc{Quadrato?}\\
+\midrule
+\pa{115} & $11^2(-2951)$ & $-2951$ & $8$ & \pa{No}\\
+\pb{127} & $11^2(-3599)$ & $-3599$ & $9$ & \pb{Sì}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+I quadrati modulo 11 sono $0,1,3,4,5,9$. Per elencarli basta elevare al quadrato i numeri da 0 a 5, perché un numero e il suo opposto hanno lo stesso quadrato.
+
+\boxnote{\lab{LA CORREZIONE PER LA FAMIGLIA}\par\smallskip
+Se $p$ divide $\Delta_m$ ma non $D$, il coefficiente $a_p(m)$ vale 2 quando $D$ è un quadrato modulo $p$, altrimenti vale 0. Così
+\[
+  \pa{a_{11}(115)=0}\qquad\text{e}\qquad\pb{a_{11}(127)=2}.
+\]
+Se $p$ divide $D$, il coefficiente vale 1. Per $p$ che non divide $\Delta_m$ torna la regola del numero di radici distinte meno uno.}
+
+La distinzione tra il discriminante del polinomio e quello del campo è decisiva. Per $m=1$ coincidono, perché $-23$ è già privo di fattori quadrati.
+\files{\fname{Level23/FamExamples.lean}, teoremi \fname{corrected115} e \fname{contrast\_index}.}
+
+\chap{4}{Un esperimento con carta e penna}{Oltre il primo resto}
+\lead{Seguiamo la radice doppia mentre aumentiamo la precisione della divisione.}
+
+Scriviamo $f_m(x)=x^3-x-m$. Per $m=115$ la radice doppia $9$ si può scrivere come $c=-2$ modulo 11. Per $m=127$ prendiamo $c=2$. In entrambi i casi $f_m(c)=-121$ e $3c^2-1=11$. Ogni intero che si riduce a $c$ ha la forma $c+11y$. Sviluppando il cubo troviamo
+\[
+ f_m(c+11y)=121\bigl(-1+y+3cy^2+11y^3\bigr).
+\]
+
+\sub{La seconda cifra non basta}
+Il risultato è sempre divisibile per $121=11^2$. Dunque, per entrambe le cubiche, tutti gli undici valori di $y$ da 0 a 10 prolungano la radice doppia a una soluzione modulo 121. Per arrivare a $1331=11^3$ bisogna invece che $-1+y+3cy^2$ sia divisibile per 11.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={inner sep=0pt}]
+\node[anchor=west,font=\sffamily\small\bfseries,text=slate] at (0,2.4) {Valore di $y$};
+\foreach \i in {0,...,10}{
+\node[font=\sffamily\small\bfseries,text=navy] at (4.38+1.04*\i,2.4) {\i};}
+\foreach \y/\m/\c/\tone/\back in {1.52/115/-2/rust/sand,.52/127/2/teal/mint}{
+\fill[\back] (0,\y-.43) rectangle (15.32,\y+.43);
+\node[anchor=west,font=\small,text=\tone] at (.24,\y) {$m=\m,\ \ c=\c$};
+\foreach \i in {0,...,10}{
+\pgfmathtruncatemacro{\residu}{Mod(-1+\i+3*(\c)*\i*\i,11)}
+\ifnum\residu=0
+\fill[teal] (4.38+1.04*\i,\y) circle (.31);
+\node[font=\sffamily\bfseries,text=white] at (4.38+1.04*\i,\y) {0};
+\else
+\node[font=\sffamily,text=navy] at (4.38+1.04*\i,\y) {\residu};
+\fi}}
+\end{tikzpicture}
+\end{center}
+\captext{Resti di $-1+y+3cy^2$ modulo 11. Gli zeri permettono di passare a 1331.}
+
+Per 115 non resta alcuna soluzione sopra la radice doppia. Per 127 restano due scelte, $y=4$ e $y=5$ modulo 11. Danno, per esempio, $x=46$ e $x=57$. In effetti $46^3-46-127=73\cdot1331$.
+
+\boxnote[fog]{\lab{QUANTE SOLUZIONI IN TUTTO?}\par\smallskip
+Ciascuna scelta di $y$ modulo 11 lascia libera un'ulteriore cifra, quindi dà 11 soluzioni modulo 1331. La radice semplice iniziale ne dà sempre una, perché la derivata è invertibile modulo 11. Si passa da \pa{una soluzione} per 115 a \pb{$1+2\cdot11=23$ soluzioni} per 127.}
+
+Per la radice semplice scriviamo la prossima soluzione come $x+11^n k$. Per $n\ge1$ i termini quadratici e cubici in $11^n k$ spariscono modulo $11^{n+1}$. Resta da risolvere
+\[
+  \frac{f_m(x)}{11^n}+(3x^2-1)k\equiv0\pmod{11}.
+\]
+Per $x$ congruo a 4 o 7 modulo 11, il coefficiente di $k$ è 3 modulo 11. C'è una sola scelta per $k$.
+\files{Esperimento supplementare riproducibile con \fname{esempiguida.py}, distinto dalla prova Lean.}
+
+\chap{5}{Dai primi a tutti gli indici}{Una serie per ciascuna cubica}
+\lead{Scrivere $F_m(q)=\sum_{n\ge1}a_n(m)q^n$ significa conservare in un unico oggetto la risposta per ogni indice. Ma da dove viene $F_m$?}
+
+Il numero $D$ determina il campo quadratico $\Q(\sqrt D)$. Nel suo anello degli interi si considerano gli \emph{ideali}, insiemi chiusi per somma, opposto e moltiplicazione per elementi dell'anello. Per un ideale non nullo, la sua norma conta quante classi di resto si ottengono riducendo modulo quell'ideale.
+
+La costruzione assegna a ciascun ideale non nullo uno fra tre valori, le radici cubiche di 1. Il coefficiente $a_n(m)$ è la somma di quei valori per tutti gli ideali di norma $n$. Le somme sono intere. La serie così costruita, detta \emph{serie theta}, dà una forma modulare cuspidale di peso uno.
+
+Per esempio, l'anello degli interi del campo di discriminante $-2951$ non ha ideali di norma 11. Quello del campo di discriminante $-3599$ ne ha due e a entrambi si assegna 1. Ritroviamo così lo zero e il due delle prime pagine.
+
+\sub{Tornare ai numeri senza elencare gli ideali}
+Conosciamo già dalla \jump{3}{pagina 3} i coefficienti agli indici primi. A ogni primo $p$ associamo un polinomio, da cui possiamo leggere l'intera successione relativa alle potenze di $p$.
+\[
+ P_{m,p}(T)=1-a_p(m)T+\chi_D(p)T^2,\qquad
+ \frac1{P_{m,p}(T)}=1+a_p(m)T+a_{p^2}(m)T^2+\cdots
+\]
+Qui $\chi_D$ è il carattere quadratico del campo. Al primo 11 vale $-1$ per il primo esempio e $1$ per il secondo, secondo il test dei quadrati appena fatto.
+
+\boxnote{\lab{I DUE SVILUPPI A CONFRONTO}
+\[
+\begin{aligned}
+ \pa{m=115}\qquad &\frac{1}{1-T^2}=1+T^2+T^4+\cdots\\[3pt]
+ \pb{m=127}\qquad &\frac{1}{(1-T)^2}=1+2T+3T^2+4T^3+\cdots
+\end{aligned}
+\]
+Perciò all'indice $121=11^2$ i due coefficienti sono \pa{1} e \pb{3}.}
+
+Per indici $u,v$ coprimi vale $a_{uv}(m)=a_u(m)a_v(m)$. Scomponendo in fattori primi possiamo quindi ricostruire ogni coefficiente. Sostituire $T=p^{-s}$ e moltiplicare gli inversi su tutti i primi dà la funzione $L$ nel semipiano $\operatorname{Re}(s)>1$.
+\files{\fname{family119/FamilyReciprocity.lean} e \fname{Level23/FamComparison.lean}.}
+
+\chap{6}{Il gruppo delle simmetrie}{Tre tipi per ogni parametro}
+\lead{Immagina di poter scambiare le tre radici complesse di una cubica, conservando tutte le relazioni algebriche a coefficienti razionali. Quali permutazioni sono possibili?}
+
+Per $m$ positivo dispari sono possibili tutte e sei. Infatti, un'eventuale radice razionale sarebbe intera, ma il prodotto $(x-1)x(x+1)$ è sempre pari per $x$ intero. La cubica è dunque irriducibile. Le radici sono una reale e due complesse coniugate, perché il discriminante è negativo. La coniugazione scambia queste ultime. Un gruppo che può mandare una radice in ciascuna delle altre e che contiene uno scambio deve essere l'intero gruppo $S_3$.
+
+\sub{Dalle permutazioni alle matrici}
+Una \emph{rappresentazione} assegna una matrice a ogni simmetria, rispettando la composizione. È irriducibile se lo spazio è diverso da zero e non contiene sottospazi stabili intermedi. In caratteristica zero, per $S_3$ ci sono tre tipi irriducibili.
+
+\begin{center}
+\begin{tabular}{@{}l c c l@{}}
+\toprule
+\hc{Tipo} & \hc{Dimensione} & \hc{Traccia di uno scambio} & \hc{Partner automorfo}\\
+\midrule
+Banale & 1 & $1$ & Carattere costante $1$\\
+Segno & 1 & $-1$ & Carattere $\chi_D$\\
+Standard & 2 & $0$ & Forma theta di $m$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Il tipo standard è il piano della \jump{2}{pagina 2}. Fissato $m$, basta la traccia di uno scambio per distinguere i tre tipi. Ma due piani standard provenienti da campi diversi hanno entrambi traccia zero su uno scambio. Questa sola traccia non distingue, per esempio, le nostre due cubiche.
+
+\boxnote{\lab{CHE COSA VUOL DIRE RECIPROCITÀ?}\par\smallskip
+Partiamo da matrici che descrivono le simmetrie delle radici. Costruiamo separatamente una serie con forti proprietà di simmetria analitica. A ogni primo ritroviamo lo stesso polinomio di Eulero sui due lati. La v1.30.0 tratta tutti e tre i tipi della tabella, per ogni parametro ammesso.}
+
+Sul lato analitico, le traslate della forma theta opportunamente sollevata generano una rappresentazione unitaria irriducibile. Questo dà un significato preciso alla parola «partner» anche oltre il confronto dei coefficienti.
+\files{\fname{Level23/UniqArtTrace.lean} e \fname{uniform120/AutomorphicFamily.lean}.}
+
+\chap{7}{Il risultato della v1.30.0}{Lo stesso tipo, tutti i pesi pari}
+\lead{Cosa succede se moltiplichiamo ogni autovalore del Frobenius per $p$, per $p^2$ oppure per $1/p$? Possiamo tenere lo stesso partner e cambiare la variabile.}
+
+Fissiamo $m$. Affianchiamo al gruppo delle simmetrie il gruppo moltiplicativo $k^\times$ di un campo $k$ di caratteristica zero. Consideriamo rappresentazioni del prodotto in cui, fissata la simmetria $\gamma$, le voci delle matrici sono polinomi in $t$ e $t^{-1}$. Chiamiamo \emph{semplice} un oggetto non nullo che non contiene sottoggetti intermedi in questa categoria.
+
+\boxnote{\lab{IL TEOREMA \texttt{signed130}}\par\smallskip
+Per ogni oggetto semplice di questa categoria c'è un unico intero $j$ tale che
+\[
+ X(\gamma,t)=t^j\rho(\gamma).
+\]
+La parte finita $\rho$ è irriducibile. Le corrisponde esattamente uno dei tre tipi della \jump{6}{pagina 6}. L'esponente $j$ può essere anche negativo.}
+
+\sub{Un esempio di peso negativo}
+Il carattere ciclotomico descrive l'azione sulle radici dell'unità. Con la convenzione aritmetica dà $t=p$ sul Frobenius a $p$ se il primo ausiliario $\ell$ è diverso da $p$. Il polinomio locale diventa $P(p^jT)$. Per $m=127$, al primo 11 e con $j=-1$, il tipo standard dà
+\[
+   \pb{(1-T)^2}\quad\longmapsto\quad
+   \pb{\left(1-\frac{T}{11}\right)^2}.
+\]
+Il peso di Tate è $2j=-2$, distinto dal peso uno della forma modulare originaria. In generale $p^jp^{-s}=p^{-(s-j)}$. Si ritrova così $L(s-j,\pi)$ per lo stesso partner $\pi$. La formula per la funzione completata trasla anche il fattore del conduttore.
+
+\sub{Anche dopo aver preso un quoziente}
+Prendiamo una rappresentazione del gruppo finito e sommiamone le copie con esponenti $0,1,\ldots,r$. Dopo la restrizione ciclotomica scegliamo due sottospazi $N\subseteq M$ stabili per l’azione di Galois. Se lo spazio quoziente $M/N$ è irriducibile, il teorema \fname{subquotient130} vi individua un unico esponente fra $0$ e $r$ e un unico tipo. Questo secondo risultato riguarda proprio il quoziente dato.
+\files{\fname{bridge130/SignedFamily.lean} raccoglie i due enunciati finali.}
+
+\chap{8}{Dalle tracce ai polinomi}{Quante informazioni servono?}
+\lead{In dimensione due bastano due numeri per ricostruire un polinomio di Eulero. Sono la traccia di una matrice e la traccia del suo quadrato.}
+
+Indichiamo con $A$ la matrice che agisce al primo in esame. Ai primi ramificati si guarda solo la parte fissata dall'\emph{inerzia}, il gruppo delle simmetrie locali che diventano invisibili passando ai resti. In dimensione due scriviamo $t_1=\tr(A)$ e $t_2=\tr(A^2)$. Per calcolo diretto
+\[
+ \det(1-TA)=1-t_1T+\frac{t_1^2-t_2}{2}\,T^2 .
+\]
+
+\sub{Perché la prima traccia da sola può ingannare}
+Le matrici $\left(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\right)$ e
+$\left(\begin{smallmatrix}0&0\\0&0\end{smallmatrix}\right)$ hanno entrambe traccia zero. La prima, al quadrato, ha traccia due. La seconda ha ancora traccia zero. I polinomi sono rispettivamente $1-T^2$ e $1$.
+
+\boxnote[fog]{\lab{DI NUOVO AL PRIMO 11}\par\smallskip
+Ricaviamo le tracce dai polinomi della \jump{5}{pagina 5}. Nel primo caso gli autovalori sono $1,-1$. Nel secondo sono $1,1$.
+\begin{center}
+\begin{tabular}{@{}c c c c c@{}}
+\toprule
+\hc{Parametro} & \hc{$t_1$} & \hc{$t_2$} & \hc{$(t_1^2-t_2)/2$} & \hc{Polinomio}\\
+\midrule
+\pa{115} & $0$ & $2$ & $-1$ & $1-T^2$\\
+\pb{127} & $2$ & $2$ & $1$ & $(1-T)^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Attenzione a $t_2$. La traccia del quadrato è 2 in entrambi i casi, mentre il coefficiente $a_{121}$ è rispettivamente 1 e 3. Quest'ultimo si legge nello sviluppo dell'inverso del polinomio.}
+
+\sub{Da dove viene la formula?}
+Se $\alpha,\beta$ sono gli autovalori contati con molteplicità, allora $t_1=\alpha+\beta$ e $t_2=\alpha^2+\beta^2$. Sottraendo $t_2$ dal quadrato di $t_1$ ritroviamo $2\alpha\beta$. Il prodotto $\alpha\beta$ è proprio il determinante.
+
+\sub{Un numero finito di potenze per ciascun primo}
+In dimensione al più $d$, il confronto delle tracce delle prime $d$ potenze equivale al confronto dei polinomi. Vale anche per matrici complesse di taglia diversa e non diagonalizzabili. Il confronto va fatto a ogni primo.
+\files{\fname{Level23/Rec130Moments.lean} e \fname{bridge130/check\_moments.py}.}
+
+\chap{9}{Guida alla verifica}{Dove arriva la dimostrazione}
+\lead{Una dimostrazione formale permette di risalire da ogni conclusione alle sue ipotesi. La distinzione decisiva è fra i teoremi della famiglia e quelli in rango arbitrario.}
+
+\sub{Per le cubiche considerate}
+Per tutti gli interi positivi dispari $m$, i teoremi della \jump{7}{pagina 7} usano le rappresentazioni automorfe costruite per questa famiglia. Non richiedono la congettura generale di Artin forte. La costruzione impiega anche la teoria dei campi di classe verificata tramite il progetto esterno \fname{HeckeArtin}. Il confronto locale con coefficienti $\ell$-adici riguarda $p\ne\ell$, anche quando $p$ è ramificato.
+
+\sub{Per il problema generale}
+La v1.30.0 dimostra criteri condizionali. Per esempio, il teorema \fname{simple\_reciprocity} richiede una realizzazione con precise proprietà sui sottoggetti, una lista di candidati automorfi, un confronto di caratteri su un insieme denso e la compatibilità delle tracce locali e dei fattori di completamento. Dimostra allora che rimane un solo indice e identifica la rappresentazione.
+
+Costruire quei dati per un motivo arbitrario resta un problema aperto nel progetto. La ricognizione di \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/389.md}{OpenAI Math 389} qui documentata riguarda i sorgenti. Nessuna prova del lavoro 389 è usata come premessa nei teoremi sulle cubiche.
+
+\boxnote{\lab{COME SEGUIRE IL CONTROLLO}\par\smallskip
+Per ripetere gli esempi, esegui \fname{python3 esempiguida.py} nella cartella della guida. I risultati attesi sono in \fname{esempiguida.txt}.\par\smallskip
+Per le prove, i percorsi a piè di pagina sono relativi a \fname{level23}. Apri \fname{bridge130/SignedFamily.lean} per gli enunciati e \fname{bridge130/README.md} per le istruzioni con Lean 4.35.0 e Mathlib. Il registro \fname{bridge130/verifica.txt} riporta anche gli assiomi da cui dipendono le conclusioni.}
+
+\sub{Origine e contributi}
+La domanda iniziale nasce dalla lettura di \href{https://johncarlosbaez.wordpress.com/2026/12/21/post-millennium-problems/}{John Baez}. Claudio Mattioni ha proposto e diretto la ricerca. OpenAI Codex ha sviluppato gli argomenti, le prove formali, il software, i controlli e il testo, utilizzando le fonti accreditate nel progetto. La revisione matematica umana indipendente è in attesa.
+\files{\href{https://github.com/ing-mattioni/four-prime-comparisons}{Archivio del progetto su GitHub}\hfill\jump{1}{Torna all'inizio}}
+\end{document}

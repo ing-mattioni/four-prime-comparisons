@@ -1,0 +1,192 @@
+v1.20.0    Rappresentazioni automorfe delle cubiche t³ − t − m
+Registro privato dei controlli
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Base v1.19.0   629349daf83953027de69e43b6a8aba6eca35f24
+
+Risultato
+Tutti gli interi positivi dispari m. Tutti i primi p.
+Irriducibilità unitaria, immagine cuspidale, classificazione locale
+in entrambi gli ordini e decomposizione tensoriale ristretta.
+La componente reale è identificata nel modello di Hardy.
+Revisione matematica umana indipendente in attesa.
+
+Controlli sui nuovi moduli
+54 moduli principali, aggregatore e un modulo conclusivo con -DwarningAsError=true
+724 + 4 = 728 dichiarazioni pubbliche censite
+1.090 costanti distinte dei 54 moduli ricontrollate dal kernel
+Modulo conclusivo ricontrollato separatamente tramite leanchecker
+Nessun assioma ulteriore rispetto a propext, Classical.choice e Quot.sound
+21 parametri, 2.046 coppie di parametro e primo, 24.552 coefficienti
+27.796 permutazioni di rappresentanti di Hecke
+Il controllo numerico è indipendente e finito. I quantificatori universali
+sono verificati nelle prove Lean.
+
+1. Impronte dei file della base già verificata
+SHA256SUMS   108   OK
+research/SHA256SUMS   55   OK
+private23/SHA256SUMS   71   OK
+unitary23/SHA256SUMS   113   OK
+principal23/SHA256SUMS   61   OK
+hzero23/SHA256SUMS   47   OK
+family119/SHA256SUMS   109   OK
+
+2. Ricontrollo delle dipendenze in questa sessione
+Sono stati riusati gli oggetti compilati di Mathlib e della base.
+Sono stati ripassati nel kernel i 91 moduli della v1.19.0.
+I sette moduli di teoria dei campi di classe e i due moduli conclusivi
+della v1.19.0 sono stati ricontrollati insieme con leanchecker.
+L'esportazione di HeckeArtin già verificata è stata riutilizzata
+senza rigenerare HAProof. Si veda family119/verifica.txt per i
+controlli precedenti sull'esportazione e sugli oggetti importati.
+Lean 4.35.0 replay of previous family stage
+Kernel replay passed for 1397 distinct constants from 91 modules.
+replaying FamilyReciprocity
+replaying FamilyTransfer
+replaying IdelicResults
+replaying HeckeStrip
+replaying ClassTransfer
+replaying FrobeniusCFT
+replaying IdealCFT
+replaying LocalCFT
+replaying GlobalCFT
+Recheck passed
+
+3. Ricompilazione, audit e verifiche ripetute della v1.20.0
+Funzioni compiler e rebuild di uniform120/verify.py con 3 processi.
+Lettura di Inspect.lean e Replay.lean per i registri di riferimento,
+poi python3 -B uniform120/verify.py --audit-only.
+I due passaggi di audit e replay hanno restituito gli stessi risultati.
+I risultati numerici coincidono con uniform120/numerics.txt.
+Compiled Level23.UniData
+Compiled Level23.UniLocal
+Compiled Level23.UniFamily
+Compiled Level23.UniHilbOrbit
+Compiled Level23.UniCellLevel
+Compiled Level23.UniPSParam
+Compiled Level23.UniCellIw
+Compiled Level23.UniCellSum
+Compiled Level23.UniPSSection
+Compiled Level23.UniHilbAction
+Compiled Level23.UniCellData
+Compiled Level23.UniCellFront
+Compiled Level23.UniHilbPetersson
+Compiled Level23.UniCellDiag
+Compiled Level23.UniCellShift
+Compiled Level23.UniCellCoeff
+Compiled Level23.UniHilbArch
+Compiled Level23.UniHilbL2
+Compiled Level23.UniHilbSlot
+Compiled Level23.UniPSAction
+Compiled Level23.UniHilbCusp
+Compiled Level23.UniPSEigen
+Compiled Level23.UniHilbSimple
+Compiled Level23.UniPSSpherical
+Compiled Level23.UniPSSmooth
+Compiled Level23.UniHilbHardy
+Compiled Level23.UniSpec
+Compiled Level23.UniPSReverse
+Compiled Level23.UniCellSimple
+Compiled Level23.UniLevel
+Compiled Level23.UniParameters
+Compiled Level23.UniPSMap
+Compiled Level23.UniPSRecognize
+Compiled Level23.UniShifts
+Compiled Level23.UniPSTwist
+Compiled Level23.UniWeight
+Compiled Level23.UniPSTwistSmooth
+Compiled Level23.UniFrame
+Compiled Level23.UniPSInterchange
+Compiled Level23.UniHecke
+Compiled Level23.UniPSTransport
+Compiled Level23.UniMixed
+Compiled Level23.UniPSSixth
+Compiled Level23.UniPSProfile
+Compiled Level23.UniFactor
+Compiled Level23.UniPSEuler
+Compiled Level23.UniPSConverse
+Compiled Level23.UniSimple
+Compiled Level23.UniDistinct
+Compiled Level23.UniComparison
+Compiled Level23.UniTensor
+Compiled Level23.UniNew
+Compiled Level23.UniClassification
+Compiled Level23.UniTheorem
+Compiled Level23Uniform
+Calculating audit and kernel replay
+Verified 724 named declarations in 54 modules.
+Kernel replay passed for 1090 distinct constants from 54 modules.
+Verified 724 named declarations in 54 modules.
+Distinct names in the report: 724
+Kernel replay passed for 1090 distinct constants from 54 modules.
+m=  1 N=   23 index= 1
+  ramified p:omega_p(p) 23:+1
+m=  3 N=  239 index= 1
+  ramified p:omega_p(p) 239:+1
+m=  5 N=  671 index= 1
+  ramified p:omega_p(p) 11:-1 61:-1
+m=  7 N= 1319 index= 1
+  ramified p:omega_p(p) 1319:+1
+m=  9 N= 2183 index= 1
+  ramified p:omega_p(p) 37:-1 59:-1
+m= 11 N= 3263 index= 1
+  ramified p:omega_p(p) 13:+1 251:+1
+m= 13 N= 4559 index= 1
+  ramified p:omega_p(p) 47:+1 97:+1
+m= 15 N= 6071 index= 1
+  ramified p:omega_p(p) 13:+1 467:+1
+m= 17 N= 7799 index= 1
+  ramified p:omega_p(p) 11:+1 709:+1
+m= 19 N= 9743 index= 1
+  ramified p:omega_p(p) 9743:+1
+m= 21 N=11903 index= 1
+  ramified p:omega_p(p) 11903:+1
+m= 23 N=14279 index= 1
+  ramified p:omega_p(p) 109:+1 131:+1
+m= 25 N=16871 index= 1
+  ramified p:omega_p(p) 16871:+1
+m= 27 N=19679 index= 1
+  ramified p:omega_p(p) 11:-1 1789:-1
+m= 29 N=22703 index= 1
+  ramified p:omega_p(p) 73:+1 311:+1
+m= 31 N=25943 index= 1
+  ramified p:omega_p(p) 25943:+1
+m=115 N= 2951 index=11
+  index prime 11: roots mod p=2, roots in Z_p=1, a_p=0
+  ramified p:omega_p(p) 13:-1 227:-1
+m=127 N= 3599 index=11
+  index prime 11: roots mod p=2, roots in Z_p=3, a_p=2
+  ramified p:omega_p(p) 59:-1 61:-1
+m=193 N= 5951 index=13
+  index prime 13: roots mod p=2, roots in Z_p=3, a_p=2
+  ramified p:omega_p(p) 11:-1 541:-1
+m=461 N=10847 index=23
+  index prime 23: roots mod p=2, roots in Z_p=3, a_p=2
+  ramified p:omega_p(p) 10847:+1
+m=483 N=37271 index=13
+  index prime 13: roots mod p=2, roots in Z_p=1, a_p=1
+  ramified p:omega_p(p) 13:-1 47:-1 61:+1
+21 parameters, 2046 (m,p) pairs (all primes <= 509 plus discriminant divisors), 24552 Euler coefficients
+Ramified uniformizers: +1 in 21 cases, -1 in 14 cases
+61 distinct local inputs through 61, 4956 tests each of Hecke and center, 461 normalized coefficient comparisons
+GL2(Z_p) at [2, 3, 5, 7]: 5100 permutations, 38436 shift quotients
+K1(p) at [11, 13, 23, 37, 47, 59, 61]: 22696 permutations, 1181864 shift quotients
+All finite tests passed.
+
+4. Specializzazione alla famiglia senza ipotesi di trasferimento
+Compilazione iniziale di AutomorphicFamily.lean e AuditExternal.lean
+per i registri di riferimento. Nuova compilazione in cartella separata
+con uniform120/verify_external.py, confronto con il registro atteso
+e controllo con leanchecker.
++ lean -DwarningAsError=true -o AutomorphicFamily.olean AutomorphicFamily.lean
++ lean -DwarningAsError=true AuditExternal.lean
+AutomorphicFamily Level23.Artin.CubicFamily.uniform120 [propext, Classical.choice, Quot.sound]
+AutomorphicFamily Level23.Artin.CubicFamily.unitary_irreducible [propext, Classical.choice, Quot.sound]
+AutomorphicFamily Level23.Artin.CubicFamily.local_classification [propext, Classical.choice, Quot.sound]
+AutomorphicFamily Level23.Artin.CubicFamily.automorphic_family [propext, Classical.choice, Quot.sound]
+Verified 4 named declarations in 1 modules.
+'Level23.Artin.CubicFamily.uniform120' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.unitary_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.local_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v AutomorphicFamily
+replaying AutomorphicFamily
+Final unitary family verification complete.

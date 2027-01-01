@@ -1,0 +1,7 @@
+GlobalCFT
+LocalCFT
+IdealCFT
+FrobeniusCFT
+ClassTransfer
+HeckeStrip
+IdelicResults

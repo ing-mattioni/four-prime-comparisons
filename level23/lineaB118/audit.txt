@@ -1,0 +1,8 @@
+Level23.LineB.irreducible_of_part [propext, Classical.choice, Quot.sound]
+Level23.LineB.polar_replicate [propext, Classical.choice, Quot.sound]
+Level23.LineB.reciprocity_of_data [propext, Classical.choice, Quot.sound]
+Level23.LineB.SimplePart [propext, Quot.sound]
+Level23.LineB.Completed [propext, Classical.choice, Quot.sound]
+Level23.LineB.singleton_twist [propext, Quot.sound]
+Level23.LineB.shifted_factors [propext, Classical.choice, Quot.sound]
+Native adapter parsed only. No gln proof was checked here.

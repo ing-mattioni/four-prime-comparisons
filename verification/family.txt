@@ -1,0 +1,16 @@
++ lean -DwarningAsError=true -o RankFamily.olean RankFamily.lean
++ lean -DwarningAsError=true -o SignedFamily.olean SignedFamily.lean
++ lean -DwarningAsError=true AuditExternal.lean
+RankFamily Level23.Artin.CubicFamily.cubic_zero127 [propext, Classical.choice, Quot.sound]
+RankFamily Level23.Artin.CubicFamily.cubic_tower127 [propext, Classical.choice, Quot.sound]
+SignedFamily Level23.Artin.CubicFamily.subquotient130 [propext, Classical.choice, Quot.sound]
+SignedFamily Level23.Artin.CubicFamily.signed130 [propext, Classical.choice, Quot.sound]
+Verified 4 named declarations in 2 modules.
+'Level23.Artin.CubicFamily.cubic_zero127' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.cubic_tower127' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.signed130' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.subquotient130' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v RankFamily SignedFamily
+replaying SignedFamily
+replaying RankFamily
+Final Artin-Tate family verification complete.

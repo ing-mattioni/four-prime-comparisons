@@ -1,0 +1,1307 @@
+Compiled Level23.CoefficientCore
+Compiled Level23.CellProjCount
+Compiled Level23.AdelicLevel
+Compiled Level23.AutomorphicCyclic
+Compiled Level23.CellProjSeries
+Compiled Level23.CubicSquareclasses
+Compiled Level23.CellProjZeta
+Compiled Level23.Cubic
+Compiled Level23.DescentNil
+Compiled Level23.CellProjProduct
+Compiled Level23.CellProjRecover
+Compiled Level23.DescentScalar
+Compiled Level23.DescentObstruction
+Level23/Eta.lean:143:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Level23/Eta.lean:144:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Level23/Eta.lean:208:35: warning: This simp argument is unused:
+  Matrix.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [A, heckeRep, Matrix.vecMul, dotProduct, Fin.sum_univ_two, hcγ, dvd_mul_of_dvd_right hcγ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Level23/Eta.lean:217:25: warning: This simp argument is unused:
+  Matrix.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [A, heckeRep, Matrix.vecMul, dotProduct, Fin.sum_univ_two, hzγ] at hz
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Level23/Eta.lean:232:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Level23/Eta.lean:355:4: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Level23/Eta.lean:386:49: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Level23/Eta.lean:394:49: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Level23/Eta.lean:404:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Level23/Eta.lean:419:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Level23/Eta.lean:443:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Level23/Eta.lean:461:4: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Level23/Eta.lean:495:23: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Level23/Eta.lean:501:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Level23/Eta.lean:505:8: warning: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [term, pow_mul, hw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Level23/Eta.lean:513:52: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  Compiled Level23.FamAdeleLevel
+Compiled Level23.AdelicApprox
+i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Level23/Eta.lean:531:8: warning: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [term, hq, Nat.mul_div_cancel_left n hp.pos, pow_mul, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Level23/Eta.lean:626:2: warning: Unused tactic linter: `push_cast` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Level23/Eta.lean:641:64: warning: This simp argument is unused:
+  Matrix.vecMul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ModularGroup.S, Matrix.mul_apply, Fin.sum_univ_two, dotProduct]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Level23/Eta.lean:641:79: warning: This simp argument is unused:
+  dotProduct
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ModularGroup.S, Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecMul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Level23/Eta.lean:656:64: warning: This simp argument is unused:
+  Matrix.vecMul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ModularGroup.T, Matrix.mul_apply, Fin.sum_univ_two, dotProduct]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Level23/Eta.lean:656:79: warning: This simp argument is unused:
+  dotProduct
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ModularGroup.T, Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecMul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Level23/Eta.lean:663:37: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Level23/Eta.lean:663:51: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Level23/Eta.lean:663:37: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Level23/Eta.lean:663:51: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Level23/Eta.lean:671:24: warning: This simp argument is unused:
+  UpperHalfPlane.coe_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [etaSquare, one_div, inv_neg, he, mul_pow, inv_pow, sqrt_square z.ne_zero,
+    sqrt_square Complex.I_ne_zero, _root_.zpow_neg, zpow_one, Pi.smul_apply, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Level23/Eta.lean:671:47: warning: This simp argument is unused:
+  one_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [etaSquare, UpperHalfPlane.coe_mk, inv_neg, he, mul_pow, inv_pow, sqrt_square z.ne_zero,
+    sqrt_square Complex.I_ne_zero, _root_.zpow_neg, zpow_one, Pi.smul_apply, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Level23/Eta.lean:687:79: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Level23/Eta.lean:687:79: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Level23/Eta.lean:796:49: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Level23/Eta.lean:813:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Level23/Eta.lean:813:2: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Level23/Eta.lean:813:6: warning: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Level23/Eta.lean:822:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Level23/Eta.lean:885:28: warning: This simp argument is unused:
+  Matrix.vecMul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.mul_apply, dotProduct, Fin.sum_univ_two, heckeRep, mkSL, δ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Level23/Eta.lean:885:43: warning: This simp argument is unused:
+  dotProduct
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.mul_apply, Matrix.vecMul, Fin.sum_univ_two, heckeRep, mkSL, δ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Level23/Eta.lean:898:49: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Level23/Eta.lean:918:26: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Try this:
+  [apply] ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Level23/Eta.lean:1051:54: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.descFactorial_self, etaCoeff_stable hm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Level23/Eta.lean:1073:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Level23/Eta.lean:1084:13: warning: This simp argument is unused:
+  SpecialLinearGroup.coe_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [B, SpecialLinearGroup.coe_inv, ModularGroup.coe_S, ModularGroup.coe_T_zpow, Matrix.mul_fin_two,
+    Matrix.adjugate_fin_two, Matrix.mul_apply, Fin.sum_univ_two, sub_eq_add_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Level23/Eta.lean:1084:41: warning: This simp argument is unused:
+  SpecialLinearGroup.coe_inv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [B, SpecialLinearGroup.coe_mul, ModularGroup.coe_S, ModularGroup.coe_T_zpow, Matrix.mul_fin_two,
+    Matrix.adjugate_fin_two, Matrix.mul_apply, Fin.sum_univ_two, sub_eq_add_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Level23/Eta.lean:1085:31: warning: This simp argument is unused:
+  Matrix.mul_fin_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [B, SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_inv, ModularGroup.coe_S, ModularGroup.coe_T_zpow,
+    Matrix.adjugate_fin_two, Matrix.mul_apply, Fin.sum_univ_two, sub_eq_add_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+LeveCompiled Level23.FamLocalGauss
+Compiled Level23.FamLocalJacobi
+Compiled Level23.AdelicUnits
+l23/Eta.lean:1127:9: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Level23/Eta.lean:1129:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Level23/Eta.lean:1313:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Level23/Eta.lean:1404:4: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Level23/Eta.lean:1545:12: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Level23/Eta.lean:1545:21: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Level23/Eta.lean:1545:12: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Level23/Eta.lean:1545:21: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Level23/Eta.lean:1554:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Level23/Eta.lean:1558:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Level23/Eta.lean:1567:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Level23/Eta.lean:1570:69: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Level23/Eta.lean:1590:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Level23/Eta.lean:1594:45: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Level23/Eta.lean:1599:46: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Level23/Eta.lean:1613:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Level23/Eta.lean:1614:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Compiled Level23.Eta
+Compiled Level23.FamPoissonBound
+Compiled Level23.GeoPadic
+Compiled Level23.FamLocalNorm
+Compiled Level23.FamPoisson
+Compiled Level23.FamPoissonShiftBound
+Compiled Level23.FamLocalScale
+Compiled Level23.HZeroContinuation
+Compiled Level23.FamPoissonShift
+Compiled Level23.GeoChoice
+Compiled Level23.FamPoissonResidue
+Compiled Level23.FamLocalCRT
+Compiled Level23.HZeroRealization
+Compiled Level23.FamPoissonRational
+Compiled Level23.FamLocalGaussPrime
+Compiled Level23.HZeroRealizationImage
+Compiled Level23.HZeroRealizationTensor
+Compiled Level23.DescentSummands
+Compiled Level23.IdealSieve
+Compiled Level23.IdelicClass
+Compiled Level23.DescentCriterion
+Compiled Level23.Inertia
+Compiled Level23.IdelicCharacter
+Compiled Level23.LatticeSection
+Compiled Level23.FamSieve
+Compiled Level23.LatticeUnimodular
+Compiled Level23.IntegralRoots
+Compiled Level23.Monomial
+Compiled Level23.NormFactors
+Compiled Level23.MotivePermutation
+Compiled Level23.MonomialBasis
+Compiled Level23.CubicField
+Compiled Level23.DihedralFamily
+Compiled Level23.LocalInduction
+Compiled Level23.MonomialSimple
+Compiled Level23.ArtinEnvelope
+Compiled Level23.DescentFinite
+Compiled Level23.MonomialEuler
+Compiled Level23.HigherRank
+Compiled Level23.IndexTwo
+Compiled Level23.KummerFamily
+Compiled Level23.Rec130Bounds
+Compiled Level23.Rec130Gram
+Compiled Level23.MotiveSimple
+Compiled Level23.Rays
+Compiled Level23.SiegelBase
+Compiled Level23.SiegelIntegral
+Compiled Level23.Reduction
+Compiled Level23.Simple129Category
+Compiled Level23.Siegel
+Compiled Level23.FamGeomShape
+Compiled Level23.Simple129Lattice
+Compiled Level23.Simple129Rep
+Compiled Level23.Simple129Tensor
+Compiled Level23.Span128Density
+Compiled Level23.Simple129Spaces
+Compiled Level23.Simple129Absolute
+Compiled Level23.Span128Laurent
+Compiled Level23.Rec130Burnside
+Compiled Level23.Span128Subquotients
+Compiled Level23.FamGeomDescent
+Compiled Level23.Simple129Descent
+Compiled Level23.Rec130Rigidity
+Compiled Level23.Simple129Regular
+Compiled Level23.Span128Coefficient
+Compiled Level23.Simple129Schur
+Compiled Level23.SplBridgeDensity
+Compiled Level23.UnitaryGram
+Compiled Level23.Standard
+Compiled Level23.UnitaryGramTotal
+Compiled Level23.SplBridgeRank
+Compiled Level23.UnitaryRestricted
+Compiled Level23.Absolute
+Compiled Level23.UnitarySlot
+Compiled Level23.SplBridgeConverse
+Compiled Level23.UnitaryGramLift
+Compiled Level23.UnitaryRestrictedSlots
+Compiled Level23.UnitaryRestrictedTotal
+Compiled Level23.SplBridgeSingleton
+Compiled Level23.ArtinMotive
+Compiled Level23.UnitaryUniqueness
+Compiled Level23.SplBridgeTests
+Try this:
+  [apply] ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Level23/Theta.lean:485:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Level23/Theta.lean:485:21: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Level23/Theta.lean:492:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Level23/Theta.lean:492:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Level23/Theta.lean:609:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Level23/Theta.lean:609:23: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Level23/Theta.lean:632:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Level23/Theta.lean:632:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Level23/Theta.lean:1219:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Level23/Theta.lean:1227:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Level23/Theta.lean:1263:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Level23/Theta.lean:1264:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Level23/Theta.lean:1269:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Level23/Theta.lean:1274:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Level23/Theta.lean:1562:36: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Level23/Theta.lean:1784:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Level23/Theta.lean:1784:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Compiled Level23.Theta
+Compiled lineaB118.Extraction
+Compiled Level23.HZeroProjectors
+Compiled Level23.SplBridgeCriterion
+Compiled Level23.Counts
+Compiled Level23.HZeroShift
+Compiled Level23.FamGeomSimple
+Compiled Level23.HZeroAlgebraImages
+Compiled Level23.Products
+Compiled Level23.HZeroNumerators
+Compiled Level23.Series
+Compiled Level23.HZeroScheme
+Compiled Level23.HZeroConditional
+Compiled Level23.HeckeOne
+Try this:
+  [apply] ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Compiled Level23.Comparison
+Compiled Level23.GeoBridgeCorner
+Compiled Level23.HZeroSchemeProjective
+Compiled Level23.DescentReciprocity
+Try this:
+  [apply] ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Compiled Level23.Identity
+Compiled Level23.HZeroSchemeImages
+Compiled Level23.GeoBridgeSimple
+Compiled Level23.Table
+Compiled Level23.HeckeSeries
+Compiled Level23.ComplexFricke
+Compiled Level23.GeoBridgeArtin
+Compiled Level23.Inert
+Compiled Level23.HeckeIdentity
+Compiled Level23.GeoBridgeReal
+Compiled Level23.GeoBridgeCycle
+Compiled Level23.SplitRoots
+Compiled Level23.Newform
+Compiled Level23.GeoBridgeMatrix
+Compiled Level23.GeoBridgeDescent
+Compiled Level23.Trace
+Compiled Level23.AdelicLift
+Compiled Level23.FamOld
+Compiled Level23.Dimension23
+Compiled Level23.Examples
+Compiled Level23.FamAdeleLift
+Compiled Level23.Cardano
+Compiled Level23.FrobCount
+Try this:
+  [apply] ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Compiled Level23.CubeTest
+Compiled Level23.GeoBridgeCoefficients
+Compiled Level23.ArtinPlaces
+Compiled Level23.Reciprocity
+Compiled Level23.AdelicStrong
+Compiled Level23.GeoBridgeGeometry
+Compiled Level23.CubicInduction
+Compiled Level23.Normalize
+Compiled Level23.AdelicTopology
+Compiled Level23.ArtinInduced
+Compiled Level23.AutomorphicKernel
+Compiled Level23.Class23Basis
+Compiled Level23.AdelicCenter
+Compiled Level23.AdelicMean
+Compiled Level23.Class23Ideals
+Compiled Level23.AdelicQuotient
+Compiled Level23.Correction
+Compiled Level23.AdelicOmega
+Compiled Level23.Class23
+Compiled Level23.AdelicCuspidal
+Compiled Level23.CubicIndUnramified
+Compiled Level23.DimensionLevel
+Compiled Level23.AdelicOrthogonal
+Compiled Level23.AutomorphicOrbit
+Compiled Level23.DimensionAdelic
+Compiled Level23.CubicIndFamily
+Compiled Level23.DimensionAdelicOne
+Compiled Level23.FamAdeleStrong
+Compiled Level23.EmbeddedInductor
+Compiled Level23.CubicIndInfinitude
+Compiled Level23.GeoBridgeAnalytic
+Compiled Level23.FamAdeleTopology
+Compiled Level23.IdelicInduction
+Compiled Level23.LatticeHolomorphic
+Compiled Level23.FamAdeleCenter
+Compiled Level23.GeoBridgeRegular
+Compiled Level23.FamConstantMean
+Compiled Level23.GeoWeight
+Compiled Level23.FamAdeleCharacter
+Compiled Level23.GeoOfPiece
+Compiled Level23.FamConstant
+Compiled Level23.GeoBridgeGalois
+Compiled Level23.FamAdeleOmega
+Compiled Level23.GeoAllPlaces
+Compiled Level23.IdelicOrientation
+Compiled Level23.LatticeTopology
+Compiled Level23.FamAdeleFinite
+Compiled Level23.ReductionLaw
+Compiled Level23.SiegelBridge
+Compiled Level23.LatticeCentral
+Compiled Level23.FamAdeleProperties
+Compiled Level23.AtTwo
+Compiled Level23.SiegelAdelic
+Compiled Level23.FamAdeleResidue
+Compiled Level23.SplBridgeQuotient
+Compiled Level23.LatticeDomain
+Compiled Level23.Primary
+Compiled Level23.FamAdeleRamified
+Compiled Level23.SplBridgeSylvester
+Compiled Level23.Primitive
+Compiled Level23.SplBridgeWeight
+Compiled Level23.SymmetricInduction
+Compiled Level23.CellDirectTraceResolvent
+Compiled Level23.SplBridgeEulerTest
+Level23/Jacobi.lean:112:0: warning: automatically included section variable(s) unused in theorem `Level23.Eisenstein.Data.cancel_phase`:
+  hp
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hp in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled Level23.Jacobi
+Compiled Level23.SplBridgeProjection
+Compiled Level23.CellDirectTraceDerivative
+Compiled Level23.SplBridgeRestricted
+Level23/Local.lean:25:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Level23/Local.lean:29:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Level23/Local.lean:54:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Level23/Local.lean:54:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Level23/Local.lean:62:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Level23/Local.lean:62:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Level23/Local.lean:99:19: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Level23/Local.lean:100:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Level23/Local.lean:170:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Level23/Local.lean:171:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Level23/Local.lean:175:2: warning: Try this:
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Level23/Local.lean:178:8: warning: `HasEnoughRootsOfUnity.exists_primitiveRoot` has been deprecated: Use `HasEnoughRootsOfUnity.exists_isPrimitiveRoot` instead
+
+Hint: Replace the deprecated name:
+  HasEnoughRootsOfUnity.exists_p̵i̲s̲P̲rimitiveRoot
+Level23/Local.lean:183:0: warning: automatically included section variable(s) unused in theorem `Level23.Eisenstein.Local.int_ne`:
+  hp
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hp in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Compiled Level23.Local
+Compiled Level23.CellDirectTrace
+Compiled Level23.UnitaryForm
+Level23/PrimeSymbol.lean:45:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Level23/PrimeSymbol.lean:48:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Level23/PrimeSymbol.lean:90:6: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Level23/PrimeSymbol.lean:91:13: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Level23/PrimeSymbol.lean:91:24: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Compiled Level23.CellDirectPolynomial
+Compiled Level23.PrimeSymbol
+Compiled Level23.PeterssonAdelic
+Compiled Level23.SplBridgeConjugate
+Compiled Level23.CellDirectProduct
+Level23/PrimeLaws.lean:12:6: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Level23/PrimeLaws.lean:13:13: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Level23/PrimeLaws.lean:13:24: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Level23/PrimeLaws.lean:110:14: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Level23/PrimeLaws.lean:116:13: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Compiled Level23.PrimeLaws
+Compiled Level23.LatticeQuotient
+Compiled Level23.SplBridgeFactors
+Level23/RationalSymbol.lean:119:60: warning: This simp argument is unused:
+  Int.natCast_natAbs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [phase]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Compiled Level23.SplBridgeParity
+Compiled Level23.RationalSymbol
+Compiled Level23.UnitaryAction
+Compiled Level23.SplBridgeChange
+Compiled Level23.PrimeReduction
+Compiled Level23.UnitaryStrong
+Compiled Level23.SplBridgeArch
+Compiled Level23.UnitaryCyclic
+Compiled Level23.SiegelHolomorphic
+Compiled Level23.Composite
+Level23/Gauss.lean:41:13: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Level23/Gauss.lean:43:13: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Level23/Gauss.lean:54:19: warning: `HasEnoughRootsOfUnity.exists_primitiveRoot` has been deprecated: Use `HasEnoughRootsOfUnity.exists_isPrimitiveRoot` instead
+
+Hint: Replace the deprecated name:
+  HasEnoughRootsOfUnity.exists_p̵i̲s̲P̲rimitiveRoot
+Compiled Level23.Gauss
+Level23/JacobiSum.lean:34:21: warning: `HasEnoughRootsOfUnity.exists_primitiveRoot` has been deprecated: Use `HasEnoughRootsOfUnity.exists_isPrimitiveRoot` instead
+
+Hint: Replace the deprecated name:
+  HasEnoughRootsOfUnity.exists_p̵i̲s̲P̲rimitiveRoot
+Level23/JacobiSum.lean:102:19: warning: `HasEnoughRootsOfUnity.exists_primitiveRoot` has been deprecated: Use `HasEnoughRootsOfUnity.exists_isPrimitiveRoot` instead
+
+Hint: Replace the deprecated name:
+  HasEnoughRootsOfUnity.exists_p̵i̲s̲P̲rimitiveRoot
+Compiled Level23.JacobiSum
+Level23/PrimeReciprocity.lean:31:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Level23/PrimeReciprocity.lean:32:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Compiled Level23.PrimeReciprocity
+Compiled Level23.AllPrimes
+Level23/Euler.lean:32:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Level23/Euler.lean:48:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Level23/Euler.lean:66:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Compiled Level23.Euler
+Compiled Level23.Class23Prime
+Compiled Level23.Multiplicativity
+Compiled Level23.Class23Split
+Compiled Level23.AllPositive
+Compiled Level23.DivisorBound
+Compiled Level23.Artin
+Compiled Level23.FactorDegrees
+Compiled Level23.ZetaConvolution
+Compiled Level23.Whittaker
+Compiled Level23.ArtinDeterminant
+Compiled Level23.ComplexPlace
+Compiled Level23.IdealCount
+Compiled Level23.AdelicExpansion
+Compiled Level23.AdelicEigen
+Compiled Level23.ClassicalPacket
+Compiled Level23.DedekindZeta
+Compiled Level23.AdelicFrequencies
+Compiled Level23.AdelicSeparation
+Compiled Level23.AdelicDensity
+Compiled Level23.AdelicWhittaker
+Compiled Level23.DimensionConjugation
+Compiled Level23.FamConstantWhittaker
+Compiled Level23.DimensionRotations
+Compiled Level23.HeckeOrbitFrame
+Compiled Level23.HardyWeil
+Compiled Level23.DimensionReconstruct
+Compiled Level23.FamConstantExpansion
+Compiled Level23.HeckeOrbitDiag
+Compiled Level23.PrimeProduct
+Compiled Level23.Profile
+Compiled Level23.DimensionArch
+Compiled Level23.IdelicEuler
+Compiled Level23.HeckeOrbit
+Compiled Level23.Fricke
+Compiled Level23.HardyOrbit
+Compiled Level23.IdelicFrobenius
+Compiled Level23.HeckeOrbitCoset
+Compiled Level23.AutomorphicQuotient
+Compiled Level23.HardyKernel
+Compiled Level23.MellinSeries
+Compiled Level23.AutomorphicSmooth
+Compiled Level23.HeckeOrbitHaar
+Compiled Level23.HardyCoherent
+Compiled Level23.ProfileDecay
+Compiled Level23.PlaceEmbedding
+Compiled Level23.AutomorphicInfinite
+Compiled Level23.HardyRealization
+Compiled Level23.FunctionalEquation
+Compiled Level23.PlaceTopology
+Compiled Level23.AutomorphicScale
+Compiled Level23.Continuation
+Compiled Level23.AutomorphicWhittaker
+Compiled Level23.UnitaryAverage
+Compiled Level23.ArtinL
+Compiled Level23.CubicContinuation
+Compiled Level23.Class23Regroup
+Compiled Level23.ArtinCompletion
+Compiled Level23.Class23Euler
+Compiled Level23.SpecialValues
+Compiled Level23.HardyAction
+Compiled Level23.ArtinConductor
+Compiled Level23.Class23Continue
+Compiled Level23.HardyParameter
+Compiled Level23.HardyFormulas
+Compiled Level23.ConductorMatrix
+Compiled Level23.IdelicProduct
+Compiled Level23.PlaceParameter
+Compiled Level23.RealStructure
+Compiled Level23.AdelicPolynomial
+Compiled Level23.IdelicTransport
+Compiled Level23.ConductorCubic
+Compiled Level23.HZeroArtin
+Compiled Level23.Satake
+Compiled Level23.SplBridgeRamification
+Compiled Level23.OddFamily
+Compiled Level23.ConductorSplitting
+Compiled Level23.UnitaryEigen
+Compiled Level23.SplBridgeNumberField
+Compiled Level23.AnalyticTransfer
+Compiled Level23.AllCubics
+Compiled Level23.FamGeomField
+Compiled Level23.ConductorOdd
+Compiled Level23.PeterssonL2
+Compiled Level23.PlaceLevel
+Compiled Level23.FamLatticeEmbedding
+Compiled Level23.FamGeomScheme
+Compiled Level23.FamilyRoots
+Compiled Level23.FamLatticeCount
+Compiled Level23.FamGeomAll
+Compiled Level23.FamLatticeBinary
+Compiled Level23.HZeroCuspSection
+Compiled Level23.IndexEuler
+Compiled Level23.GeoScalars
+Compiled Level23.FamLatticeDiscr
+Compiled Level23.HZeroCuspAction
+Compiled Level23.FamArithmetic
+Compiled Level23.FamLocalBase
+Compiled Level23.IndexPrime
+Compiled Level23.FamAnalytic
+Compiled Level23.HZeroCuspStrong
+Compiled Level23.FamLocalCharacters
+Compiled Level23.FamLocalDet
+Compiled Level23.FamCoefficients
+Compiled Level23.FamLocalFrob
+Compiled Level23.FamLocalSplit
+Compiled Level23.FamTheta
+Compiled Level23.LocalCosets
+Compiled Level23.PlaceCenter
+Compiled Level23.FamLocalMain
+Compiled Level23.FamHecke
+Compiled Level23.FamMellin
+Compiled Level23.GeoPrimeTower
+Compiled Level23.FamLocalOrder
+Compiled Level23.PlaceCompact
+Compiled Level23.FamBinary
+Compiled Level23.FamCompletion
+Compiled Level23.FamLocalNebentypus
+Compiled Level23.FamConstantSharp
+Compiled Level23.FamClassSum
+Compiled Level23.FamGaussSupport
+Compiled Level23.FamLocalRatio
+Compiled Level23.FamCuspLaw
+Compiled Level23.FamThetaLaw
+Compiled Level23.FamRational
+Compiled Level23.GeoPrimeLetter
+Compiled Level23.FamLatticeTheta
+Compiled Level23.FamCuspRoute
+Compiled Level23.FamThetaLawFricke
+Compiled Level23.GeoPrimeSum
+Compiled Level23.FamCuspLimit
+Compiled Level23.FamBound
+Compiled Level23.FamThetaLawSlash
+Compiled Level23.PlaceFactors
+Compiled Level23.FamCuspHecke
+Compiled Level23.FamModular
+Compiled Level23.FamThetaLawGamma
+Compiled Level23.PlaceUniform
+Compiled Level23.FamCuspVanishing
+Compiled Level23.RationalPlaces
+Compiled Level23.FamThetaLawGammaZero
+Compiled Level23.PlacePivot
+Compiled Level23.RationalTransfer
+Compiled Level23.SplBridgeSwan
+Compiled Level23.SplScheme
+Compiled Level23.PlaceCartan
+Compiled Level23.SplBridgePackage
+Compiled Level23.LocalMatrices
+Compiled Level23.UnitaryLine
+Compiled Level23.CellArtCyclotomic
+Compiled Level23.PlaceWeyl
+Compiled Level23.CellArtDet
+Compiled Level23.SplBridge
+Compiled Level23.CellArtFinite
+Compiled Level23.PSBallChart
+Compiled Level23.CellTwistSimple
+Compiled Level23.PSBallPartition
+Compiled Level23.PlaceSelect
+Compiled Level23.CellArtCompact
+Compiled Level23.Rec130Moments
+Compiled Level23.PSBallPiece
+Compiled Level23.PlaceIwahori
+Compiled Level23.UnitaryReduction
+Compiled Level23.WeightOne
+Compiled Level23.PSBall
+Compiled Level23.CellArtAbsolute
+Compiled Level23.UnitarySimple
+Compiled Level23.AdelicCorrespondence
+Compiled Level23.WhittakerValues
+Compiled Level23.CellArtGeneral
+Compiled Level23.PeterssonSimple
+Compiled Level23.UnitaryLocal
+Compiled Level23.FamConstantFaithful
+Compiled Level23.CellArtLifts
+Compiled Level23.LocalAction
+Compiled Level23.HZeroCusp
+Compiled Level23.CellArtTwist
+Compiled Level23.UnitaryProject
+Compiled Level23.Check126Cubic
+Compiled Level23.Simple129Adic
+Compiled Level23.CellArtExponent
+Compiled Level23.Span128Cyclo
+Compiled Level23.UnitaryFactor
+Compiled Level23.Span128Weights
+Compiled Level23.CellArtPackage
+Compiled Level23.UnitaryPrime
+Compiled Level23.Span128Simple
+Compiled Level23.CellArtArch
+Compiled Level23.LocalDouble
+Compiled Level23.LocalInvariant
+Compiled Level23.UnitarySplit
+Compiled Level23.LocalHaar
+Compiled Level23.CellArtTheorem
+Compiled Level23.UnitaryPlaces
+Compiled Level23.PlaceSpherical
+Compiled Level23.LocalPolynomial
+Compiled Level23.LocalRadial
+Compiled Level23.CellArtContinuous
+Compiled Level23.HardyPetersson
+Compiled Level23.PSChar
+Compiled Level23.LocalRecurrence
+Compiled Level23.PSMeasure
+Compiled Level23.HardyAnalytic
+Compiled Level23.HardyPair
+Compiled Level23.LocalFormula
+Compiled Level23.PSBorel
+Compiled Level23.HardyCoefficient
+Compiled Level23.PSCharUnits
+Compiled Level23.PSCells
+Compiled Level23.HardyCorrespondence
+Compiled Level23.HardyRotation
+Compiled Level23.PSCharBuild
+Compiled Level23.HardyTypes
+Compiled Level23.PSMeasureI
+Compiled Level23.HardyAdmissible
+Compiled Level23.PSMeasureSwap
+Compiled Level23.PSCharClass
+Compiled Level23.PSMeasureCosets
+Compiled Level23.HardyCompact
+Compiled Level23.PSSection
+Compiled Level23.PSEuler
+Compiled Level23.PSMeasureAverage
+Compiled Level23.HardyIdelic
+Compiled Level23.PSFixed
+Compiled Level23.PSConductor
+Compiled Level23.PSMeasureInvariant
+Compiled Level23.PSCut
+Compiled Level23.PlaceNormal
+Compiled Level23.PSHecke
+Compiled Level23.HZeroLine
+Compiled Level23.PSCyclic
+Compiled Level23.LocalCoefficient
+Compiled Level23.PSNorm
+Compiled Level23.Rank127Conductor
+Compiled Level23.PSAdmissible
+Compiled Level23.PSSphericalIndependent
+Compiled Level23.PSHilbert
+Compiled Level23.PSMeasureMass
+Compiled Level23.UnitaryRestriction
+Compiled Level23.UnitaryTensor
+Compiled Level23.PSAction
+Compiled Level23.LocalNewvector
+Compiled Level23.PSLevelSum
+Compiled Level23.UnitaryTensorAction
+Compiled Level23.PSEigen
+Compiled Level23.PSIrreducible
+Compiled Level23.PSHilbertAdmissible
+Compiled Level23.PSFrickeConjugation
+Compiled Level23.PSTotal
+Compiled Level23.UnitaryElementary
+Compiled Level23.PSRepresentation
+Compiled Level23.PSFricke
+Compiled Level23.PSTwist
+Compiled Level23.PSInduction
+Compiled Level23.UnitaryComponents
+Compiled Level23.PSReverseSmooth
+Compiled Level23Idelic
+Compiled Level23.ZeroFree
+Compiled Level23.GlobalCoefficient
+Compiled Level23.ZeroLocation
+Compiled Level23.UnitaryFull
+Compiled Level23.PSReverseSimple
+Compiled Level23Research
+Compiled Level23.CubicBoundary
+Compiled Level23.UnitaryFullAction
+Compiled Level23.CriticalLine
+Compiled Level23.UnitaryCanonical
+Compiled Level23
+Compiled Level23.UnitaryReconstruction
+Compiled Level23Unitary
+Compiled Level23.PSComparison
+Compiled Level23.PSGlobal
+Compiled Level23.PSReverseCoeff
+Compiled Level23.PSReverseComparison
+Compiled Level23.PSGlobalAction
+Compiled Level23.PSImage
+Compiled Level23.PSSmoothTarget
+Compiled Level23.PSBridge
+Compiled Level23.PSAllPrimes
+Compiled Level23Principal
+Compiled Level23.UniLocal
+Compiled Level23.HZeroPlane
+Compiled Level23.UniPSParam
+Compiled Level23.HZeroModels
+Compiled Level23.UniCellLevel
+Compiled Level23.UniCellSum
+Compiled Level23.HZeroReciprocity
+Compiled Level23.UniCellIw
+Compiled Level23.UniPSSection
+Compiled Level23.HZeroZeta
+Compiled Level23.UniCellFront
+Compiled Level23.UniCellData
+Compiled Level23.UniPSAction
+Compiled Level23.HZeroTheorem
+Compiled Level23.UniCellShift
+Compiled Level23.UniCellDiag
+Compiled Level23.UniCellCoeff
+Compiled Level23.UniPSSmooth
+Compiled Level23.FamSystem
+Compiled Level23.HZeroAdic
+Compiled Level23.UniPSReverse
+Compiled Level23.UniPSEigen
+Compiled Level23.FamClassical
+Compiled Level23.FamDistinct
+Compiled Level23.GeoZetaCount
+Compiled Level23.GeoPrimeMain
+Compiled Level23.FamComparison
+Compiled Level23.FamConstantFamily
+Compiled Level23.FamDistinctLinear
+Compiled Level23.FamExamples
+Compiled Level23.GeoZetaMain
+Compiled Level23.GeoZetaDiscr
+Compiled Level23.HZeroConvention
+Compiled Level23.GeoZetaField
+Compiled Level23.FamPrimitive
+Compiled Level23.SplSignUnits
+Compiled Level23.GeoZetaFinish
+Compiled Level23.UniCellSimple
+Compiled Level23.FamNew
+Compiled Level23.UniPSMap
+Compiled Level23.UniPSSpherical
+Compiled Level23.SplZetaFrob
+Compiled Level23.FamTheorem
+Compiled Level23HZero
+Compiled Level23.SplZetaLocal
+Compiled Level23.UniData
+Compiled Level23.UniPSTwist
+Compiled Level23Family
+Compiled Level23.CellResidue
+Compiled Level23.SplZetaSeries
+Compiled Level23.SplZetaTorsion
+Compiled Level23.UniFamily
+Compiled Level23.CellPoints
+Compiled Level23.UniHilbOrbit
+Compiled Level23.CellGeneral
+Compiled Level23.UniPSTwistSmooth
+Compiled Level23.UniSpec
+Compiled Level23.CellRecovery
+Compiled Level23.UniLevel
+Compiled Level23.UniPSInterchange
+Compiled Level23.UniParameters
+Compiled Level23.UniHilbAction
+Compiled Level23.UniShifts
+Compiled Level23.UniWeight
+Compiled Level23.UniPSRecognize
+Compiled Level23.UniHilbPetersson
+Compiled Level23.UniFrame
+Compiled Level23.UniPSTransport
+Compiled Level23.UniHilbSlot
+Compiled Level23.UniHilbArch
+Compiled Level23.UniHecke
+Compiled Level23.UniHilbL2
+Compiled Level23.UniHilbSimple
+Compiled Level23.UniPSProfile
+Compiled Level23.UniMixed
+Compiled Level23.UniPSConverse
+Compiled Level23.UniHilbCusp
+Compiled Level23.UniHilbHardy
+Compiled Level23.UniPSSixth
+Compiled Level23.UniFactor
+Compiled Level23.UniPSEuler
+Compiled Level23.UniSimple
+Compiled Level23.UniComparison
+Compiled Level23.UniDistinct
+Compiled Level23.UniTensor
+Compiled Level23.UniNew
+Compiled Level23.UniClassification
+Compiled Level23.UniTheorem
+Compiled Level23Uniform
+Compiled Level23.GeoFactors
+Compiled Level23.GeoArch
+Compiled Level23.GeoTransport
+Compiled Level23.GeoArtin
+Compiled Level23.SplSignBase
+Compiled Level23.GeoPacket
+Compiled Level23.SplSignLocal
+Compiled Level23.GeoGeometry
+Compiled Level23.SplSignScalar
+Compiled Level23.SplAnalytic
+Compiled Level23.GeoProduct
+Compiled Level23.GeoInterface
+Compiled Level23.SplCharacter
+Compiled Level23.SplSign
+Compiled Level23.SplSignGauss
+Compiled Level23.GeoTheorem
+Compiled Level23.SplBlocks
+Compiled Level23.SplOmega
+Compiled Level23.SplPoints
+Compiled Level23.SplSignReflection
+Compiled Level23Geometric
+Compiled Level23.SplZetaCount
+Compiled Level23.SplSignBoundary
+Compiled Level23.SplFourier
+Compiled Level23.SplZetaGlobal
+Compiled Level23.SplZetaQuadratic
+Compiled Level23.SplIrrep
+Compiled Level23.SplZetaResolvent
+Compiled Level23.SplProjection
+Compiled Level23.SplZetaClass
+Compiled Level23.SplSignEndpoint
+Compiled Level23.SplZetaBrauer
+Compiled Level23.SplShapes
+Compiled Level23.SplZeta
+Compiled Level23.SplClassify
+Compiled Level23.SplParameter
+Compiled Level23.SplProjector
+Compiled Level23.SplPartner
+Compiled Level23.SplSlope
+Compiled Level23.SplProduct
+Compiled Level23.SplRealizations
+Compiled Level23.SplMatch
+Compiled Level23.SplSubfield
+Compiled Level23.SplTheorem
+Compiled Level23.UniqArtScalar
+Compiled Level23.CellShift
+Compiled Level23.SplTransfer
+Compiled Level23.UniqArtRegular
+Compiled Level23.Rank127Analytic
+Compiled Level23.Check126Convention
+Compiled Level23.CellLocal
+Compiled Level23.Rec130Shift
+Compiled Level23Splitting
+Compiled Level23.CellProduct
+Compiled Level23.UniqArtClass
+Compiled Level23.CellPolesBase
+Compiled Level23.Rec130Fibre
+Compiled Level23.UniqArtMatch
+Compiled Level23.CellGlobal
+Compiled Level23.CellPoles
+Compiled Level23.CellPolesResidue
+Compiled Level23.CellComparison
+Compiled Level23.UniqArtTrace
+Compiled Level23.UniqArtPermutation
+Compiled Level23.CellPolesInterior
+Compiled Level23.CellScalar
+Compiled Level23.CellAdic
+Compiled Level23.CellGraded
+Compiled Level23.CellConductor
+Compiled Level23.Rank127Local
+Compiled Level23.CellDirectGraded
+Compiled Level23.CellGradedSimple
+Compiled Level23.CellUniform
+Compiled Level23.Rank127Input
+Compiled Level23.CellGradedSplit
+Compiled Level23.Span128Graded
+Compiled Level23.CellTransport
+Compiled Level23.Rank127Tower
+Compiled Level23.Rec130Selection
+Compiled Level23.Span128Realization
+Compiled Level23.CellRegularProd
+Compiled Level23.CellUnified
+Compiled Level23.Rank127Reduction
+Compiled Level23.Rec130Realization
+Compiled Level23.CellRegular
+Compiled Level23.CellPurity
+Compiled Level23.Rec130Blocks
+Compiled Level23.Rank127Theorem
+Compiled Level23.CellFibre
+Compiled Level23.Rec130Signed
+Compiled Level23.Rec130Characters
+Compiled Level23ArtinTate
+Compiled Level23.Rank127Cubic
+Compiled Level23.Span128Effective
+Compiled Level23.Rec130Conclusion
+Compiled Level23.Rec130Cubic
+Compiled Level23.Span128Theorem
+Compiled Level23.Rec130Quotient
+Compiled Level23Reciprocity130
+Local compilation passed for 702 modules.

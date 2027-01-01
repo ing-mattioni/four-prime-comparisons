@@ -1,0 +1,42 @@
+Artin–Tate reciprocity for a family of cubics in Lean
+Publication checks • v1.30.0 • Claudio Mattioni project with OpenAI Codex
+
+Lean 4.35.0 • Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+12 frozen manifests and 917 listed files verified.
+Fresh local build from the source extraction with provisioned package libraries
+690 mathematical modules plus 12 aggregators, 702 successful compilations.
+113 compiler warning markers in the local build log, including historical deprecation and linter messages.
+The fresh audit matched the reference. The base verified its 222 axiom reports.
+7,675 audit occurrences • 7,661 distinct names • 690 local modules.
+Combined kernel replay on the frozen build and again on the fresh build
+Excluded from kernel replay: OMA.Mo131814.etaWork._unsafe_rec
+Excluded 1 unsafe or partial declarations.
+Merged 14 structurally identical theorem declarations.
+Checking 12214 constants from 690 modules.
+Kernel replay passed for 12214 distinct constants from 690 modules.
+
+The excluded etaWork auxiliary is a generated recursive implementation.
+Its safe definition and equations are included.
+The final local extension was also rebuilt separately on its compiled base
+386 named declarations in 46 modules and 577 replayed constants.
+The final family proofs add four named declarations in two separate modules.
+Counts overlap and cannot be summed. Only propext, Classical.choice and
+Quot.sound were permitted by the axiom audits.
+
+Pinned external proof exports from OpenAI Math 384 via the MIT archive
+HeckeArtin replay, audit and LeanChecker passes completed.
+The replay accepted 22,907 submissions, with zero failed or blocked.
+The seven class field theory modules and all six family groups passed
+against the fresh local build using the newly verified HeckeArtin objects.
+The separate historical ERH verification also passed, with 21,826
+accepted submissions and zero failed or blocked.
+The comparison with OpenAI Math 389 is limited to source inspection.
+
+Eighteen historical numerical programs passed, plus supplementary programs
+for the English paper and Italian guide. Their tests do not prove theorems.
+Both PDFs were rebuilt twice in separate directories with matching hashes.
+
+Read verification/REPORT.md, REPRODUCE.md and RELEASE-MAP.md in the ZIP
+for the exact coverage, trust boundaries, commands and hypotheses.
+The general rank criteria require additional data. The general motivic
+correspondence remains open here. Independent human review is pending.

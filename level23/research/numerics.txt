@@ -1,0 +1,17 @@
+Level 23 research checks | Python standard library | exact arithmetic
+S3: 6 exact intertwining identities, 36 multiplication laws, character order 3.
+Inertia: 6 subgroups, 24 normalizer pairs, all changes of lift checked.
+Coefficients in ascending powers of T: 111=(1, -2, 1), 12=(1, 0, -1), 3=(1, 1, 1), ramified=(1, -1)
+Odd m in [1,399]: 200 cubics, 194 squarefree polynomial discriminants, 200 distinct fundamental discriminants.
+Distinctness block: 64 odd m in [257,383], 2016 nonsquare products.
+Extra numerical check: 200 reduced-form class numbers, range 3..3249, all divisible by 3.
+Local checks: 168 primes up to 997 for every m (33600 direct counts vs gcd), plus all other discriminant primes.
+Euler denominators: 33770 pairs; 111=5444, 12=16507, 3=11450, ramified=369.
+Of these, 6 pairs have p^2 dividing the polynomial discriminant; 111=2, 12=4, 3=0, ramified=0.
+Tame conductor predicted from invariant codimensions equals the absolute fundamental discriminant for every sampled m.
+m=1: literal eta product through 512; direct root counts at 1229 primes through 10000, including 23.
+m=1: 10000 positive-index coefficients from the eta product vs the induced Euler factors; a(n)^2 <= 4n throughout.
+Signed permutations: 443 exhaustive cases in ranks 0..4, 192 seeded samples in ranks 1..24 (seed 23).
+Nontrivial cyclic inertia: 173 full-space averages vs signed cycle products on explicit invariant bases.
+Each degree <= n polynomial identity was tested at n+1 distinct integers by fraction-free elimination.
+PASS. No discrepancies in these finite checks.

@@ -1,0 +1,99 @@
+Lean 4.35.0 • 30 dicembre 2026
+
+Compilazione con -DwarningAsError=true in cinque gruppi.
+Il modulo aggregatore è stato ricompilato dopo le ultime aggiunte.
+
+Compiled Level23.AdelicLevel
+Compiled Level23.Class23Basis
+Compiled Level23.AdelicLift
+Compiled Level23.AdelicApprox
+Compiled Level23.AdelicUnits
+Compiled Level23.Class23Ideals
+Compiled Level23.Class23
+Compiled Level23.Class23Prime
+Compiled Level23.AdelicStrong
+Compiled Level23.Class23Split
+Compiled Level23.AdelicEigen
+Compiled Level23.AdelicTopology
+Compiled Level23.AdelicMean
+Compiled Level23.EmbeddedInductor
+Compiled Level23.IdelicClass
+Compiled Level23.AdelicQuotient
+Compiled Level23.IdelicCharacter
+Compiled Level23.AdelicCuspidal
+Compiled Level23.IdelicInduction
+Compiled Level23.IdelicOrientation
+Compiled Level23.IdelicEuler
+Compiled Level23.Class23Regroup
+Compiled Level23.IdelicFrobenius
+Compiled Level23.Class23Euler
+Compiled Level23.IdelicProduct
+Compiled Level23.Class23Continue
+Compiled Level23.IdelicTransport
+Compiled Level23Idelic
+Compiled Level23.AdelicCenter
+Compiled Level23.AdelicOmega
+Compiled Level23.AutomorphicCyclic
+Compiled Level23.AutomorphicKernel
+Compiled Level23.AutomorphicOrbit
+Compiled Level23.HeckeOrbitFrame
+Compiled Level23.HeckeOrbitDiag
+Compiled Level23.HeckeOrbit
+Compiled Level23.AutomorphicQuotient
+Compiled Level23.AutomorphicSmooth
+Compiled Level23.AutomorphicInfinite
+Compiled Level23.HeckeOrbitCoset
+Compiled Level23.HeckeOrbitHaar
+Compiled Level23.AdelicOrthogonal
+Compiled Level23.AdelicExpansion
+Compiled Level23.AdelicPolynomial
+Compiled Level23.AdelicDensity
+Compiled Level23.AdelicCorrespondence
+Compiled Level23.AdelicFrequencies
+Compiled Level23.AdelicSeparation
+Compiled Level23.AutomorphicScale
+Compiled Level23.AdelicWhittaker
+Compiled Level23.AutomorphicWhittaker
+Compiled Level23.WhittakerValues
+Compiled Level23Idelic
+
+Verified 680 named declarations in 51 modules.
+Checked 1229 rational primes up to 10000.
+627 inert, 193 principal split, 408 nonprincipal split, 1 ramified.
+Reduced forms counted by ideal of prime norm
+  [1, 1, 6]  387
+  [2, 1, 3]  408
+  [2, -1, 3]  408
+All grouped Euler polynomials agree with cubic root counts and chi_23.
+p = 2    1 + T + T^2    0 cubic roots    a_2 = -1
+p = 23   1 - T          2 cubic roots    a_23 = 1
+Euler product and eta product agree for 1 <= n <= 10000.
+Discrepancies  0
+
+Reusing previously verified HeckeArtin dependency in [local HeckeArtin cache]
++ lean -DwarningAsError=true -o GlobalCFT.olean GlobalCFT.lean
++ lean -DwarningAsError=true -o LocalCFT.olean LocalCFT.lean
++ lean -DwarningAsError=true -o IdealCFT.olean IdealCFT.lean
++ lean -DwarningAsError=true -o FrobeniusCFT.olean FrobeniusCFT.lean
++ lean -DwarningAsError=true -o ClassTransfer.olean ClassTransfer.lean
++ lean -DwarningAsError=true -o HeckeStrip.olean HeckeStrip.lean
++ lean -DwarningAsError=true -o IdelicResults.olean IdelicResults.lean
++ lean -DwarningAsError=true Audit.lean
+Verified 79 named declarations in 7 modules.
+'HA34.OAI.NumberTheory.ExtendedRiemannHypothesis.classFieldTheory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HA34.OAI.NumberTheory.ExtendedRiemannHypothesis.exists_heckeLFunction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Level23.Inductor.oriented_reciprocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicInduction.arithmetic_correspondence' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v GlobalCFT LocalCFT IdealCFT FrobeniusCFT ClassTransfer HeckeStrip IdelicResults
+replaying IdelicResults
+replaying HeckeStrip
+replaying ClassTransfer
+replaying FrobeniusCFT
+replaying IdealCFT
+replaying LocalCFT
+replaying GlobalCFT
+CFT verification complete.

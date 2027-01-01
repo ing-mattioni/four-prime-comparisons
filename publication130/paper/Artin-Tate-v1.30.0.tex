@@ -1,0 +1,401 @@
+% Reproducible pdfTeX output across build folders.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=25mm,headheight=16pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[breaklinks,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{15334B}
+\definecolor{pine}{HTML}{006964}
+\definecolor{muted}{HTML}{476071}
+\definecolor{tint}{HTML}{EDF5F3}
+\definecolor{dark}{HTML}{182933}
+\hypersetup{linkcolor=pine,citecolor=pine,urlcolor=pine,
+pdftitle={Artin-Tate reciprocity for a family of cubics in Lean},
+pdfauthor={Claudio Mattioni project with OpenAI Codex},
+pdfsubject={Signed cyclotomic twists, simple subquotients and criteria in arbitrary rank}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}Claudio Mattioni project \enspace / \enspace Formal number theory}
+\fancyhead[R]{\small\sffamily\color{pine}Artin--Tate reciprocity in Lean}
+\fancyfoot[L]{\small\sffamily\color{muted}Research preprint \enspace / \enspace v1.30.0}
+\fancyfoot[R]{\small\sffamily\bfseries\color{pine}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\chapterpage}[2]{\clearpage\pdfbookmark[1]{#2}{pg#1}%
+\noindent{\fontsize{18}{22}\selectfont\bfseries\sffamily\color{pine}#1\quad\color{ink}#2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\addvspace{6pt}\noindent{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\note}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}%
+\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par\medskip}
+\newcommand{\src}[1]{\par\vfill\noindent{\color{pine}\rule{\linewidth}{0.45pt}}\par
+\noindent{\small\sffamily\raggedright\color{muted}\textbf{Lean sources}\quad #1\par}}
+\newcommand{\id}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\F}{\mathbb F}\newcommand{\A}{\mathbb A}
+\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}
+\newcommand{\U}{\mathcal U}\newcommand{\cO}{\mathcal O}
+\newcommand{\GG}{G_{\Q}}\newcommand{\Ga}{\Gamma_m}\newcommand{\ch}{\chi_\ell}
+\newcommand{\GL}{\mathrm{GL}}\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\std}{\mathrm{Std}}\newcommand{\sgn}{\mathrm{sgn}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\rr}{\operatorname{Re}}
+\setlength{\parskip}{3.5pt plus 1pt}\setlength{\parindent}{1.05em}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\renewcommand{\arraystretch}{1.15}\linespread{1.055}
+\raggedbottom
+\begin{document}
+\color{dark}
+\thispagestyle{empty}
+\pdfbookmark[1]{The question}{pg0}
+\noindent{\sffamily\small\bfseries\color{pine}FORMAL NUMBER THEORY\hfill PREPRINT\enspace /\enspace v1.30.0\par}
+\vspace{7mm}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{25}{29}\selectfont
+Artin--Tate reciprocity for a family\\of cubics in Lean\par}
+\vspace{2mm}
+\noindent{\sffamily\large\color{pine}Signed twists, simple subquotients and criteria in arbitrary rank\par}
+\vspace{4mm}
+\noindent{\sffamily\color{muted}Claudio Mattioni \enspace / \enspace Project direction\\
+OpenAI Codex \enspace / \enspace Arguments, formalization, checks and exposition\par}
+\vspace{4mm}
+\noindent\textbf{Abstract.}
+For each positive odd integer \(m\), let \(L_m\) be the splitting field of \(x^3-x-m\) over \(\Q\). We formalize in Lean a correspondence for simple regular representations of \(\Gal(L_m/\Q)\times\mathbb G_m\). Each has a unique integer exponent and one of three finite types. The associated unitary partners have rank one or two. The rank-two partner comes from a weight-one theta series, with a principal-series model at every finite place. Our comparison includes inertia invariants at ramified primes, where the auxiliary prime is different from the residue characteristic.
+
+We also recover the exponent and finite action on simple subquotients of a graded Galois model. In arbitrary rank we give criteria for passing from weight zero or from compatible character data to a global comparison. These criteria require additional inputs. The proof for the cubic family uses a separately replayed class field theory result.
+\note{\textbf{A test at the prime 11.}\quad
+The cubics with \(m=115\) and \(m=127\) both have two distinct roots modulo \(11\). Yet their degree-two Euler denominators at \(11\) are
+\[
+  1-T^2\qquad\text{and}\qquad (1-T)^2.
+\]
+The two traces are \(0\) and \(2\). The missing information is visible in the maximal order. Section 2 gives the computation.}
+\noindent The motivating example \(m=1\) gives the eta product \(\eta(z)\eta(23z)\) studied in the earlier paper \cite{base}. The present work develops the infinite family and its twists. We make no priority claim for the classical mathematics or its formalization.
+
+\vfill
+\noindent{\small\color{muted}\sffamily Independent human mathematical review is pending. The theorem names refer to the accompanying v1.30.0 sources. Section 12 describes verification and attribution.\par}
+
+\chapterpage{1}{The correspondence and its domain}
+Let \(m\) be a positive odd integer and write
+\[
+  f_m=x^3-x-m,\quad \Delta_m=4-27m^2=a^2D,\quad
+  D<0\text{ squarefree},\quad N=|D|.
+\]
+Set \(F_m=\Q[x]/(f_m)\), \(E_m=\Q(\sqrt D)\), \(\Ga=\Gal(L_m/\Q)\), and let \(q_m\colon\GG\twoheadrightarrow\Ga\) be restriction. Here \(\GG=\Gal(\overline{\Q}/\Q)\) and \(\Ga\simeq S_3\). We use arithmetic Frobenius throughout.
+
+\sub{The category}Let \(k\) be a field of characteristic zero. In the full subcategory \id{CategoryAt} of \(k\)-representations of \(\Ga\times k^\times\), every matrix coefficient \(\lambda(X(\gamma,t)v)\) is a polynomial in the indicators of the components of \(\Ga\), \(t\) and \(t^{-1}\). Regularity here is a condition on functions. In particular it allows negative exponents.
+
+\note{\textbf{Theorem A \enspace(\id{signed130}).}
+For every simple object \(X\) there is a unique \(j\in\Z\) for which
+\[
+ X(\gamma,t)=t^j\rho(\gamma)
+\]
+with \(\rho\) irreducible. There is a unique type in the table below giving the correspondence and signed lift. The representation is finite dimensional.}
+
+\noindent Write \(\pi_m\) for the unitary representation constructed from the theta form, \(\chi_D\) for the quadratic character, and \(P_{\pi,p}\) for the Euler denominator. The partners in the table have unitary normalization before twisting.
+\begin{center}\small
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}llccc@{}}\toprule
+Finite type & Partner \(\pi\) & Rank & Conductor & Gamma factor at weight \(2j\)\\\midrule
+Trivial & \(1\) & 1 & 1 & \(\Gamma_{\R}(s-j)\)\\
+Sign & \(\chi_D\) & 1 & \(N\) & \(\Gamma_{\R}(s-j+1)\)\\
+Standard & \(\pi_m\) & 2 & \(N\) & \(\Gamma_{\C}(s-j)\)\\\bottomrule
+\end{tabular*}
+\end{center}
+For every prime \(\ell\) and ring map \(i\colon\Z_\ell\to k\), restriction along \((q_m,i\circ\ch)\) gives an irreducible representation \(X_\ell\). For any \(\sigma\colon k\to\C\) and \(p\ne\ell\), coefficientwise application of \(\sigma\) gives
+\[
+ \sigma\det(1-T\Fr_p\mid X_\ell^{I_p})=P_{\pi,p}(p^jT). \tag{1}
+\]
+The maps are quantified when supplied. Existence of an embedding of every \(k\) into \(\C\) is unnecessary. The uniqueness concerns the type in this family. Sections 6--7 give the argument and the analytic normalization.
+\src{\id{bridge130/SignedFamily.lean}, \id{Rec130Cubic}, \id{Rec130Signed}, \id{UniqArtMatch}. Bare module names refer to files under \id{level23/Level23/}.}
+
+\chapterpage{2}{What changes at an index prime?}
+Reduction modulo \(2\) gives \(x^3+x+1\), a cubic without roots in \(\F_2\). Thus \(f_m\) is irreducible. Its negative discriminant gives the full symmetric group, with complex conjugation a transposition. Since \(\Delta_m\equiv1\bmod 8\), so is \(D\). The quadratic field has discriminant \(D\) and \(N\equiv7\bmod 8\).
+
+\sub{The finite rule}On the sum-zero plane of the three roots, take the determinant \(P_{m,p}(T)\) of \(1-T\Fr_p\) on inertia invariants. Write \(r_p\) for the number of distinct roots of the reduced cubic. Let \(a_p(m)\) be the negative of the linear coefficient of \(P_{m,p}\). Then \(P_{m,p}=1-a_p(m)T+\chi_D(p)T^2\), with the following cases.
+\begin{center}\small
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}llcc@{}}\toprule
+Condition & Additional datum & \(a_p(m)\) & \(P_{m,p}(T)\)\\\midrule
+\(p\nmid\Delta_m\) & \(r_p=0\) & \(-1\) & \(1+T+T^2\)\\
+ & \(r_p=1\) & 0 & \(1-T^2\)\\
+ & \(r_p=3\) & 2 & \((1-T)^2\)\\
+\(p\mid D\) & inertia fixes a line & 1 & \(1-T\)\\
+\(p\mid\Delta_m,\ p\nmid D\) & \(D\) nonsquare mod \(p\) & 0 & \(1-T^2\)\\
+ & \(D\) square mod \(p\) & 2 & \((1-T)^2\)\\\bottomrule
+\end{tabular*}
+\end{center}
+Away from \(\Delta_m\), Frobenius permutes three distinct roots. Removing the constant line subtracts one from its trace. At a divisor of \(\Delta_m\), \(p\ne2,3\) and the reduction has a simple root and a double root. The simple root lifts, so the local permutation group fixes a letter. Its only possible nonidentity element is a transposition. The quadratic resolvent therefore detects the full local action. At \(p\mid D\) inertia has order two and the fixed line has Frobenius eigenvalue one. This also explains the conductor \(N\), with zero Swan term.
+
+\sub{Two reductions at 11}For \(m=115,127\), respectively,
+\[
+ \Delta_m=11^2(-2951),\quad 11^2(-3599),\qquad D\bmod 11=8,\quad 9.
+\]
+The roots modulo \(11\) are \(\{4,9\}\) and \(\{2,7\}\). The residue \(8\) is a nonsquare and \(9\) a square. Thus the last two rows apply. The trace rule \(r_p-1\), used outside its range, would have returned \(1\) twice.
+
+\sub{A direct lifting check}Put \(c=-2\) for \(m=115\) and \(c=2\) for \(m=127\). In both cases \(f_m(c)=-121\) and \(f'_m(c)=11\), so
+\[
+ f_m(c+11y)=121(-1+y+3cy^2+11y^3).
+\]
+The remaining quadratic modulo \(11\) has no roots in the first case and two in the second. Including the simple root, the counts modulo \(11^3\) are \(1\) and \(23\). These illustrative computations are reproduced by the guide's script.
+\src{\id{OddFamily}, \id{ConductorOdd}, \id{FamilyRoots}, \id{IndexEuler}, \id{FamLocalMain}. The accompanying numerical examples also enumerate the lifts modulo \(11^3\).}
+
+\chapterpage{3}{Building the weight-one form}
+The alternating subgroup \(A_3\) fixes \(E_m\). Since the inertia groups in \(L_m/\Q\) have order one or two, \(L_m/E_m\) is unramified at finite places. The plane representation is induced from a nontrivial character of the cyclic group \(\Gal(L_m/E_m)\). Applying class field theory gives an ideal class character \(c\) of order three. The class field step uses the separately verified \id{HeckeArtin} export \cite{ha}. This is the external mathematical input to the family construction.
+
+\sub{From ideals to coefficients}With \(q=e^{2\pi iz}\) the series is
+\[
+ h_m(z)=\sum_{0\ne\mathfrak a\subseteq\cO_{E_m}}
+ c([\mathfrak a])\,q^{\mathrm N\mathfrak a}
+ =\sum_{n\ge1}a_n(m)q^n .
+\]
+Conjugation on ideals interchanges \(c\) and its inverse without changing norms. The coefficients are integers. The local ideal sums give the inverse of the polynomial in Section 2, hence \(a_1=1\), multiplicativity at coprime indices and
+\[
+ a_{p^{e+2}}=a_p a_{p^{e+1}}-\chi_D(p)a_{p^e}\qquad(e\ge0).
+\]
+Here and below the argument \(m\) is suppressed when fixed. At a ramified prime the quadratic term vanishes, and all prime-power coefficients are one.
+
+\sub{Transformation and cusps}Rewrite each ideal class contribution as a lattice theta series with the unit multiplicity removed. The sum of the class weights vanishes. Poisson summation in two variables and finite Gauss sums give the transformation law on \(\Gamma_0(N)\). To handle the other cusps one needs more than vanishing of the constant term at infinity. The proof bounds the series at the cusps and uses the \(T_2\) eigenvalue \(-1\) to force all cusp constants to vanish.
+
+The resulting element of \(\mathrm{CuspForm}(\Gamma_1(N),1)\) has primitive character \(\chi_D(d)=(d/N)\) in Jacobi notation. It satisfies the Hecke equations including \(U_p\) at the level. Separating this primitive character from the characters at proper divisors excludes the span of old degeneracy images.
+
+\note{\textbf{Sharp bound.} For \(n>0\), \(3a_n(m)^2\le4n\), with equality exactly for \(n=3\) and \(3\mid m\). More precisely \(a_n(m)^2>n\) exactly for \(n\in\{3,15\}\) with \(n\mid m\). For \(m=15\), both \(3\) and \(5\) split completely, giving \(a_{15}=4\).}
+
+For a quick explanation of the bound, divide \(a_{p^e}^2\) by \(p^e\). At \(2\) the coefficients have absolute value at most one. For \(p\ge3\) the ratio is bounded by \((e+1)^2/p^e\). Only \(p=3,e=1\) can exceed one. To keep the product above one, all additional prime powers must contribute more than \(3/4\). Only \(5^1\) can do so. At 3 and 5 complete splitting occurs precisely when the prime divides \(m\).
+
+\src{\id{family119/FamilyTransfer.lean}, \id{family119/FamilyReciprocity.lean}, \id{FamLatticeTheta}, \id{FamThetaLawGammaZero}, \id{FamCuspVanishing}, \id{FamNew}, \id{FamConstantSharp}.}
+
+\chapterpage{4}{The adelic orbit and its local models}
+Let \(\Phi_m\) denote the adelic lift of \(h_m\). Its central character is unitary and quadratic. The constant term along \(\Q\backslash\A_{\Q}\) vanishes for every right translate. Integrating on a finite-volume measurable section gives the Petersson form. Let \(\pi_m\) be the completion of the span of the right translates in this norm.
+
+\sub{Why the orbit is irreducible}Write \(e\) for the normalized cyclic vector. A recurrence on double cosets uses the local Hecke equation and its adjoint, including the level equations. For a vector \(x\) with the same simultaneous data and real weight as \(e\), the mixed coefficient satisfies
+\[
+ \langle x,\pi_m(g)e\rangle=
+ \langle x,e\rangle\,\varphi_\infty(g_\infty)\prod_p\varphi_p(g_p).
+\]
+Only finitely many local factors differ from one. The component of \(x\) orthogonal to \(e\) is therefore orthogonal to the cyclic span and vanishes. A closed invariant subspace of a unitary representation gives a commuting orthogonal projection. It sends \(e\) to the same simultaneous line, hence to \(0\) or \(e\). Cyclicity finishes the proof. The argument does not require the full space of classical forms of level \(N\) to be one dimensional.
+
+\sub{Normalized induction}At \(p\), write \(\omega_p\) for the local central character. Our convention for the principal series is
+\[
+ f\left(\begin{pmatrix}u&b\\0&w\end{pmatrix}g\right)
+ =\alpha(u)\beta(w)|u/w|_p^{1/2}f(g).
+\]
+Put \(E(\alpha,T)=1-\alpha(p)T\) if \(\alpha\) is trivial on units, and \(1\) otherwise. The equivalence in \id{local_classification} characterizes the smooth isometric model by the two conditions
+\[
+ \alpha\beta=\omega_p,\qquad E(\alpha,T)E(\beta,T)=P_{m,p}(T).
+\]
+For \(p\nmid N\) both characters are unramified. At \(p\mid N\) the pair is \(1,\omega_p\), in either order. The smallest \(n\) with nonzero \(K_1(p^n)\)-fixed space is \(v_p(N)\), and at that level the space is a line.
+
+For instance \(m=5\) gives \(N=671=11\cdot61\). At either level prime the ramified character satisfies \(\omega_p(p)=(p/(N/p))=-1\), in Jacobi notation. That sign does not produce an extra Euler factor. Only the trivial character contributes, giving \(1-T\) at both places.
+
+The real model uses Hardy spaces. The completed restricted tensor product with the chosen local unit vectors recovers the orbit. Along a sequence of strictly increasing levels, distinct central characters force all intertwining maps between different members to vanish. This statement concerns the selected sequence.
+
+\src{\id{uniform120/AutomorphicFamily.lean}, \id{UniHilbCusp}, \id{UniFactor}, \id{UniSimple}, \id{UniClassification}, \id{UniNew}, \id{UniHilbHardy}, \id{UniTensor}, \id{UniDistinct}.}
+
+\chapterpage{5}{The finite quotient and its three types}
+The embeddings of \(F_m\) give the permutation representation on three letters. Constants and the sum-zero plane are the images of
+\[
+ e_{\mathbf 1}=\tfrac13 J,\qquad e_{\std}=I-\tfrac13 J,
+\]
+where \(J\) has every entry one. The quadratic field supplies the other line by antisymmetrization on two embeddings. Passing to the six embeddings of \(L_m\) gives the regular representation, with a second copy of the plane. The rational models split over any field of characteristic zero.
+\begin{center}\small
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+Type & Identity & Transposition & Three-cycle & Regular multiplicity\\\midrule
+\(\mathbf 1\) & 1 & 1 & 1 & 1\\
+\(\sgn\) & 1 & \(-1\) & 1 & 1\\
+\(\std\) & 2 & 0 & \(-1\) & 2\\\bottomrule
+\end{tabular*}
+\end{center}
+\sub{A single trace}Complex conjugation interchanges the nonreal roots. Its trace distinguishes the three irreducibles of this fixed quotient. Comparing this trace across different splitting fields would discard the identity of the quotient. A further distinction matters in the regular representation. Isomorphic copies of the plane can occur as different embedded subspaces.
+
+\sub{The argument without a prescribed projector}Let \(V\) be a nonzero irreducible representation of \(\GG\) trivial on \(\ker q_m\). For a nonzero linear functional \(\lambda\), the coefficient map
+\[
+ v\longmapsto\bigl(\gamma\longmapsto\lambda(\gamma^{-1}v)\bigr)
+\]
+is nonzero and has invariant kernel. Irreducibility forces the kernel to be zero. The target has dimension six, so \(V\) is finite dimensional. The classification identifies a rational model up to isomorphism. The statement about a particular embedded subspace uses a descent argument and can require a number field of coefficients.
+
+For the regular action the two plane copies explain the square in the factorization
+\[
+ \zeta_{L_m}(s)=\zeta(s)L(s,\chi_D)L(s,h_m)^2
+ \qquad(\rr(s)>1).
+\]
+For \(F_m\) only the constant line and one plane occur. The corresponding factorization is \(\zeta_{F_m}(s)=\zeta(s)L(s,h_m)\).
+
+\sub{The analytic comparison}The trivial, sign and plane types give \(\zeta(s)\), \(L(s,\chi_D)\) and \(L(s,h_m)\). For the plane the Mellin transform yields an entire completion satisfying
+\[
+ \Lambda_m(s)=N^{s/2}\Gamma_{\C}(s)L(s,h_m)\quad(\rr s>1),\qquad
+ \Lambda_m(1-s)=\Lambda_m(s).
+\]
+The reflection identity holds on the whole plane. At a pole of the gamma factor the product is understood by continuation.
+
+\src{\id{geometric121/GeometricFamily.lean}, \id{splitting122/SplittingFamily.lean}, \id{atlas125/UniversalFamily.lean}, \id{UniqArtRegular}, \id{UniqArtClass}, \id{UniqArtTrace}, \id{FamCompletion}.}
+
+\chapterpage{6}{One cyclotomic character detects the weights}
+The underlying algebraic argument applies to any finite quotient \(q\colon\GG\twoheadrightarrow\Gamma\). Fix \(\ell\) and a map \(i\colon\Z_\ell\to k\) as in Section 1. Set \(\chi=i\circ\ch\). We explain why restricting regular representations along
+\[
+ \GG\longrightarrow\Gamma\times k^\times,\qquad g\longmapsto(q(g),\chi(g))
+\]
+retains their stable subspaces.
+
+\sub{Density on each component}A polynomial in the indicated coordinates becomes a Laurent polynomial on a component. Infinitely many distinct torus values there force it to vanish identically if it vanishes on the sample. Conversely, finitely many values on one component can be killed by a polynomial multiplied by that component's indicator.
+
+Choose a prime \(p>\ell\) and an arithmetic Frobenius lift \(g\) at \(p\). Then \(g^{|\Gamma|}\) belongs to \(\ker q\) and has cyclotomic value \(p^{|\Gamma|}\). Its nonnegative powers, translated by a lift of each component, give infinitely many distinct values. This proves the required density even if the two field extensions intersect. Testing matrix coefficients against linear forms annihilating a subspace transports stability from the dense image to the whole group.
+
+\sub{Extracting a single exponent}For an irreducible regular action \(R\), choose \(v,\lambda\) with \(\lambda(v)\ne0\). Select a nonzero Laurent coefficient of degree \(j\) in \(\lambda(R(1,u)v)\). For fixed \(t\), the central endomorphism \(R(1,t)-t^j I\) cannot be surjective. A preimage of \(v\) would express the chosen Laurent polynomial as \(b(tu)-t^j b(u)\), whose \(j\)-th coefficient is zero. Irreducibility forces the endomorphism to vanish. Restriction to \((\gamma,1)\) recovers the finite action and the infinitude of \(k^\times\) gives uniqueness of \(j\).
+
+\note{\textbf{Theorem B \enspace(\id{subquotient130}).}
+Take \(\Gamma=\Ga\). For any finite-group action \(\tau\) and \(r\ge0\), let \(M/N'\) be a simple subquotient of
+\[
+ \bigoplus_{a=0}^r(\tau\circ q_m)\chi^a .
+\]
+There is a unique pair of an index \(0\le j\le r\) and an irreducible action \(\rho\) of \(\Ga\) on the quotient for which its given Galois action is \((\rho\circ q_m)\chi^j\). It has the partner and comparisons of Theorem A.}
+The degree bound on the torus coefficients passes to the subquotient. This explains the shorter exponent range in Theorem B. No projector is part of its input.
+\src{\id{Span128Density}, \id{Span128Cyclo}, \id{Span128Simple}, \id{Span128Graded}, \id{Rec130Quotient}, \id{bridge130/SignedFamily.lean}.}
+
+\chapterpage{7}{Inertia, Frobenius and analytic shifts}
+For each \(p\ne\ell\) and a choice of prime above \(p\), write \(I_p\subset\GG\) for the corresponding inertia subgroup. An arithmetic Frobenius lift acts on the residue field by \(x\mapsto x^p\). The action on inertia invariants is independent of the lift. The comparison is formulated for every such choice.
+
+\sub{Proof of (1)}Section 6 reduces the action to \((\rho\circ q_m)\chi^j\), with \(j\) possibly negative. On \(I_p\) the cyclotomic character is one, so twisting leaves the invariant subspace unchanged. On a Frobenius lift its value is \(p\). Passing from absolute inertia to the finite quotient and then extending scalars respects invariants by the averaging idempotent on the finite image. Consequently
+\[
+ \det(1-T\Fr_p\mid X_\ell^{I_p})=
+ \det\bigl(1-p^jT\rho(q_m(\Fr_p))\mid(\rho\circ q_m)^{I_p}\bigr).
+\]
+The right side after scalar comparison is exactly (1) by the finite-type calculation. At a prime dividing \(N\) the plane contributes \(1-p^jT\). For example \(m=1\), \(j=-1\), \(p=23\) give \(1-T/23\) when \(\ell\ne23\). No comparison at \(p=\ell\) using \(p\)-adic Hodge theory is asserted.
+
+\sub{A negative exponent at the index prime}For the two plane representations of Section 2, twisting by \(j=-1\) gives denominators \(1-T^2/121\) and \((1-T/11)^2\) at \(11\) for \(\ell\ne11\). The first two coefficients after the constant in their inverses are respectively \(0,1/121\) and \(2/11,3/121\). The factor \(11^{-1}\) multiplies the eigenvalues, while the finite type is unchanged.
+
+\sub{Ordinary and completed functions}Let \(S_\pi(s)\) be the product of the scaling factors, including the conductor and gamma terms, viewed meromorphically. Shifting the Euler datum by weight \(2j\) substitutes \(p^jT\) into each polynomial and replaces \(S_\pi(s)\) by \(S_\pi(s-j)\). In the domain \(\rr(s)>1+j\) the Euler product therefore agrees with \(L(s-j,\pi)\). Uniqueness of meromorphic continuation gives, in the project's meromorphic normal form,
+\[
+ L_j(s)=L(s-j,\pi),\qquad \Lambda_j(s)=\Lambda(s-j,\pi).
+\]
+For a conductor \(Q\), retaining \(Q^{s/2}\) in place of \(Q^{(s-j)/2}\) multiplies the second expression by \(Q^{j/2}\). At level 23 and \(j=1\) the factor is \(\sqrt{23}\).
+
+\note{\textbf{A convention check.} All three \(S_3\) types are self-dual. To expose an accidental inversion, the project uses a cubic character modulo \(7\). Its arithmetic Frobenius at \(2\) has value \(\zeta_3\), whereas the inverse gives \(\zeta_3^2\).}
+\src{\id{CellAdic}, \id{CellScalar}, \id{Rec130Signed}, \id{Rec130Shift}, \id{Rank127Analytic}, \id{Check126Convention}.}
+
+\chapterpage{8}{A check by counting projective points}
+For a number field \(B\), fix \(r\ge0\), a rational prime \(p\) and \(n\ge1\). Take a finite field \(K\) of size \(p^n\) and count pairs
+\[
+ c_{B,r,p}(n)=\#\bigl(\operatorname{Hom}_{\rm ring}(\cO_B,K)\times\PP^r(K)\bigr).
+\]
+The integral model matters at index primes. A map to \(K\) kills a prime ideal above \(p\). The number of embeddings of a residue field of degree \(f\) into \(K\) is \(f\) if \(f\mid n\) and zero otherwise. Counting lines in \(K^{r+1}\) gives
+\[
+ c_{B,r,p}(n)=\left(\sum_{j=0}^r p^{nj}\right)
+                 \sum_{\substack{\mathfrak p\mid p\\ f_{\mathfrak p}\mid n}}
+                        f_{\mathfrak p}.
+\]
+This counts each distinct prime ideal once, irrespective of its ramification index. Taking the formal exponential gives an identity in \(\C[[T]]\),
+\[
+ \exp\left(\sum_{n\ge1} c_{B,r,p}(n)\frac{T^n}{n}\right)
+ =\prod_{\mathfrak p\mid p}\prod_{j=0}^r
+       \bigl(1-(p^jT)^{f_{\mathfrak p}}\bigr)^{-1}. \tag{2}
+\]
+\sub{A finite converse}Divide by the positive projective factor. The remainder is \(\sum_{d\mid n}d\,m_d\), where \(m_d\) counts primes of degree \(d\). Induction recovers \(m_n\) by subtracting the proper-divisor terms and dividing by \(n\). Since \(d\le[B:\Q]\), two fields can be compared at this prime using only \(1\le n\le\max([B:\Q],[B':\Q])\). Equality of those counts, equality of local denominators and equality of residue-degree multisets are equivalent for fixed \(p,r\).
+
+\sub{The splitting field}For \(B=L_m\) the finite regular action has constituents \(1,\sgn,\std,\std\). Its graded model supplies one copy in each degree \(0,\ldots,r\). The proof identifies the left side of (2) with the inverse determinant of the Frobenius action on inertia invariants, after comparison of coefficients. Its denominator is
+\[
+ \prod_{j=0}^r(1-p^jT)(1-\chi_D(p)p^jT)P_{m,p}(p^jT)^2.
+\]
+Traces of positive powers recover the point counts. These statements use the indicated model and explicit finite-field points. Identifying a general cohomological realization of projective bundles is a separate problem.
+
+\sub{Returning to 11}For the splitting fields with \(m=115,127\), the respective orders of Frobenius are \(2\) and \(1\). In the regular action the first permutation has three cycles of length two, the second has six fixed points. With \(r=1\) the counts over \(\F_{11}\) are \(0\) and \(72\). Over \(\F_{121}\) both counts become \(6(1+121)=732\). A single extension degree can thus lose the distinction.
+\src{\id{CellGeneral}, \id{CellRecovery}, \id{CellDirectTrace}, \id{atlas125/FibreFamily.lean}, \id{atlas125/TraceFamily.lean}, \id{atlas125/ProjectiveFamily.lean}.}
+
+\chapterpage{9}{The reduction in arbitrary rank}
+Take a nonzero continuous irreducible representation \(\rho\) of \(\GG\) with finite image over an algebraically closed field \(K\) of characteristic zero. The endomorphism space is equipped with a \(T_1\) topology. The theorem \id{artin_tate} constructs the finite Galois field \(L\) cut out by the kernel, a number field \(k\) of coefficients and an equivariant projector \(P\) on the permutation representation of the geometric points of \(\operatorname{Spec}L\). After scalar extension and inflation the image realizes \(\rho\). The presentation by orbit coefficients is unique for the given projector.
+
+\sub{What weight zero must supply}The analytic interface is a catalogue \(A\). An object comes with its rank, a predicate for unitary cuspidality, Euler and completion data and continuation properties. For an embedding \(u\colon k\to\C\) and a candidate \(\pi\), the weight-zero comparison requires the right rank and cuspidality, the finite polynomials, conductor and real factor. At each rational prime it suffices to check a single prime above it and a single lift of arithmetic Frobenius. The test includes ramification.
+
+\note{\textbf{Theorem C \enspace(\id{tower_iff}).}
+For the model and parity data in the reduction, the two conditions below agree for each fixed candidate.
+\[
+ \operatorname{WeightZero}(P_u,\pi)
+ \quad\Longleftrightarrow\quad
+ \operatorname{Tower}(L,P,u,\pi).
+\]
+The tower uses all nonnegative powers, with the prescribed coefficient comparisons, prime-to-\(\ell\) local identities and analytic translations. Its zeroth member gives the reverse implication.}
+
+\sub{Conductor support}For each nonidentity automorphism \(g\) of \(L\), choose an algebraic integer \(x\) it moves. If \(g\) belongs to inertia at a prime over \(p\), then \(p\) divides the nonzero norm of the principal ideal of \(gx-x\). The group is finite, so this gives finite support. The construction permits rational local exponents. The general integrality theorem for Artin conductors is outside the reduction.
+
+For the cubic family the local conductor exponents are known explicitly. In general the definition forms a positive product \(Q=\prod_p p^{e_p}\) with \(e_p\in\Q_{\ge0}\). If the local integer criterion holds for \(N\), then \(Q=N\). The formula in the normalization of Section 7 for \(w=2j\) becomes
+\[
+ \Lambda_{\mathrm{fixed\ conductor}}(s)=Q^{w/4}\Lambda(s-w/2,\pi).
+\]
+
+\sub{Where existence enters}The implication \id{from_strong_artin} assumes \id{StrongArtin A}. It can choose the partner only with this input. For the cubic quotient the two separate specializations \id{cubic_zero127} and \id{cubic_tower127} use the partners of Section 5.
+\src{\id{Rank127Input}, \id{Rank127Conductor}, \id{Rank127Reduction}, \id{Rank127Tower}, \id{Rank127Theorem}, \id{bridge130/RankFamily.lean}.}
+
+\chapterpage{10}{Rigidity and finite local tests}
+Two different trace arguments enter the general criterion. The first selects a single global candidate. The second reconstructs each local polynomial. They use different hypotheses.
+
+\sub{Global selection}Let \(\rho\) be irreducible of finite dimension \(d>0\) over an algebraically closed field of characteristic zero. Suppose its character is the sum of the characters of \(r\) representations \(\sigma_i\) of positive dimensions \(d_i\). It suffices to have equality on a dense subset of the group if both sides are continuous with values in a Hausdorff field. At the identity one gets \(d=\sum_i d_i\).
+
+Extend the actions to the group algebra. If \(x\) acts by zero in every \(\sigma_i\), then for every \(y\),
+\[
+ \tr(\rho(x)\rho(y))=\sum_i\tr(\sigma_i(x)\sigma_i(y))=0.
+\]
+By irreducibility the action of the group algebra on the first space surjects onto the full endomorphism algebra. Nondegeneracy of the trace pairing gives \(\rho(x)=0\). The image of the combined action thus surjects linearly onto a space of dimension \(d^2\), whence
+\[
+ d^2\le\sum_i d_i^2\le\left(\sum_i d_i\right)^2=d^2 .
+\]
+The cross terms force \(r=1\). For this one block equality of dimensions makes the induced map of matrix algebras an isomorphism. Transport of the action gives \(\rho\simeq\sigma_1\). No initial semisimplicity assumption on \(\sigma_1\) is needed.
+
+\sub{Local reconstruction}For two complex matrices \(M,N\) of sizes at most \(d\), possibly different, and a scalar \(c\), the formal result \id{Moments.scaled} gives
+\[
+ \det(1-TM)=\det(1-cTN)
+ \quad\Longleftrightarrow\quad
+ \tr(M^n)=c^n\tr(N^n)\quad(1\le n\le d).
+\]
+For example, writing \(\det(1-TM)=\sum b_i T^i\), the logarithmic derivative yields
+\[
+ b_0=1,\qquad nb_n=-\sum_{i=1}^n b_{n-i}\tr(M^i).
+\]
+This also treats singular matrices. The exponent bound is sharp in general. For \(d\ge1\), a \(d\)-cycle permutation matrix and the zero matrix have the same first \(d-1\) power traces, but determinants \(1-T^d\) and \(1\). The bound concerns how many powers to check \emph{at each prime}. The next criterion quantifies over all primes.
+\src{\id{Rec130Gram}, \id{Rec130Burnside}, \id{Rec130Rigidity}, \id{Rec130Characters}, \id{Rec130Moments}, \id{bridge130/check_moments.py}.}
+
+\chapterpage{11}{A conditional criterion and its limits}
+Let \(F\) be a fully faithful functor from a category with zero morphisms to the category of representations of a group \(G\) over an algebraically closed field \(k\) of characteristic zero. Assume that \(F\) preserves zero morphisms and its essential image is closed under subobjects. If \(X\) is simple then its image is irreducible. Indeed, a nonzero proper invariant subspace would supply a subobject in the image that lifts to contradict simplicity.
+
+\sub{The additional data}Let \(\rho\) be the resulting action, \(B\) the Euler and completion data to be compared, and \(w\in\Z\) the desired weight. The input \id{TraceMatch} contains the following information.
+\begin{enumerate}
+\setlength\itemsep{3pt}
+\item A finite dimension \(d\) for \(\rho\), a list of unitary cuspidal candidates in a catalogue, and one matrix representation of \(G\) of the corresponding positive rank for each entry.
+\item A dense set of group elements on which the sum of those characters agrees with the character of \(\rho\), with continuity of both sides and the Hausdorff condition of Section 10.
+\item Local operators of size at most \(d\) for \(B\) and at most the corresponding rank for each catalogue entry, whose reciprocal characteristic polynomials give the local denominators. For every prime \(p\) and \(1\le n\le d\), the former moment must equal \(p^{nw/2}\) times the sum of the latter moments.
+\item The full scale factor for \(B\), including the conductor, must equal the product of those for the candidates at \(s-w/2\), for every \(s\).
+\end{enumerate}
+The theorem \id{simple_reciprocity} now gives one index, an isomorphism with its group action and the comparison of Euler and analytic data at shift \(w/2\). The global character argument does not imply the separate local hypotheses. The analytic input belongs to the catalogue.
+
+\sub{Comparison with OpenAI Math 389}The public strong Artin challenge \cite{oai} concerns general number fields, the unramified locus and matching of geometric Frobenius with Satake data. Section 9 uses arithmetic Frobenius and asks for additional local and completion information over \(\Q\). Exchanging conventions requires accounting for inversion or duality. Matching at unramified places alone leaves work at the other places.
+
+The archived comparison of 389 inspects source text, import lists and configurations. It does not certify the proofs. No theorem from that corpus supplies a missing hypothesis here. A general motivic correspondence would also require the realization and automorphic inputs beyond this cubic setting \cite{baez}.
+\src{\id{Simple129Category}, \id{Rec130Blocks}, \id{Rec130Conclusion}, \id{bridge130/Check126.md}.}
+
+\chapterpage{12}{Verification, provenance and references}
+\sub{Reading the evidence}The companion uses Lean 4.35.0 and the Mathlib revision beginning \id{56a00585}. Refer to \id{RELEASE-MAP.md} for theorem names across the 21 stages. From a fresh extraction the driver \id{reproduce.py} supports the following checks, described in \id{REPRODUCE.md}.
+\begin{center}\small
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}ll@{}}\toprule
+Mode & Evidence requested\\\midrule
+\id{check} & Twelve frozen manifests, 917 file digests\\
+\id{numbers} & Historical numerical checks, including negative controls\\
+\id{local} & Local library, aggregators and extension audits\\
+\id{family} & Local checks, HeckeArtin, class field theory and final applications\\
+\id{all} & Family route and separate historical verification of the ERH export\\\bottomrule
+\end{tabular*}
+\end{center}
+For the last extension the audit lists 386 named declarations in 46 modules. The kernel replay of these modules covers 577 distinct constants including generated helpers. Four further named theorems in \id{RankFamily} and \id{SignedFamily} have a separate audit and module replay. The counts overlap. The permitted axioms are \id{propext}, \id{Classical.choice} and \id{Quot.sound}. An explicit hypothesis in a theorem type is invisible to an axiom count.
+
+Across the 690 local modules, a separate audit lists 7,675 occurrences of named declarations, with 7,661 distinct names. The combined replay with Lean's kernel checks 12,214 distinct constants. It merges 14 structurally identical theorem declarations and skips one compiler-generated unsafe helper for \id{etaWork}. The safe definition is included. See \id{verification/REPORT.md} for scope and exclusions.
+
+The \id{HeckeArtin} export \cite{ha} supplies the class field theory route. An earlier result on zeros at level 23 uses the separate \id{ExtendedRiemannHypothesis} export. Both follow pinned export paths. Replaying a proof in the same Lean kernel shares its trust assumptions.
+
+\sub{Contributions}Claudio Mattioni proposed the cubic comparison after reading Baez and directed the project. OpenAI Codex developed the arguments, Lean formalizations, checks and text with the credited inputs. The level-23 starting point adapts contributions from Left to Solve by \id{@romechenko}, \id{@Pirat91}, \id{@chenyangsu}, \id{@evnsnclr}, \id{@Kay0k1} and \id{@xor2k}. See the original headers, \id{LICENSE} and \id{NOTICE} under \id{level23/}.
+
+\begingroup\small\raggedright
+\renewcommand{\refname}{\large\sffamily\color{ink}References and source records}
+\begin{thebibliography}{9}
+\setlength\itemsep{1pt}\setlength\parskip{0pt}
+\bibitem{base} C.~Mattioni project with OpenAI Codex. \href{https://github.com/ing-mattioni/four-prime-comparisons/tree/v1.9.0/level23/paper}{Counting roots of \(x^3-x-1\) with a weight-one eta product in Lean}, v1.9.0. For the classical identity see J.-P.~Serre, \href{https://doi.org/10.1090/S0273-0979-03-00992-3}{On a theorem of Jordan}, \emph{Bull. Amer. Math. Soc.} 40 (2003), 429--440, \S5.3 and Note 5.3.
+\bibitem{ha} OpenAI, \href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1}{Math, family 384}. Proof exports and independent verification records at the \href{https://math.mit.edu/~drew/erh/}{MIT archive} maintained by Andrew V.~Sutherland.
+\bibitem{oai} OpenAI, \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/docs/389.md}{Math, family 389}, revision \id{a2bbc6f}. See the \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/StrongArtin.lean}{strong Artin challenge}.
+\bibitem{baez} J.~C.~Baez, \href{https://johncarlosbaez.wordpress.com/2026/12/25/post-millennium-problem-1/}{Post-Millennium Problem 1}, \emph{Azimuth}, 25 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

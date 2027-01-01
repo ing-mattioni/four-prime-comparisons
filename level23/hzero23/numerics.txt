@@ -1,0 +1,6 @@
+Rational projectors on grid 169, idempotents 4, permutations 6
+Primes 9592 direct root counts 669 bound 100000
+Residue degrees and counts [((1, 1), 1), ((1, 1, 1), 1567), ((1, 2), 4823), ((3,), 3201)]
+Ideal coefficients versus zeta times eta 100000
+Gamma scale 80 values, conductor shifts 1680, tolerance 2e-14
+Discrepancies 0

@@ -1,0 +1,28 @@
+Verified 108 SHA-256 digests.
+Running lake env lean Audit.lean
+Verified all 222 axiom reports.
+Running python3 -B -E paper/check_primes.py
+Running python3 -B -E paper/check_indices.py
+Running python3 -B -E paper/check_ideals.py
+Running python3 -B -E paper/check_mellin.py
+Running python3 -B -E verify_form_law.py
+Bound inclusive: 1000000
+Primes above 3 other than 23: 78495
+Principal, secondary, inert: 13032 26153 39310
+Representations checked: 104434
+Running python3 -B -E verify_move.py
+Bound inclusive: 1000000
+Primes above 3 other than 23: 78495
+Principal, secondary, inert: 13032 26153 39310
+Representations checked: 104434
+Representations outside p=101: 104430
+Changes of variables at 3: 52068
+Running python3 -B -E verify_jacobi.py
+Primary numerator and denominator pairs: 32068
+Bound inclusive: 1000000
+Primes above 3 other than 23: 78495
+Principal, secondary, inert: 13032 26153 39310
+Representations checked: 104434
+Cases by (depth, rotation): [((2, 1), 34772), ((2, 2), 34882), ((3, 0), 11704), ((3, 1), 11444), ((3, 2), 11628)]
+Representations outside p=101: 104430
+All requested checks passed.

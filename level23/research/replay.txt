@@ -1,0 +1,36 @@
++ curl -fsSL --retry 3 https://math.mit.edu/~drew/erh/exports/HeckeArtin.solution.ndjson.zst -o sol.zst
++ zstd -dc sol.zst
++ sha256sum --check
++ echo '65330f4a561f611b2ae694fea647bb7bf1b84dab7fa06468d1b3395bf4acb100  sol.ndjson'
+sol.ndjson: OK
++ ./ReadAll
+Read 134356 constants
++ lean -o ERHCompat.olean ERHCompat.lean
++ lean -c ReplayHA.c ReplayHA.lean
++ leanc -O2 -o ReplayHA ReplayHA.c
++ ./ReplayHA
+Fresh 26458
+Required 23548
+accepted 1000, failed 0, blocked 0
+accepted 2000, failed 0, blocked 0
+accepted 3000, failed 0, blocked 0
+accepted 4000, failed 0, blocked 0
+accepted 5000, failed 0, blocked 0
+accepted 6000, failed 0, blocked 0
+accepted 7000, failed 0, blocked 0
+accepted 8000, failed 0, blocked 0
+accepted 9000, failed 0, blocked 0
+accepted 10000, failed 0, blocked 0
+accepted 11000, failed 0, blocked 0
+accepted 12000, failed 0, blocked 0
+accepted 13000, failed 0, blocked 0
+accepted 14000, failed 0, blocked 0
+accepted 15000, failed 0, blocked 0
+accepted 16000, failed 0, blocked 0
+accepted 17000, failed 0, blocked 0
+accepted 18000, failed 0, blocked 0
+accepted 19000, failed 0, blocked 0
+accepted 20000, failed 0, blocked 0
+accepted 21000, failed 0, blocked 0
+accepted 22000, failed 0, blocked 0
+accepted 22907, failed 0, blocked 0

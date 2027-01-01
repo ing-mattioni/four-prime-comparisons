@@ -1,0 +1,121 @@
+import Extraction
+import Results.AllFields.TensorMotives.Main
+import Results.Clauses.NumberFields.HasseWeilTransport.Assembly
+import Results.Clauses.LFunctions.SerreFactors.Main
+
+/-!
+Candidate adapter to the pinned gln source, requiring Lean 4.34.1.
+This file is intentionally separate from the verified level-23 modules.
+In particular, it does not assert that every simple motive has a simple
+realisation. The latter is a hypothesis on a specified weight subspace.
+-/
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 4000000
+set_option synthInstance.maxHeartbeats 400000
+
+open NumberField Matrix
+open CharactersWithLocalConditions (Fld Qb)
+open AutomorphicTensorProduct (CF)
+open LocalLanglandsTheory (localLFactorInv inverseArchimedeanLFactor shifts)
+open MainClauses.ArithmeticGeometry
+open MainClauses.ArithmeticGeometry.Chow (Motive Place)
+attribute [local instance] Place.prime
+
+namespace Level23.LineB.GLN
+
+variable {F : Fld} [NumberField F] {E : Type} [Field E] [NumberField E]
+
+/-- Joint finite and infinite comparison, using the polar convention
+of LocalLanglandsTheory.Completes. L and Λ are the analytic numerators. -/
+def Match (M : Motive F E) (v : Place E) (σ : PadicAlgCl v.ℓ ≃+* ℂ) (w : ℤ) : Prop :=
+  ∃ (n : ℕ) (R : Gal(Qb/F) →* GL (Fin n) (PadicAlgCl v.ℓ))
+    (D : LocalFactors F) (π : CF F) (t : ℕ) (N : ℝ) (η : ℂ) (L Λ : ℂ → ℂ),
+    M.IsPart v w R ∧ IsIrreducible R ∧ IsSerreFactors σ R D w ∧
+    HasArtinConductor σ R N ∧ π.f.Unitary ∧ π.rk = n ∧
+    poles {π} = Multiset.replicate t 0 ∧
+    (∀ s, (∀ p, D.linv p s = localLFactorInv {π} p (s - w / 2)) ∧
+      (D.gamma w s)⁻¹ = inverseArchimedeanLFactor {π} (s - w / 2)) ∧
+    Differentiable ℂ L ∧
+    (∀ s : ℂ, (w : ℝ) / 2 + 1 < s.re →
+      HasProd (fun p => (D.linv p s)⁻¹) (L s / (s - w / 2 - 1) ^ t)) ∧
+    (∀ z : ℂ, 1 < z.re → HasProd (fun p => (localLFactorInv {π} p z)⁻¹)
+      (L (z + w / 2) / (z - 1) ^ t)) ∧
+    IsCompleted D w (Multiset.replicate t 0) N η Λ ∧
+    LocalLanglandsTheory.Completes (localLFactorInv {π}) (shifts {π}) (poles {π})
+      N η (fun z => Λ (z + w / 2)) ∧
+    ∀ (v' : Place E) (σ' : PadicAlgCl v'.ℓ ≃+* ℂ)
+      (R' : Gal(Qb/F) →* GL (Fin n) (PadicAlgCl v'.ℓ)),
+      (∀ a, σ' (v'.j a) = σ (v.j a)) → M.IsPart v' w R' →
+      IsIrreducible R' ∧ IsSerreFactors σ' R' D w ∧ HasArtinConductor σ' R' N
+
+private theorem properties (k : Fld) (L : Type) [Field L] [NumberField L] :
+    Chow.Tensor.TensorMotiveProperties k L :=
+  ⟨Chow.Tensor.basic k L, Chow.Tensor.ring k L,
+    Chow.Tensor.products k L Chow.tensorResult.1, Chow.Tensor.examples k L⟩
+
+private theorem fixed_choices (M : Motive F E) (i : ℕ) (v : Place E) (τ : E →+* ℂ) :
+    ∃ σ : PadicAlgCl v.ℓ ≃+* ℂ, (∀ a, σ (v.j a) = τ a) ∧
+      Nonempty (Qb ≃ₐ[F] AlgebraicClosure F) := by
+  obtain ⟨_,_,_,_,_,h⟩ := Chow.Tensor.Auto.automorphy M i
+  obtain ⟨σ,e⟩ := (h.choices.2.2 v.ℓ).2 v.j τ
+  exact ⟨σ,e,h.choices.1⟩
+
+/-- The selected embedding of E is σ ∘ v.j. -/
+theorem weight (M : Motive F E) (v : Place E) (w : ℤ)
+    (c : Qb ≃ₐ[F] AlgebraicClosure F) (σ : PadicAlgCl v.ℓ ≃+* ℂ)
+    (hs : SimplePart (M.ρ v) ((M.X.degree v (w - 2 * M.m)).map (M.π v))) :
+    Match M v σ w := by
+  let τ : E →+* ℂ := σ.toRingHom.comp v.j
+  obtain ⟨A,n,U,D,t,lf,parts⟩ := Chow.Tensor.Auto.serves M w τ (properties F E)
+  obtain ⟨⟨R,hR⟩,sides⟩ := parts v
+  have gs := sides c σ R (fun _ => rfl) hR
+  obtain ⟨j,hj,hr,he⟩ := hR
+  have irr : IsIrreducible R := irreducible_of_part hs R j hj hr he
+  obtain ⟨N,η,Λ,comp⟩ := lf.completed
+  obtain ⟨L,hL,_,_,hp⟩ := lf.growth
+  have unit := Factor.unit gs.compatible
+  have rn := Collection.Top.langlandsGroup.2.2.rootNumber F _ unit
+  have hpol := MainClauses.ArithmeticGeometry.Field.poles_eq gs.compatible gs.factors comp
+  have hshift := Factor.linv_twist_eq_shift (A := A) (w := w)
+    LocalLanglandsCorrespondence.Top.localLanglands_supercuspidal
+  obtain ⟨π,_,hu,hrk,ht,hf,hp',hΛ⟩ := reciprocity_of_data (C := CF F) (P := AutomorphicTensorProduct.Pl F) hs R j hj hr he
+    CF.rk (normTwist ((w : ℂ) / 2)) (fun π => π.f.Unitary)
+    localLFactorInv inverseArchimedeanLFactor poles shifts A w
+    gs.cuspidal (fun _ => rfl) gs.compatible.rank unit
+    D.linv (D.gamma w) lf.automorphic.1 hshift t N η Λ L
+    hpol hp comp.completes rn.2.1 (fun μ h => (rn.2.2 μ _ _ _ _ h).1)
+  refine ⟨n,R,D,π,t,N,η,L,Λ,⟨j,hj,hr,he⟩,irr,gs.factors,gs.conductor N η Λ comp,
+    hu,hrk,ht,hf,hL,hp,hp',comp,hΛ,?_⟩
+  intro v' σ' R' e hR'
+  have gs' := (parts v').2 c σ' R' e hR'
+  exact ⟨gs'.cuspidal.mp (gs.cuspidal.mpr irr),gs'.factors,gs'.conductor N η Λ comp⟩
+
+/-- Untwisted part of degree i. -/
+theorem degree (M : Motive F E) (h0 : M.m = 0) (v : Place E) (i : ℕ)
+    (c : Qb ≃ₐ[F] AlgebraicClosure F) (σ : PadicAlgCl v.ℓ ≃+* ℂ)
+    (hs : SimplePart (M.ρ v) ((M.X.degree v (i : ℤ)).map (M.π v))) :
+    Match M v σ (i : ℤ) := by
+  apply weight M v i c σ
+  simpa only [h0,mul_zero,sub_zero] using hs
+
+/-- A single place with simple degree-i image works for every embedding. -/
+theorem for_embedding (M : Motive F E) (h0 : M.m = 0) (i : ℕ) (v : Place E)
+    (hs : SimplePart (M.ρ v) ((M.X.degree v (i : ℤ)).map (M.π v))) (τ : E →+* ℂ) :
+    ∃ σ : PadicAlgCl v.ℓ ≃+* ℂ, (∀ a, σ (v.j a) = τ a) ∧ Match M v σ (i : ℤ) := by
+  obtain ⟨σ,e,⟨c⟩⟩ := fixed_choices M i v τ
+  exact ⟨σ,e,degree M h0 v i c σ hs⟩
+
+end Level23.LineB.GLN
+
+#print axioms Level23.LineB.GLN.weight
+#print axioms Level23.LineB.GLN.degree
+#print axioms Level23.LineB.GLN.for_embedding
+
+open Lean in
+run_cmd do
+  for n in [`Level23.LineB.GLN.weight, `Level23.LineB.GLN.degree,
+    `Level23.LineB.GLN.for_embedding] do
+    for a in ← collectAxioms n do
+      unless [`propext, `Classical.choice, `Quot.sound].contains a do
+        throwError "unexpected axiom in {n}: {a}"

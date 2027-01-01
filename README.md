@@ -1,10 +1,18 @@
 # Frobenius comparisons and prime tests
 
-**Research drafts · 29 December 2026 · [ing-mattioni](https://github.com/ing-mattioni)**
+**Research drafts · Artin–Tate v1.30.0 · [ing-mattioni](https://github.com/ing-mattioni)**
 
 How often can distinct automorphic forms have the same trace at a prime? How many coefficients determine a form, even when some entries are wrong? The papers here study these questions and related comparisons at levels 23 and 25.
 
 These are research drafts. Independent mathematical review is pending and priority is unconfirmed. Claudio Mattioni proposed the original cubic comparison and directed the project. OpenAI Codex developed the mathematical arguments, exposition, programs, checks and Lean companions.
+
+## Artin–Tate reciprocity for a family of cubics in Lean
+
+**v1.30.0** · [English preprint](publication130/paper/Artin-Tate-v1.30.0.pdf) · [Guida italiana](publication130/guida/Guida-v1.30.0.pdf) · [Release overview](ARTIN-TATE.md) · [Results and hypotheses](RELEASE-MAP.md) · [Rebuild the proofs](REPRODUCE.md) · [Verification record](verification/REPORT.md)
+
+For every positive odd integer $m$, the cubic $x^3-x-m$ yields a weight-one theta form and an irreducible unitary representation. The [final theorems](level23/bridge130/SignedFamily.lean) identify a unique integer exponent and one of three finite types for each simple regular object, and recover the degree and finite action on simple graded subquotients.
+
+The family uses a replayed class field theory result from OpenAI Math 384. The [arbitrary-rank criteria](level23/Level23/Rec130Conclusion.lean) retain explicit realization and comparison hypotheses. The comparison with Math 389 is a source inventory. See the [Italian overview](LEGGIMI.md), [credits](publication130/CREDITS.md) and [local audit index](verification/index.html). Download the archive and open the HTML file locally to search it.
 
 ## Counting roots of x³ − x − 1 with a weight-one eta product in Lean
 

@@ -1,0 +1,47 @@
+Livello 23 in Lean • verifica privata delle tappe v1.14.0, v1.15.0 e v1.16.0
+30 dicembre 2026
+
+Ambiente
+Lean 4.35.0 e Mathlib v4.35.0. Base locale idelica 0c46c83.
+Direzione di Claudio Mattioni, formalizzazione e controlli con OpenAI Codex.
+
+Ricompilazione dei sorgenti
+- v1.14.0   17 moduli   1.357 righe   ee8cf1b
+- v1.15.0   15 moduli   1.235 righe   818f124
+- v1.16.0   70 moduli   5.318 righe
+- Totale   102 moduli   7.910 righe, oltre all'aggregatore Level23Unitary.lean
+
+Tutti i 102 moduli e l'aggregatore hanno superato la compilazione con
+-DwarningAsError=true. In questa sessione i moduli sono stati ricompilati
+in gruppi con la base già costruita. Le dipendenze esterne sono quelle
+della parte nativa. Non è stato necessario ricaricare gli export esterni.
+I tre manifesti della base, 234 file, sono stati ricontrollati.
+
+Il controllo unitary23/Inspect.lean esamina le dipendenze assiomatiche e
+rifiuta le dichiarazioni parziali o unsafe. Le 925 voci pubbliche registrate
+comprendono 919 nomi distinti. Si ammettono soltanto propext, Classical.choice
+e Quot.sound. Il rapporto dettagliato è in unitary23/audit.txt.
+
+Il secondo controllo, unitary23/Replay.lean, usa Lean.Kernel.Environment.replay
+su un ambiente contenente inizialmente solo gli import esterni. Include
+le parti private dei moduli. Il conteggio delle costanti distinte esclude
+le ripetizioni verificate rispetto al blocco o alla base.
+Questo controllo usa il kernel di Lean 4.35.0. La revisione matematica
+umana indipendente è tuttora aperta.
+
+Il test intero di unitary23/radial.py confronta il calcolo tramite il
+massimo comune divisore della cubica con X^p-X, i coefficienti eta ottenuti
+dalla formula pentagonale, la ricorrenza locale e la formula chiusa.
+Controlla (p+δ) p^(n/2) u_n esattamente per 1 ≤ n ≤ 32.
+A 23 verifica che il risultato riscalato sia sempre 23.
+
+Risultato dell'esecuzione di python3 -B unitary23/verify.py --audit-only
+
+Verified 925 named declarations in 102 modules.
+Distinct names in the report: 919
+Kernel replay passed for 1436 distinct constants from 102 modules (7 repeated entries with identical types and values).
+Prime bound 1000000, primes 78498, largest radial exponent 32
+Cubic root counts [(0, 26155), (1, 39310), (2, 1), (3, 13032)]
+Eta coefficients checked at 78734 prime powers up to 1000000
+Exact radial values checked 2511936, exponents 1 to 32
+Discrepancies 0

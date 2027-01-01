@@ -1,0 +1,4 @@
+'Level23.LineB.Signature.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.LineB.Signature.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.LineB.Signature.for_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+Projected signatures only. Premises supplied as arguments. No gln imports.

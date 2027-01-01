@@ -1,0 +1,205 @@
+v1.22.0 privata  |  Campi di spezzamento e linea B
+Base locale v1.21.0  f1e321b1ef4e59ca6cc65ac689849c739db5db48
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+ESITO DELLA VERIFICA LEAN
+
+Ricompilati 63 moduli di ricerca in due gruppi (61 + 2), poi l'aggregatore
+Level23Splitting con tutti i moduli. Compilato separatamente SplittingFamily
+con la costruzione incondizionata della famiglia. Tutte le compilazioni
+con -DwarningAsError=true. Audit, replay e controllo numerico ripetuti e
+confrontati con i registri consegnati. L'aggregatore è stato verificato
+anche rispetto all'elenco delle dipendenze in modules.txt.
+
+627 dichiarazioni con nome nei moduli di ricerca e 7 nel modulo conclusivo.
+Totale di 634 dichiarazioni con nome. La seconda verifica nel kernel
+considera anche le dichiarazioni private e ausiliarie. I conteggi non si sommano.
+Kernel replay passed for 922 distinct constants from 63 modules.
+Il modulo conclusivo è ricontrollato a parte tramite leanchecker.
+L'audit percorre le dipendenze assiomatiche e accetta solo propext,
+Classical.choice e Quot.sound. Gli script verificano i moduli elencati
+in modules.txt ed external.txt. Il codice della dimostrazione esclude
+sorry, admit, axiom, unsafe e native_decide.
+
+Il risultato per i campi di spezzamento e i sottocampi riguarda ogni
+parametro naturale dispari e ogni parte irriducibile di H⁰ nel modello di
+Artin. L'enunciato conclusivo non assume l'automorfia della famiglia.
+La linea B dimostra compatibilità locali e un criterio di irriducibilità
+in ogni rango. Il passaggio automorfo generale richiede ancora il confronto
+isobarico e le ipotesi distinte nel documento LineaB.md.
+
+BASE EREDITATA E CONTROLLI RIPETUTI
+
+Controllate le 687 impronte dei manifesti precedenti.
+SHA256SUMS   108   OK
+research/SHA256SUMS   55   OK
+private23/SHA256SUMS   71   OK
+unitary23/SHA256SUMS   113   OK
+principal23/SHA256SUMS   61   OK
+hzero23/SHA256SUMS   47   OK
+family119/SHA256SUMS   109   OK
+uniform120/SHA256SUMS   70   OK
+geometric121/SHA256SUMS   53   OK
+
+Ripetuto il replay dei 36 moduli geometric121.
+Kernel replay passed for 764 distinct constants from 36 modules.
+
+Confrontati i sorgenti di lavoro con quelli conservati nel progetto e
+ricontrollati tramite leanchecker quattro moduli delle tappe precedenti e
+sette moduli della teoria dei campi di classe.
+replaying GeometricFamily
+replaying AutomorphicFamily
+replaying FamilyReciprocity
+replaying FamilyTransfer
+replaying GlobalCFT
+replaying LocalCFT
+replaying IdealCFT
+replaying FrobeniusCFT
+replaying ClassTransfer
+replaying HeckeStrip
+replaying IdelicResults
+OK
+
+Riusati i moduli già verificati di HeckeArtin e le dipendenze della base.
+Nessuna nuova ricostruzione dell'intera esportazione storica in questa fase.
+Il replay esegue nuovamente il kernel di Lean. Revisione matematica umana
+indipendente in attesa.
+
+LINEA B E PROGETTO ESTERNO
+
+La prova locale di artin_compatible e la deduzione condizionale isobaric_euler
+sono incluse nel controllo dei 63 moduli. Nessuna importa la libreria gln.
+Verifica delle firme ridotte della v1.18.0 ripetuta con il seguente esito.
+'Level23.LineB.Signature.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.LineB.Signature.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.LineB.Signature.for_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+Projected signatures only. Premises supplied as arguments. No gln imports.
+
+Verifica nativa non completata. Revisione 2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474
+di constantterm/gln, Lean 4.34.1. Controllate le 17 impronte selezionate.
+La chiusura degli import richiede 73.329 moduli secondo lineaB118/sources.txt.
+Risposta di lineaB118/gln/verify_native.py
+Missing native gln imports: Results.AllFields.TensorMotives.Main, Results.Clauses.NumberFields.HasseWeilTransport.Assembly, Results.Clauses.LFunctions.SerreFactors.Main
+
+MODULO CONCLUSIVO
++ lean -DwarningAsError=true -o SplittingFamily.olean SplittingFamily.lean
++ lean -DwarningAsError=true AuditExternal.lean
+SplittingFamily Level23.Artin.CubicFamily.splitting_dedekind_product [propext, Classical.choice, Quot.sound]
+SplittingFamily Level23.Artin.CubicFamily.all_planes [propext, Classical.choice, Quot.sound]
+SplittingFamily Level23.Artin.CubicFamily.splitting_class_numbers [propext, Classical.choice, Quot.sound]
+SplittingFamily Level23.Artin.CubicFamily.subfield_reciprocity [propext, Classical.choice, Quot.sound]
+SplittingFamily Level23.Artin.CubicFamily.splitting122 [propext, Classical.choice, Quot.sound]
+SplittingFamily Level23.Artin.CubicFamily.splitting_cycles [propext, Classical.choice, Quot.sound]
+SplittingFamily Level23.Artin.CubicFamily.splitting_h0_reciprocity [propext, Classical.choice, Quot.sound]
+Verified 7 named declarations in 1 modules.
+'Level23.Artin.CubicFamily.splitting122' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.splitting_h0_reciprocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.splitting_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.all_planes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.splitting_dedekind_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.splitting_class_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level23.Artin.CubicFamily.subfield_reciprocity' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v SplittingFamily
+replaying SplittingFamily
+Final splitting family verification complete.
+
+RICOMPILAZIONI E AUDIT RIUNITO
+Compiled Level23.SplBridgeDensity
+Compiled Level23.SplBlocks
+Compiled Level23.SplBridgeQuotient
+Compiled Level23.SplBridgeRamification
+Compiled Level23.SplBridgeRank
+Compiled Level23.SplBridgeSylvester
+Compiled Level23.SplCharacter
+Compiled Level23.SplBridgeConverse
+Compiled Level23.SplBridgeProjection
+Compiled Level23.SplBridgeRestricted
+Compiled Level23.SplBridgeSingleton
+Compiled Level23.SplPoints
+Compiled Level23.SplBridgeConjugate
+Compiled Level23.SplBridgeFactors
+Compiled Level23.SplBridgeParity
+Compiled Level23.SplBridgeTests
+Compiled Level23.SplBridgeChange
+Compiled Level23.SplFourier
+Compiled Level23.SplBridgeCriterion
+Compiled Level23.SplBridgeArch
+Compiled Level23.SplBridgeNumberField
+Compiled Level23.SplBridgeSwan
+Compiled Level23.SplBridgeWeight
+Compiled Level23.SplIrrep
+Compiled Level23.SplBridgePackage
+Compiled Level23.SplScheme
+Compiled Level23.SplProjection
+Compiled Level23.SplSignBase
+Compiled Level23.SplSignUnits
+Compiled Level23.SplShapes
+Compiled Level23.SplAnalytic
+Compiled Level23.SplSignLocal
+Compiled Level23.SplClassify
+Compiled Level23.SplSignGauss
+Compiled Level23.SplSignScalar
+Compiled Level23.SplParameter
+Compiled Level23.SplSignReflection
+Compiled Level23.SplSign
+Compiled Level23.SplProjector
+Compiled Level23.SplSignBoundary
+Compiled Level23.SplOmega
+Compiled Level23.SplSlope
+Compiled Level23.SplZetaFrob
+Compiled Level23.SplPartner
+Compiled Level23.SplZetaLocal
+Compiled Level23.SplZetaSeries
+Compiled Level23.SplZetaTorsion
+Compiled Level23.SplRealizations
+Compiled Level23.SplZetaCount
+Compiled Level23.SplMatch
+Compiled Level23.SplZetaGlobal
+Compiled Level23.SplZetaQuadratic
+Compiled Level23.SplSubfield
+Compiled Level23.SplZetaResolvent
+Compiled Level23.SplTransfer
+Compiled Level23.SplZetaClass
+Compiled Level23.SplSignEndpoint
+Compiled Level23.SplZetaBrauer
+Compiled Level23.SplZeta
+Compiled Level23.SplProduct
+Compiled Level23.SplTheorem
+Compiling SplBridgeEulerTest
+Compiling SplBridge
+Source scan complete
+Compiled Level23Splitting
+Verified 627 named declarations in 63 modules.
+Kernel replay passed for 922 distinct constants from 63 modules.
+Verified 627 named declarations in 63 modules.
+Distinct names in the report: 627
+Kernel replay passed for 922 distinct constants from 63 modules.
+S3: all 6 actions, 72 rank-two projectors, 24 rational image lines on the multiplicity space
+m=    1 D=     -23 index=  1 ramified=[23] ideal count up to 256=72
+m=    3 D=    -239 index=  1 ramified=[239] ideal count up to 256=746
+m=    5 D=    -671 index=  1 ramified=[11, 61] ideal count up to 256=314
+m=    7 D=   -1319 index=  1 ramified=[1319] ideal count up to 256=170
+m=    9 D=   -2183 index=  1 ramified=[37, 59] ideal count up to 256=1026
+m=   11 D=   -3263 index=  1 ramified=[13, 251] ideal count up to 256=219
+m=   13 D=   -4559 index=  1 ramified=[47, 97] ideal count up to 256=161
+m=   15 D=   -6071 index=  1 ramified=[13, 467] ideal count up to 256=2240
+m=   17 D=   -7799 index=  1 ramified=[11, 709] ideal count up to 256=128
+m=   19 D=   -9743 index=  1 ramified=[9743] ideal count up to 256=72
+m=   21 D=  -11903 index=  1 ramified=[11903] ideal count up to 256=1518
+m=   23 D=  -14279 index=  1 ramified=[109, 131] ideal count up to 256=98
+m=   25 D=  -16871 index=  1 ramified=[16871] ideal count up to 256=392
+m=   27 D=  -19679 index=  1 ramified=[11, 1789] ideal count up to 256=974
+m=   29 D=  -22703 index=  1 ramified=[73, 311] ideal count up to 256=96
+m=   31 D=  -25943 index=  1 ramified=[25943] ideal count up to 256=84
+m=  115 D=   -2951 index= 11 ramified=[13, 227] ideal count up to 256=359
+m=  127 D=   -3599 index= 11 ramified=[59, 61] ideal count up to 256=161
+m=  193 D=   -5951 index= 13 ramified=[11, 541] ideal count up to 256=239
+m=  461 D=  -10847 index= 23 ramified=[10847] ideal count up to 256=84
+m=  483 D=  -37271 index= 13 ramified=[13, 47, 61] ideal count up to 256=1793
+m= 7629 D=  -76847 index=143 ramified=[76847] ideal count up to 256=984
+m=13921 D= -357383 index=121 ramified=[13, 37, 743] ideal count up to 256=156
+23 splitting fields, 2242 sextic factors (p <= 509 and all polynomial discriminant divisors)
+Index cases=8, ramified cases with maximality certificate=39, both=1
+Sextic residue degrees: (1, 1, 1): 39, (1, 1, 1, 1, 1, 1): 353, (2, 2, 2): 1081, (3, 3): 769
+5888 Dirichlet coefficient comparisons, 1 <= n <= 256
+All exact checks passed.

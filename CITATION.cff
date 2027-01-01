@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "Please cite the v1.30.0 paper and the exact code version. The paper describes the roles of the project director, OpenAI Codex and external contributors."
+type: software
+title: "Artin–Tate reciprocity for a family of cubics in Lean"
+version: "1.30.0"
+authors:
+  - family-names: Mattioni
+    given-names: Claudio
+repository-code: "https://github.com/ing-mattioni/four-prime-comparisons"
+abstract: >-
+  Lean 4 sources for the odd-parameter family of cubic polynomials x^3 - x - m.
+  The main results give the unitary partners of the three finite types,
+  all integral cyclotomic exponents for simple regular objects and a
+  classification of simple graded subquotients. The arbitrary-rank
+  reductions have explicit additional hypotheses. Claudio Mattioni directed
+  the work. OpenAI Codex developed the proofs, code, tests and exposition
+  with the credited inputs. Independent mathematical review is pending.
+keywords:
+  - Lean 4
+  - Artin representations
+  - weight-one modular forms
+  - cyclotomic characters
+  - formal verification
+preferred-citation:
+  type: unpublished
+  title: "Artin–Tate reciprocity for a family of cubics in Lean"
+  authors:
+    - family-names: Mattioni
+      given-names: Claudio
+  version: "1.30.0"
+  notes: "Research preprint. Project directed by Claudio Mattioni. Arguments, formalization, checks and text developed with OpenAI Codex. Independent human review pending."
+  url: "https://github.com/ing-mattioni/four-prime-comparisons"

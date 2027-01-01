@@ -1,0 +1,26 @@
+Cubic Euler recurrence vs reduced binary forms, exact integer arithmetic
+m=  1 N=   23 index= 1 classes=  3 candidates=1
+m=  3 N=  239 index= 1 classes= 15 candidates=1
+m=  5 N=  671 index= 1 classes= 30 candidates=1
+m=  7 N= 1319 index= 1 classes= 45 candidates=1
+m=  9 N= 2183 index= 1 classes= 42 candidates=1
+m= 11 N= 3263 index= 1 classes= 48 candidates=1
+m= 13 N= 4559 index= 1 classes= 72 candidates=1
+m= 15 N= 6071 index= 1 classes= 96 candidates=1
+m= 17 N= 7799 index= 1 classes= 96 candidates=1
+m= 19 N= 9743 index= 1 classes=105 candidates=1
+m= 21 N=11903 index= 1 classes= 81 candidates=1
+m= 23 N=14279 index= 1 classes=156 candidates=1
+m= 25 N=16871 index= 1 classes=159 candidates=1
+m= 27 N=19679 index= 1 classes=162 candidates=4
+m= 29 N=22703 index= 1 classes=108 candidates=1
+m= 31 N=25943 index= 1 classes=111 candidates=1
+m=115 N= 2951 index=11 classes= 54 candidates=1
+  index prime 11, distinct roots 2, a_p 0, det -1
+m=127 N= 3599 index=11 classes= 66 candidates=1
+  index prime 11, distinct roots 2, a_p 2, det 1
+m=193 N= 5951 index=13 classes= 90 candidates=1
+  index prime 13, distinct roots 2, a_p 2, det 1
+m=461 N=10847 index=23 classes= 63 candidates=1
+  index prime 23, distinct roots 2, a_p 2, det 1
+20 parameters, 564 primes through 4096, 81940 coefficients including constant terms, one matching kernel per parameter.
